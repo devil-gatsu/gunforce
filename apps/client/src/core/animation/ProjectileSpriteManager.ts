@@ -179,7 +179,7 @@ export class ProjectileSpriteManager {
     const cleanFilename = filename.replace(/\.png$/i, "");
 
     try {
-      const baseTexture = await Assets.load<Texture>(`/sprites/bullets/${cleanFilename}.png`);
+      const baseTexture = await Assets.load<Texture>(`${import.meta.env.BASE_URL}sprites/bullets/${cleanFilename}.png`);
       const result = this.decompressGraphics(baseTexture, def?.graphics || []);
       this.bulletCache.set(key, result);
       return result;
@@ -211,7 +211,7 @@ export class ProjectileSpriteManager {
     const cleanFilename = filename.replace(/\.png$/i, "");
 
     try {
-      const baseTexture = await Assets.load<Texture>(`/sprites/explodes/${cleanFilename}.png`);
+      const baseTexture = await Assets.load<Texture>(`${import.meta.env.BASE_URL}sprites/explodes/${cleanFilename}.png`);
       const result = this.decompressGraphics(baseTexture, def?.graphics || []);
       this.explodeCache.set(key, result);
       return result;
@@ -250,11 +250,11 @@ export class ProjectileSpriteManager {
     await Promise.allSettled([
       ...bulletKeys.map((k) => {
         const def = (projDefs.bullets as Record<string, { file: string }>)[k];
-        return Assets.load(`/sprites/bullets/${def.file}.png`);
+        return Assets.load(`${import.meta.env.BASE_URL}sprites/bullets/${def.file}.png`);
       }),
       ...explodeKeys.map((k) => {
         const def = (projDefs.explodes as Record<string, { file: string }>)[k];
-        return Assets.load(`/sprites/explodes/${def.file}.png`);
+        return Assets.load(`${import.meta.env.BASE_URL}sprites/explodes/${def.file}.png`);
       }),
     ]);
   }
