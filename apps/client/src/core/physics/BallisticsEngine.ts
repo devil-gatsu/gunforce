@@ -132,17 +132,20 @@ export class BallisticsEngine {
 
     // Phoenix has three distinct native shot behaviors.
     if (params.mobileId === 24) {
+      const phoenixGravity = mobile.by / 1000;
+      const phoenixAy = phoenixGravity + (ay - phoenixGravity) * 1.25;
+      const phoenixAx = ax * 1.25;
       if (params.shotType === 0) {
-        return [this.simulateSingleTrajectory(muzzle, effectiveAngle, v0, ax * 1.25, ay, 0, mobile, params, 160, 24)];
+        return [this.simulateSingleTrajectory(muzzle, effectiveAngle, v0, phoenixAx, phoenixAy, 0, mobile, params, 160, 24)];
       }
       if (params.shotType === 1) {
         const spread = 3.0;
         return [-spread, 0, spread].map((offset) =>
-          this.simulateSingleTrajectory(muzzle, effectiveAngle + offset, v0, ax * 1.25, ay, 0, mobile, params, 105, 22)
+          this.simulateSingleTrajectory(muzzle, effectiveAngle + offset, v0, phoenixAx, phoenixAy, 0, mobile, params, 105, 22)
         );
       }
       if (params.shotType === 2) {
-        return [this.simulatePhoenixSS(muzzle, effectiveAngle, v0, ax * 1.25, ay, mobile, params)];
+        return [this.simulatePhoenixSS(muzzle, effectiveAngle, v0, phoenixAx, phoenixAy, mobile, params)];
       }
     }
 
@@ -333,7 +336,6 @@ export class BallisticsEngine {
     let tornadoPhase: 0 | 1 | 2 = 0; // 0 = outside, 1 = bouncing inside vortex, 2 = exited vortex
     let tornadoEntryDir = 1;
     let tornadoBounces = 0;
-    let phoenixDiveStarted = false;
 
     for (let tMs = 0; tMs <= maxMs; tMs += stepMs) {
       let x = origin.x;
@@ -347,14 +349,6 @@ export class BallisticsEngine {
         velX = curVx;
         velY = curVy;
       } else {
-        // Phoenix Shot 2: after 1200ms, remove horizontal momentum and redirect down.
-        if (mobile.id === 24 && params.shotType === 1 && !phoenixDiveStarted && tMs >= 1200) {
-          phoenixDiveStarted = true;
-          curVx = 0;
-          curVy = Math.max(Math.abs(curVy), v0 * 0.75);
-          curX = prevX;
-        }
-
         // In-world weather column physics interactions
         if (col) {
           const distFromCenter = curX - col.x;
@@ -431,18 +425,11 @@ export class BallisticsEngine {
           }
         }
 
-        // Phoenix's dive is strictly vertical: wind no longer changes X, gravity still acts on Y.
         if (tornadoPhase !== 1) {
-          if (phoenixDiveStarted) {
-            curVx = 0;
-            curVy += ay * dt;
-            curY += curVy * dt;
-          } else {
-            curVx += ax * dt;
-            curVy += ay * dt;
-            curX += curVx * dt;
-            curY += curVy * dt;
-          }
+          curVx += ax * dt;
+          curVy += ay * dt;
+          curX += curVx * dt;
+          curY += curVy * dt;
         }
 
         x = curX;
