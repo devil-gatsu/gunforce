@@ -138,9 +138,9 @@ export class WeatherColumnEntity extends Container {
   private async initSunforce() {
     try {
       const [tex1, tex2, tipBase] = await Promise.all([
-        Assets.load<Texture>("/sprites/weather/sunforce.png"),
-        Assets.load<Texture>("/sprites/weather/sunforce2.png"),
-        Assets.load<Texture>("/sprites/weather/forcetip.png"),
+        Assets.load<Texture>(`${import.meta.env.BASE_URL}sprites/weather/sunforce.png`),
+        Assets.load<Texture>(`${import.meta.env.BASE_URL}sprites/weather/sunforce2.png`),
+        Assets.load<Texture>(`${import.meta.env.BASE_URL}sprites/weather/forcetip.png`),
       ]);
 
       if (this.isDestroyed) return;
@@ -199,7 +199,7 @@ export class WeatherColumnEntity extends Container {
 
   private async initMirror() {
     try {
-      const tex = await Assets.load<Texture>("/sprites/weather/mirror2.png");
+      const tex = await Assets.load<Texture>(`${import.meta.env.BASE_URL}sprites/weather/mirror2.png`);
       if (this.isDestroyed) return;
 
       const totalH = this.endY - this.startY;
@@ -230,7 +230,7 @@ export class WeatherColumnEntity extends Container {
 
   private async initTornado() {
     try {
-      const tex = await Assets.load<Texture>("/sprites/weather/blizzard-vortex.png");
+      const tex = await Assets.load<Texture>(`${import.meta.env.BASE_URL}sprites/weather/blizzard-vortex.png`);
       if (this.isDestroyed) return;
 
       if (tex.source) {
