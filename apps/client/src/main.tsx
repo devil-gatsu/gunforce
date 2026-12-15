@@ -124,9 +124,9 @@ async function bootstrap() {
 
     const engine = new GameEngine();
     await engine.init(canvasContainer);
-    const arena = new CombatArena(engine);
-    (window as unknown as { __arena: CombatArena; __engine: GameEngine }).__arena = arena;
-    (window as unknown as { __arena: CombatArena; __engine: GameEngine }).__engine = engine;
+    // Initialize the renderer now; the battlefield starts only when the player chooses a match.
+    (window as unknown as { __arena?: CombatArena; __engine: GameEngine }).__arena = undefined;
+    (window as unknown as { __arena?: CombatArena; __engine: GameEngine }).__engine = engine;
   }
 
   // 2. Initialize React UI Overlay
