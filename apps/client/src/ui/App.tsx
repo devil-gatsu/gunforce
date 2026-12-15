@@ -15,7 +15,7 @@ import type { AvatarEquipment } from "../core/constants/avatarSlots.js";
 import { Opcode, ChannelState, RoomState, ProjectileResultState } from "@gumbound/shared";
 
 export const App: React.FC = () => {
-  const { screen, connection, setRooms, setCurrentRoom, addChatMessage, setScreen } = useStore();
+  const { screen, user, connection, setRooms, setCurrentRoom, addChatMessage, setScreen } = useStore();
 
   const [activeNickname] = useState("");
   const [isMyTurn] = useState(false);
@@ -91,12 +91,15 @@ export const App: React.FC = () => {
     connection.handler.on(Opcode.ROOM_STATE, (msg) => {
       const room = msg.json<RoomState>();
       setCurrentRoom(room);
-      let avatarEquipment: AvatarEquipment = {};
-      try { avatarEquipment = JSON.parse(localStorage.getItem("gunforce.avatarEquipment") || "{}") as AvatarEquipment; } catch {}
-      connection.send(Opcode.SET_AVATAR, {
-        gender: localStorage.getItem("gunforce.gender") === "female" ? "female" : "male",
-        avatar_equipment: avatarEquipment,
-      });
+      const localRoomPlayer = user ? room.players?.[user.id] : undefined;
+      if (!localRoomPlayer?.gender || !localRoomPlayer.avatar_equipment) {
+        let avatarEquipment: AvatarEquipment = {};
+        try { avatarEquipment = JSON.parse(localStorage.getItem("gunforce.avatarEquipment") || "{}") as AvatarEquipment; } catch {}
+        connection.send(Opcode.SET_AVATAR, {
+          gender: localStorage.getItem("gunforce.gender") === "female" ? "female" : "male",
+          avatar_equipment: avatarEquipment,
+        });
+      }
       setScreen("room");
     });
 
