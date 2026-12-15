@@ -299,6 +299,11 @@ func (m *Match) HandleFireShot(playerID string, angle, power float64, shotType i
 				angleOffset = (float64(i) - 0.5) * 1.20
 				powerMult = 1.0 + (float64(i)-0.5)*0.030
 				blastRadiusMult = 0.75
+			} else if activePlayer.MobileID == MobilePhoenix {
+				// Phoenix Shot 2: three firebirds in a tight converging fan.
+				angleOffset = (float64(i) - 1.0) * 3.0
+				powerMult = 1.0
+				blastRadiusMult = 1.0
 			} else if activePlayer.MobileID == MobileAduka {
 				// Aduka Shot 2: three Thor-tracking projectiles.
 				angleOffset = (float64(i) - 1.0) * 1.10
@@ -317,7 +322,8 @@ func (m *Match) HandleFireShot(playerID string, angle, power float64, shotType i
 				Bx:           stats.Bx,
 				Ax:           stats.Ax,
 				Ay:           stats.Ay,
-				BaseDamage:   baseDamage / numProjectiles,
+				BaseDamage:   func() int { if activePlayer.MobileID == MobilePhoenix { return baseDamage }; return baseDamage / numProjectiles }(),
+				WindFactor:   func() float64 { if activePlayer.MobileID == MobilePhoenix { return 1.25 }; return 1.0 }(),
 				BlastRadius:  stats.BlastRadiusForShot(shotType) * blastRadiusMult,
 				Facing:       f,
 			}
@@ -371,7 +377,8 @@ func (m *Match) HandleFireShot(playerID string, angle, power float64, shotType i
 		BaseDamage:   baseDamage,
 		BlastRadius:  stats.BlastRadiusForShot(shotType) + float64(bungeBonus),
 		Facing:       f,
-			PhoenixDive:  activePlayer.MobileID == MobilePhoenix && shotType == 1,
+			WindFactor:   func() float64 { if activePlayer.MobileID == MobilePhoenix { return 1.25 }; return 1.0 }(),
+			PhoenixSS:    activePlayer.MobileID == MobilePhoenix && shotType == 2,
 	}
 	m.applyWeatherToConfig(&cfg)
 
