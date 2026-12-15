@@ -169,6 +169,27 @@ func (m *LobbyManager) RegisterHandlers(gw *gateway.Gateway) {
 		m.broadcastRoomState(room)
 	})
 
+	// Set Avatar — synchronize the player's appearance with everyone in the room.
+	gw.RegisterHandler(protocol.OpcodeSetAvatar, func(c *gateway.Connection, msg protocol.Message) {
+		m.mu.RLock()
+		room := m.connRooms[c.ID]
+		m.mu.RUnlock()
+		if room == nil {
+			return
+		}
+		var req struct {
+			Gender          string             `json:"gender"`
+			AvatarEquipment map[string]*string `json:"avatar_equipment"`
+		}
+		if err := json.Unmarshal(msg.Payload, &req); err != nil {
+			return
+		}
+		if err := room.SetAvatar(c.UserID, req.Gender, req.AvatarEquipment); err != nil {
+			return
+		}
+		m.broadcastRoomState(room)
+	})
+
 	// Toggle Ready
 	gw.RegisterHandler(protocol.OpcodeToggleReady, func(c *gateway.Connection, msg protocol.Message) {
 		m.mu.RLock()
