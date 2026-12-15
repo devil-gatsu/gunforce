@@ -32,6 +32,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Download original Dragonbound avatar sprites into the Pages bundle
+        run: node scripts/download-dragonbound-assets.mjs
+
       - name: Build shared package
         run: pnpm --filter @gumbound/shared build
 
