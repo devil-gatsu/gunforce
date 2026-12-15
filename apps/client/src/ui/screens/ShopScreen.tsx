@@ -15,6 +15,7 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ onBack, onEquipmentChang
     try { return JSON.parse(localStorage.getItem("gunforce.avatarEquipment") || "{}") as AvatarEquipment; } catch { return {}; }
   });
   const [notice, setNotice] = useState("");
+  const [previewItemId, setPreviewItemId] = useState<string | null>(null);
 
   const refresh = () => {
     setGold(ProgressionManager.getProfile().gold);
@@ -29,6 +30,12 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ onBack, onEquipmentChang
     }
     refresh();
     setNotice("Item comprado e adicionado ao inventário!");
+  };
+
+  const tryOn = (itemId: string) => {
+    setPreviewItemId(itemId);
+    const item = COSMETIC_CATALOG.find(entry => entry.id === itemId);
+    setNotice(item ? "Experimentando " + item.name + ". Nenhum Gold foi gasto." : "Prévia do item.");
   };
 
   const equip = (itemId: string) => {
@@ -62,6 +69,7 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ onBack, onEquipmentChang
         </header>
 
         <section style={{ ...panel, padding: "16px" }}>
+          {previewItemId && <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "10px", marginBottom: "12px", background: "#082f49", border: "1px solid #0ea5e9", borderRadius: "4px" }}><img alt="" src={import.meta.env.BASE_URL + "sprites/avatars/default/" + (COSMETIC_CATALOG.find(item => item.id === previewItemId)?.baseItemId || "helmet_default") + ".png"} style={{ width: "64px", height: "64px", objectFit: "contain", imageRendering: "pixelated" }} /><div style={{ flex: 1, color: "#e0f2fe", fontSize: "11px" }}><strong>PRÉVIA: {COSMETIC_CATALOG.find(item => item.id === previewItemId)?.name}</strong><div style={{ color: "#bae6fd", marginTop: "4px" }}>Você está experimentando este visual. A prévia não compra nem equipa o item.</div></div><button onClick={() => setPreviewItemId(null)} style={{ padding: "7px", background: "#1e293b", color: "#fff", border: "1px solid #475569", cursor: "pointer" }}>✕</button></div>}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", flexWrap: "wrap", marginBottom: "12px" }}>
             <h2 style={{ margin: 0, fontSize: "16px", color: "#f8fafc" }}>Catálogo de cosméticos</h2>
             <span style={{ color: "#94a3b8", fontSize: "10px" }}>{owned.length} item(ns) desbloqueado(s)</span>
@@ -79,6 +87,7 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ onBack, onEquipmentChang
                     <div style={{ minWidth: 0 }}><strong style={{ color: "#f8fafc", fontSize: "13px" }}>{item.name}</strong><div style={{ color: item.rarity === "rare" ? "#c084fc" : "#7dd3fc", fontSize: "9px", marginTop: "4px" }}>{item.rarity === "rare" ? "RARO" : "COMUM"} • {item.slot === "helmet" ? "CAPACETE" : "CABELO"}</div></div>
                   </div>
                   <p style={{ margin: 0, color: "#94a3b8", fontSize: "11px", lineHeight: 1.5, minHeight: "32px" }}>{item.description}</p>
+                  <button onClick={() => tryOn(item.id)} style={{ padding: "9px", border: "1px solid #0ea5e9", borderRadius: "3px", background: previewItemId === item.id ? "#164e63" : "#0c4a6e", color: "#fff", cursor: "pointer", fontWeight: 800 }}>{previewItemId === item.id ? "✓ EXPERIMENTANDO" : "👁 EXPERIMENTAR"}</button>
                   {isOwned ? (
                     <button disabled={isEquipped} onClick={() => equip(item.id)} style={{ padding: "9px", border: "1px solid #0ea5e9", borderRadius: "3px", background: isEquipped ? "#14532d" : "#075985", color: "#fff", cursor: isEquipped ? "default" : "pointer", fontWeight: 800 }}>{isEquipped ? "✓ EQUIPADO" : "EQUIPAR"}</button>
                   ) : (
