@@ -9,6 +9,7 @@ import { HomeScreen } from "./screens/HomeScreen.js";
 import { GarageScreen } from "./screens/GarageScreen.js";
 import { ProfileScreen } from "./screens/ProfileScreen.js";
 import { OfflineLobbyScreen } from "./screens/OfflineLobbyScreen.js";
+import { ShopScreen } from "./screens/ShopScreen.js";
 import { CombatArena } from "../core/combat/CombatArena.js";
 import type { AvatarEquipment } from "../core/constants/avatarSlots.js";
 import { Opcode, ChannelState, RoomState, ProjectileResultState } from "@gumbound/shared";
@@ -254,6 +255,7 @@ export const App: React.FC = () => {
           onStartSolo={handleStartSolo}
           onOpenGarage={() => setScreen("garage")}
           onOpenProfile={() => setScreen("profile")}
+          onOpenShop={() => setScreen("shop")}
           onOpenMultiplayer={() => setScreen("login")}
           onOpenLobby={() => setScreen("offlineLobby")}
         />
@@ -266,6 +268,7 @@ export const App: React.FC = () => {
         />
       )}
       {screen === "profile" && <ProfileScreen onBack={() => setScreen("home")} onSaved={(nickname, gender, equipment) => { setLocalNickname(nickname); setSelectedGender(gender); setSelectedAvatarEquipment(equipment); if (arenaInstance) { arenaInstance.setPlayerGender(gender); arenaInstance.setPlayerNickname(nickname); arenaInstance.setPlayerAvatarEquipment(equipment); } }} />}
+      {screen === "shop" && <ShopScreen onBack={() => setScreen("home")} onEquipmentChanged={(equipment) => { setSelectedAvatarEquipment(equipment); if (arenaInstance) arenaInstance.setPlayerAvatarEquipment(equipment); }} />}
       {screen === "offlineLobby" && (
         <OfflineLobbyScreen
           nickname={localNickname}
