@@ -20,6 +20,8 @@ type ProjectileConfig struct {
 	BaseDamage   int
 	BlastRadius  float64
 	Facing       int
+	// PhoenixDive enables the Phoenix Shot 2 vertical dive after 1200ms.
+	PhoenixDive bool
 	// WeatherAt reports per-step acceleration modifiers at world coordinate x.
 	// Nil disables positional weather effects.
 	WeatherAt func(x float64) AccelModifier
@@ -148,7 +150,8 @@ func SimulateProjectileAdv(
 
 	// When positional weather is active, integrate acceleration step-by-step
 	// instead of the closed-form path so the projectile can enter/leave columns.
-	weathered := cfg.WeatherAt != nil
+	weathered := cfg.WeatherAt != nil || cfg.PhoenixDive
+	phoenixDiveStarted := false
 	vel := Vec2{X: vx, Y: vy}
 	integratedPos := currentPos
 
@@ -166,11 +169,22 @@ func SimulateProjectileAdv(
 		p := float64(tMs) / 1000.0
 		prevPos := currentPos
 		if weathered {
-			mod := cfg.WeatherAt(integratedPos.X)
-			if mod.AxMult == 0 && mod.AyMult == 0 {
-				mod = DefaultAccelModifier()
+			if cfg.PhoenixDive && !phoenixDiveStarted && tMs >= 1200 {
+				phoenixDiveStarted = true
+				vel.X = 0
+				vel.Y = math.Max(math.Abs(vel.Y), v0*0.75)
+			}
+			mod := DefaultAccelModifier()
+			if cfg.WeatherAt != nil {
+				mod = cfg.WeatherAt(integratedPos.X)
+				if mod.AxMult == 0 && mod.AyMult == 0 {
+					mod = DefaultAccelModifier()
+				}
 			}
 			effAx := ax*mod.AxMult + mod.AxAdd
+			if phoenixDiveStarted {
+				effAx = 0
+			}
 			effAy := ay*mod.AyMult + mod.AyAdd
 			vel.X += effAx * dt
 			vel.Y += effAy * dt
