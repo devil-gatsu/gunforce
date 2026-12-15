@@ -1,4 +1,5 @@
-import { Assets, Texture } from "pixi.js";
+import { Assets, Rectangle, Texture } from "pixi.js";
+import { DRAGONBOUND_AVATARS } from "../constants/dragonboundAvatarCatalog.js";
 import { AvatarSlotKey, AvatarEquipment } from "../constants/avatarSlots.js";
 
 const ASSET_BASE = import.meta.env.BASE_URL;
@@ -13,7 +14,7 @@ export class AvatarAssetManager {
    * Full URLs or paths starting with "/" are preserved.
    */
   public static getBaseItemId(itemId: string): string {
-    return itemId.replace(/_(blue|red|violet|gold|green)$/, "");
+    return itemId.startsWith("db-avatar-") ? itemId : itemId.replace(/_(blue|red|violet|gold|green)$/, "");
   }
 
   public static getItemTint(itemId: string | null | undefined): number {
@@ -53,11 +54,23 @@ export class AvatarAssetManager {
 
     const loadPromise = (async () => {
       try {
+        const dragonboundId = itemId.match(/^db-avatar-(\\d+)$/)?.[1];
+        if (dragonboundId) {
+          const avatar = DRAGONBOUND_AVATARS.find(item => item.id === Number(dragonboundId));
+          if (!avatar) return null;
+          const sheet = await Assets.load<Texture>(avatar.src);
+          if (sheet?.source) sheet.source.scaleMode = "nearest";
+          const texture = new Texture({
+            source: sheet.source,
+            frame: new Rectangle(avatar.frame.x, 0, avatar.frame.width, avatar.frame.height),
+          });
+          texture.source.scaleMode = "nearest";
+          this.textureCache.set(itemId, texture);
+          return texture;
+        }
         const path = this.resolveItemPath(itemId);
         const texture = await Assets.load<Texture>(path);
-        if (texture?.source) {
-          texture.source.scaleMode = "nearest";
-        }
+        if (texture?.source) texture.source.scaleMode = "nearest";
         this.textureCache.set(itemId, texture);
         return texture;
       } catch (err) {
