@@ -13,7 +13,7 @@ export class AvatarAssetManager {
    * Full URLs or paths starting with "/" are preserved.
    */
   public static getBaseItemId(itemId: string): string {
-    return itemId.replace(/_(blue|red|violet)$/, "");
+    return itemId.replace(/_(blue|red|violet|gold|green)$/, "");
   }
 
   public static getItemTint(itemId: string | null | undefined): number {
@@ -22,6 +22,8 @@ export class AvatarAssetManager {
     if (variant === "blue") return 0x55c9ff;
     if (variant === "red") return 0xff6464;
     if (variant === "violet") return 0xc084fc;
+    if (variant === "gold") return 0xffd166;
+    if (variant === "green") return 0x4ade80;
     return 0xffffff;
   }
 
