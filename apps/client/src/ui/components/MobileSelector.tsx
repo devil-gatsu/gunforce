@@ -51,7 +51,6 @@ export const MobileSelector: React.FC<MobileSelectorProps> = ({
     }
   };
 
-  const badgeColor = getMobileBadgeColor(selectedMobile.id);
 
   return (
     <div className="pixel-box" style={{
