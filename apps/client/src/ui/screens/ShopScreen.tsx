@@ -70,7 +70,6 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ onBack, onEquipmentChang
             {COSMETIC_CATALOG.map(item => {
               const isOwned = owned.includes(item.id);
               const isEquipped = equipment[item.slot] === item.id;
-              const swatch = item.tint.toString(16).padStart(6, "0");
               return (
                 <article key={item.id} style={{ padding: "13px", background: "#08111f", border: isEquipped ? "1px solid #4ade80" : "1px solid #26364d", borderRadius: "5px", display: "grid", gap: "9px" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
