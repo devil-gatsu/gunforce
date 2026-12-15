@@ -1,0 +1,32 @@
+name: Test Gunforce server
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/server/**"
+      - ".github/workflows/test-server.yml"
+  pull_request:
+    paths:
+      - "apps/server/**"
+      - ".github/workflows/test-server.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: apps/server/go.mod
+          cache-dependency-path: apps/server/go.sum
+
+      - name: Run server tests
+        working-directory: apps/server
+        run: go test ./...
