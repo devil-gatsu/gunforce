@@ -10,6 +10,7 @@ const uniqueFiles = [...new Set(items.map(item => item.src.split("/").pop()))];
 const outputDir = "apps/client/public/sprites/avatars/dragonbound";
 await mkdir(outputDir, { recursive: true });
 let completed = 0;
+const missing = [];
 const workers = Array.from({ length: 12 }, async () => {
   while (uniqueFiles.length) {
     const filename = uniqueFiles.pop();
@@ -19,6 +20,10 @@ const workers = Array.from({ length: 12 }, async () => {
     for (let attempt = 1; attempt <= 3; attempt++) {
       try {
         const response = await fetch(url);
+        if (response.status === 404) {
+          missing.push(filename);
+          break;
+        }
         if (!response.ok) throw new Error("HTTP " + response.status + " for " + filename);
         const bytes = Buffer.from(await response.arrayBuffer());
         if (bytes.length < 64) throw new Error("Invalid image payload for " + filename);
@@ -35,3 +40,4 @@ const workers = Array.from({ length: 12 }, async () => {
 });
 await Promise.all(workers);
 console.log("Downloaded " + completed + " original avatar sprites into the local Pages bundle.");
+if (missing.length) console.warn("Source index references " + missing.length + " PNGs that are absent from the public repository: " + missing.join(", "));
