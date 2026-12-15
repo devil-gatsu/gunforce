@@ -183,7 +183,7 @@ export const App: React.FC = () => {
           🏠 Menu
         </button>
         <button
-          onClick={() => setScreen("arena")}
+          onClick={handleStartSolo}
           style={{
             background: screen === "arena" ? "#0284c7" : "transparent",
             color: "#ffffff",
