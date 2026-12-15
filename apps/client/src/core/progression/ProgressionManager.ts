@@ -86,6 +86,15 @@ export class ProgressionManager {
     return this.xpForNextLevel(level);
   }
 
+  public static spendGold(amount: number): boolean {
+    const cost = Math.max(0, Math.floor(amount));
+    const profile = this.read();
+    if (profile.gold < cost) return false;
+    profile.gold -= cost;
+    this.write(profile);
+    return true;
+  }
+
   public static recordDamage(amount: number): ProgressionReward {
     const profile = this.read();
     const safeDamage = Math.max(0, Math.floor(amount));
