@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import type { AvatarEquipment } from "../../core/constants/avatarSlots.js";
 import { ProgressionManager } from "../../core/progression/ProgressionManager.js";
+import { DEFAULT_AVATAR_EQUIPMENT } from "../../core/constants/avatarSlots.js";
+import { AvatarPreview } from "../components/AvatarPreview.js";
 
 interface ProfileScreenProps {
   onBack: () => void;
@@ -26,6 +28,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onBack, onSaved })
   const [pet, setPet] = useState<string | null>(() => {
     try { const saved = JSON.parse(localStorage.getItem("gunforce.avatarEquipment") || "{}"); return saved.pet === undefined ? "pet_default" : saved.pet; } catch { return "pet_default"; }
   });
+  const [savedEquipment, setSavedEquipment] = useState<AvatarEquipment>(() => { try { return JSON.parse(localStorage.getItem("gunforce.avatarEquipment") || "{}") as AvatarEquipment; } catch { return {}; } });
   const [saved, setSaved] = useState(false);
   const [progress, setProgress] = useState(() => ProgressionManager.getProfile());
   const [missions, setMissions] = useState(() => ProgressionManager.getDailyMissions());
@@ -37,12 +40,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onBack, onSaved })
 
   const save = () => {
     const clean = nickname.trim().slice(0, 16) || "Piloto";
-    const equipment: AvatarEquipment = {
-      helmet,
-      hairBack,
-      flag,
-      pet,
-    };
+    const equipment: AvatarEquipment = { ...savedEquipment, helmet, hairBack, flag, pet };
+    setSavedEquipment(equipment);
     setNickname(clean);
     try {
       localStorage.setItem("gunforce.nickname", clean);
@@ -107,21 +106,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onBack, onSaved })
             <span style={{ color: "#64748b", fontSize: "9px" }}>PRÉ-VISUALIZAÇÃO</span>
           </div>
           <div style={{ display: "grid", placeItems: "center", minHeight: "190px", background: "radial-gradient(circle,#1e3a5f 0%,#08111f 68%)", border: "1px solid #263f60", borderRadius: "4px", overflow: "hidden" }}>
-            <div aria-label="Prévia do avatar equipado" style={{ position: "relative", width: "160px", height: "160px", imageRendering: "pixelated" }}>
-              {[
-                { id: flag, z: 1, x: 0, y: 0, anchorY: 53.125 },
-                { id: hairBack, z: 2, x: 17.5, y: 0, anchorY: 53.125 },
-                { id: gender === "female" ? "body_female" : "body_default", z: 3, x: 0, y: 0, anchorY: 53.125 },
-                { id: gender === "female" ? "face_female" : "face_default", z: 4, x: 17.5, y: -15, anchorY: 43.75 },
-                { id: gender === "female" ? "eyes_open_female" : "eyes_open", z: 5, x: 17.5, y: -15, anchorY: 43.75 },
-                { id: helmet, z: 6, x: 17.5, y: -15, anchorY: 43.75 },
-                { id: pet, z: 7, x: 22.5, y: -22.5, anchorY: 53.125 },
-              ].filter(layer => !!layer.id).map((layer, index) => {
-                const baseId = layer.id!.replace(/_(blue|red|violet|gold|green)$/, "");
-                const tintFilter = layer.id!.endsWith("_blue") ? "hue-rotate(165deg) saturate(1.35)" : layer.id!.endsWith("_red") ? "hue-rotate(125deg) saturate(1.6)" : layer.id!.endsWith("_violet") ? "hue-rotate(245deg) saturate(1.5)" : layer.id!.endsWith("_gold") ? "hue-rotate(35deg) saturate(1.7)" : layer.id!.endsWith("_green") ? "hue-rotate(95deg) saturate(1.6)" : "none";
-                return <img key={`${layer.id}-${index}`} alt="" draggable={false} src={`${import.meta.env.BASE_URL}sprites/avatars/default/${baseId}.png`} onError={e => { e.currentTarget.style.display = "none"; }} style={{ position: "absolute", width: "160px", height: "160px", objectFit: "fill", left: `calc(50% + ${layer.x}px)`, top: `calc(50% + ${layer.y}px)`, transform: `translate(-50%,-${layer.anchorY}%)`, zIndex: layer.z, imageRendering: "pixelated", filter: tintFilter, pointerEvents: "none" }} />;
-              })}
-            </div>
+            <AvatarPreview gender={gender} equipment={{ ...DEFAULT_AVATAR_EQUIPMENT[gender], ...savedEquipment, helmet, hairBack, flag, pet }} size={160} label="Prévia do avatar equipado"/>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,150px),1fr))", gap: "9px" }}>
             {([
