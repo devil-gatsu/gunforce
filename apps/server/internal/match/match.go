@@ -371,6 +371,7 @@ func (m *Match) HandleFireShot(playerID string, angle, power float64, shotType i
 		BaseDamage:   baseDamage,
 		BlastRadius:  stats.BlastRadiusForShot(shotType) + float64(bungeBonus),
 		Facing:       f,
+			PhoenixDive:  activePlayer.MobileID == MobilePhoenix && shotType == 1,
 	}
 	m.applyWeatherToConfig(&cfg)
 
