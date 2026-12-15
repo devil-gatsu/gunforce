@@ -22,6 +22,7 @@ export interface AvatarRiderConfig {
 export class AvatarRiderEntity extends Container {
   public gender: "male" | "female";
   private equipment: AvatarEquipment;
+  private loadVersion = 0;
   private petConfig: PetConfig | null = null;
 
   // Rig joint hierarchy
@@ -128,6 +129,8 @@ export class AvatarRiderEntity extends Container {
   }
 
   public async load() {
+    const loadVersion = ++this.loadVersion;
+    const equipmentSnapshot = { ...this.equipment };
     try {
       const isFemale = this.gender === "female";
       const faceTurnId = isFemale ? "face_turn_female" : "face_turn";
@@ -135,11 +138,13 @@ export class AvatarRiderEntity extends Container {
       const eyesClosedId = isFemale ? "eyes_closed_female" : "eyes_closed";
 
       const [textures, faceTurn, eyesOpen, eyesClosed] = await Promise.all([
-        AvatarAssetManager.loadEquipment(this.equipment),
+        AvatarAssetManager.loadEquipment(equipmentSnapshot),
         AvatarAssetManager.loadItemTexture(faceTurnId),
         AvatarAssetManager.loadItemTexture(eyesOpenId),
         AvatarAssetManager.loadItemTexture(eyesClosedId),
       ]);
+
+      if (loadVersion !== this.loadVersion) return;
 
       this.faceDefaultTexture = textures.face ?? null;
       this.faceTurnTexture = faceTurn;
@@ -194,6 +199,7 @@ export class AvatarRiderEntity extends Container {
    * Equips or un-equips an item in a specific avatar slot.
    */
   public async equip(slot: AvatarSlotKey, itemId: string | null) {
+    this.loadVersion += 1;
     this.equipment[slot] = itemId;
     const spriteMap: Record<AvatarSlotKey, Sprite> = {
       flag: this.flagSprite,
