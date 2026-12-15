@@ -101,26 +101,44 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onBack, onSaved })
           ))}
           <span style={{ color: "#64748b", fontSize: "9px" }}>Progressão salva localmente neste navegador.</span>
         </section>
-        <div style={{ display: "grid", gap: "10px" }}>
-          <div style={{ color: "#facc15", fontSize: "13px", fontWeight: 800 }}>ACESSÓRIOS DISPONÍVEIS</div>
-          <label style={{ display: "flex", alignItems: "center", gap: "10px", padding: "11px", background: "#0f172a", border: "1px solid #334155", borderRadius: "4px", color: "#e2e8f0", fontSize: "13px" }}>
-            <input type="checkbox" checked={!!hairBack} onChange={e => { setHairBack(e.target.checked ? (hairBack || "hairback_default") : null); setSaved(false); }} />
-            Cabelo traseiro padrão
-          </label>
-          <label style={{ display: "flex", alignItems: "center", gap: "10px", padding: "11px", background: "#0f172a", border: "1px solid #334155", borderRadius: "4px", color: "#e2e8f0", fontSize: "13px" }}>
-            <input type="checkbox" checked={!!helmet} onChange={e => { setHelmet(e.target.checked ? (helmet || "helmet_default") : null); setSaved(false); }} />
-            Capacete padrão
-          </label>
-          <label style={{ display: "flex", alignItems: "center", gap: "10px", padding: "11px", background: "#0f172a", border: "1px solid #334155", borderRadius: "4px", color: "#e2e8f0", fontSize: "13px" }}>
-            <input type="checkbox" checked={!!flag} onChange={e => { setFlag(e.target.checked ? "flag_default" : null); setSaved(false); }} />
-            Bandeira padrão
-          </label>
-          <label style={{ display: "flex", alignItems: "center", gap: "10px", padding: "11px", background: "#0f172a", border: "1px solid #334155", borderRadius: "4px", color: "#e2e8f0", fontSize: "13px" }}>
-            <input type="checkbox" checked={!!pet} onChange={e => { setPet(e.target.checked ? "pet_default" : null); setSaved(false); }} />
-            Mascote padrão
-          </label>
-        </div>
-        <p style={{ margin: 0, color: "#94a3b8", fontSize: "11px", lineHeight: 1.5 }}>As opções usam peças independentes já presentes no repositório: corpo, rosto, olhos, cabelo, capacete, bandeira e mascote. Óculos e outros acessórios poderão ser adicionados quando houver sprites correspondentes.</p>
+        <section style={{ display: "grid", gap: "12px", padding: "14px", background: "linear-gradient(145deg,#111f35,#080f1d)", border: "1px solid #2563eb", borderRadius: "5px" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+            <strong style={{ color: "#facc15", fontSize: "13px" }}>EDITOR DE AVATAR</strong>
+            <span style={{ color: "#64748b", fontSize: "9px" }}>PRÉ-VISUALIZAÇÃO</span>
+          </div>
+          <div style={{ display: "grid", placeItems: "center", minHeight: "170px", background: "radial-gradient(circle,#1e3a5f 0%,#08111f 68%)", border: "1px solid #263f60", borderRadius: "4px" }}>
+            <div aria-label="Prévia do avatar equipado" style={{ position: "relative", width: "128px", height: "128px", imageRendering: "pixelated" }}>
+              {[
+                { id: flag, z: 1, left: "50%", top: "50%" },
+                { id: hairBack, z: 2, left: "50%", top: "50%" },
+                { id: gender === "female" ? "body_female" : "body_default", z: 3, left: "50%", top: "50%" },
+                { id: gender === "female" ? "face_female" : "face_default", z: 4, left: "61%", top: "41%" },
+                { id: gender === "female" ? "eyes_open_female" : "eyes_open", z: 5, left: "61%", top: "41%" },
+                { id: helmet, z: 6, left: "61%", top: "41%" },
+                { id: pet, z: 7, left: "64%", top: "62%" },
+              ].filter(layer => !!layer.id).map((layer, index) => (
+                <img key={`${layer.id}-${index}`} alt="" src={`${import.meta.env.BASE_URL}sprites/avatars/default/${layer.id?.replace(/_(blue|red|violet|gold|green)$/, "")}.png`} style={{ position: "absolute", width: "128px", height: "128px", objectFit: "contain", left: layer.left, top: layer.top, transform: "translate(-50%,-50%)", zIndex: layer.z, imageRendering: "pixelated", filter: layer.id?.endsWith("_blue") ? "hue-rotate(165deg) saturate(1.35)" : layer.id?.endsWith("_red") ? "hue-rotate(125deg) saturate(1.6)" : layer.id?.endsWith("_violet") ? "hue-rotate(245deg) saturate(1.5)" : layer.id?.endsWith("_gold") ? "hue-rotate(35deg) saturate(1.7)" : layer.id?.endsWith("_green") ? "hue-rotate(95deg) saturate(1.6)" : "none" }} />
+              ))}
+            </div>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,150px),1fr))", gap: "9px" }}>
+            {([
+              { label: "Cabelo traseiro", value: hairBack, set: setHairBack, options: [{ value: "hairback_default", label: "Cabelo padrão" }] },
+              { label: "Capacete", value: helmet, set: setHelmet, options: [{ value: "helmet_default", label: "Capacete padrão" }] },
+              { label: "Bandeira", value: flag, set: setFlag, options: [{ value: "flag_default", label: "Bandeira padrão" }] },
+              { label: "Mascote", value: pet, set: setPet, options: [{ value: "pet_default", label: "Pollito Guardião" }] },
+            ] as const).map(slot => (
+              <label key={slot.label} style={{ display: "grid", gap: "5px", color: "#cbd5e1", fontSize: "11px" }}>
+                {slot.label}
+                <select value={slot.value || ""} onChange={e => { slot.set(e.target.value || null); setSaved(false); }} style={{ width: "100%", boxSizing: "border-box", padding: "9px", background: "#020617", border: "1px solid #334155", color: "#fff", borderRadius: "3px" }}>
+                  <option value="">Nenhum</option>
+                  {slot.options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+                </select>
+              </label>
+            ))}
+          </div>
+          <div style={{ color: "#94a3b8", fontSize: "10px", lineHeight: 1.5 }}>Corpo, rosto e olhos acompanham o modelo masculino/feminino. Cada peça acima pode ser ativada ou removida separadamente. Mais opções aparecerão conforme novos sprites forem adicionados.</div>
+        </section>
         <button className="pixel-btn pixel-btn-success" onClick={save} style={{ padding: "10px", cursor: "pointer", color: "#fff" }}>SALVAR PERFIL E AVATAR</button>
         {saved && <span style={{ color: "#4ade80", fontSize: "12px" }}>Perfil e aparência salvos neste dispositivo.</span>}
         <button className="pixel-btn pixel-btn-slate" onClick={onBack} style={{ padding: "10px", cursor: "pointer", color: "#fff" }}>← VOLTAR AO MENU</button>
