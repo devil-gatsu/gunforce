@@ -8,6 +8,7 @@ import {
   PetConfig,
 } from "../constants/avatarSlots.js";
 import { AvatarAssetManager } from "../animation/AvatarAssetManager.js";
+import { DRAGONBOUND_AVATARS } from "../constants/dragonboundAvatarCatalog.js";
 
 export interface AvatarRiderConfig {
   gender?: "male" | "female";
@@ -128,6 +129,24 @@ export class AvatarRiderEntity extends Container {
     this.load();
   }
 
+  private applyOriginalAnchor(sprite: Sprite, itemId: string | null | undefined, slot: "seat" | "neck") {
+    const original = itemId?.startsWith("db-avatar-")
+      ? DRAGONBOUND_AVATARS.find(item => item.id === Number(itemId.slice(10)))
+      : undefined;
+    if (original && original.frame.width > 0 && original.frame.height > 0) {
+      sprite.anchor.set(original.frame.offsetX / original.frame.width, original.frame.offsetY / original.frame.height);
+      if (slot === "neck") {
+        const offset = AVATAR_ANCHORS.neckOffset[this.gender] ?? AVATAR_ANCHORS.neckOffset.male;
+        sprite.position.set(-offset.x, -offset.y);
+      } else {
+        sprite.position.set(0, 0);
+      }
+      return;
+    }
+    sprite.anchor.set(slot === "seat" ? AVATAR_ANCHORS.seat.x : AVATAR_ANCHORS.neck.x, slot === "seat" ? AVATAR_ANCHORS.seat.y : AVATAR_ANCHORS.neck.y);
+    sprite.position.set(0, 0);
+  }
+
   public async load() {
     const loadVersion = ++this.loadVersion;
     const equipmentSnapshot = { ...this.equipment };
@@ -178,6 +197,12 @@ export class AvatarRiderEntity extends Container {
       this.petSprite.texture = textures.pet ?? Texture.EMPTY;
       this.petSprite.tint = AvatarAssetManager.getItemTint(equipmentSnapshot.pet);
       this.petSprite.visible = !!textures.pet;
+
+      // Original Dragonbound pieces use per-frame center anchors, not the Gunforce 64x64 pivot.
+      this.applyOriginalAnchor(this.flagSprite, equipmentSnapshot.flag, "seat");
+      this.applyOriginalAnchor(this.bodySprite, equipmentSnapshot.body, "seat");
+      this.applyOriginalAnchor(this.helmetSprite, equipmentSnapshot.helmet, "neck");
+      this.applyOriginalAnchor(this.eyesSprite, equipmentSnapshot.eyes, "neck");
 
       if (this.equipment.pet) {
         this.petConfig = PET_REGISTRY[this.equipment.pet] ?? null;
