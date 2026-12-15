@@ -56,7 +56,7 @@ export const OfflineLobbyScreen: React.FC<OfflineLobbyScreenProps> = ({ nickname
   const buttonStyle: React.CSSProperties = { padding: "8px 12px", border: "1px solid #334155", borderRadius: "3px", background: "#0f172a", color: "#e2e8f0", cursor: "pointer", fontWeight: 800, fontSize: "10px" };
 
   return (
-    <main style={{ position: "absolute", inset: 0, zIndex: 30, overflowY: "auto", overflowX: "hidden", padding: "clamp(12px,3vw,28px)", background: "radial-gradient(ellipse at 50% 0%,rgba(14,116,144,.24),transparent 50%),#050a14", color: "#e2e8f0", fontFamily: "var(--font-game)" }}>
+    <main onWheel={e => e.stopPropagation()} onTouchMove={e => e.stopPropagation()} style={{ position: "absolute", inset: 0, zIndex: 30, pointerEvents: "auto", overflowY: "auto", overflowX: "hidden", WebkitOverflowScrolling: "touch", overscrollBehaviorY: "contain", touchAction: "pan-y", padding: "clamp(12px,3vw,28px)", background: "radial-gradient(ellipse at 50% 0%,rgba(14,116,144,.24),transparent 50%),#050a14", color: "#e2e8f0", fontFamily: "var(--font-game)" }}>
       <div style={{ width: "min(1120px,100%)", margin: "0 auto", display: "flex", flexDirection: "column", gap: "14px", paddingBottom: "28px" }}>
         <header style={{ ...panel, padding: "14px 18px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px" }}>
           <div><div style={{ color: "#7dd3fc", fontSize: "10px", letterSpacing: "3px" }}>GUNFORCE • CHANNEL 01</div><h1 style={{ margin: "4px 0 0", color: "#facc15", fontSize: "clamp(22px,5vw,32px)" }}>LOBBY CLÁSSICO</h1></div>
