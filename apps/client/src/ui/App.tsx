@@ -26,10 +26,10 @@ export const App: React.FC = () => {
   const [selectedMobileId, setSelectedMobileId] = useState<number>(() => {
     try { return Number(localStorage.getItem("gunforce.mobileId") ?? 0); } catch { return 0; }
   });
-  const [selectedGender] = useState<"male" | "female">(() => {
+  const [selectedGender, setSelectedGender] = useState<"male" | "female">(() => {
     try { return localStorage.getItem("gunforce.gender") === "female" ? "female" : "male"; } catch { return "male"; }
   });
-  const [localNickname] = useState(() => {
+  const [localNickname, setLocalNickname] = useState(() => {
     try { return localStorage.getItem("gunforce.nickname") || "Piloto"; } catch { return "Piloto"; }
   });
 
@@ -258,7 +258,7 @@ export const App: React.FC = () => {
           onBack={() => setScreen("home")}
         />
       )}
-      {screen === "profile" && <ProfileScreen onBack={() => setScreen("home")} />}
+      {screen === "profile" && <ProfileScreen onBack={() => setScreen("home")} onSaved={(nickname, gender) => { setLocalNickname(nickname); setSelectedGender(gender); }} />}
       {screen === "offlineLobby" && (
         <OfflineLobbyScreen
           nickname={localNickname}
