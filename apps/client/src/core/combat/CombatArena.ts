@@ -1098,9 +1098,16 @@ export class CombatArena {
    * would let client and server terrain diverge. Applying only the networked
    * delta (never the vs-bots path) keeps both sides on the server's ellipse.
    */
-  public applyServerTerrainDelta(delta: { x: number; y: number; radius: number; radius_y?: number }) {
+  public applyServerTerrainDelta(delta: {
+    x: number; y: number; radius: number; radius_y?: number;
+    tunnel_deltas?: { x: number; y: number; radius: number; radius_y?: number }[];
+  }) {
     const ry = delta.radius_y && delta.radius_y > 0 ? delta.radius_y : delta.radius * 0.85;
     this.terrain.carveCrater(delta.x, delta.y, delta.radius, ry);
+    for (const segment of delta.tunnel_deltas || []) {
+      const segmentRy = segment.radius_y && segment.radius_y > 0 ? segment.radius_y : segment.radius;
+      this.terrain.carveCrater(segment.x, segment.y, segment.radius, segmentRy);
+    }
   }
 
   private handleTeleportImpact(traj: ShotTrajectory) {
