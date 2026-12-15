@@ -1,241 +1,60 @@
 import React from "react";
 import { useStore } from "../store.js";
 import { MobileSelector } from "../components/MobileSelector.js";
+import { MobileSpritePreview } from "../components/MobileSpritePreview.js";
 import { ChatBox } from "../components/ChatBox.js";
 import { Opcode } from "@gumbound/shared";
+import { MOBILES_DATA } from "../../core/constants/mobiles.js";
 
-export const RoomScreen: React.FC = () => {
-  const { currentRoom, user, connection, setScreen } = useStore();
-
-  if (!currentRoom) return null;
-
-  const players = Object.values(currentRoom.players || {});
-  const teamA = players.filter((p) => p.team === "A");
-  const teamB = players.filter((p) => p.team === "B");
-
-  const myPlayer = players.find((p) => p.id === user?.id) || players[0];
-  const isHost = currentRoom.host_id === user?.id;
-
-  const handleToggleReady = () => {
-    connection.send(Opcode.TOGGLE_READY, {});
-  };
-
-  const handleLeave = () => {
-    connection.send(Opcode.ROOM_LEAVE, {});
-    setScreen("lobby");
-  };
-
-  const handleStartGame = () => {
-    // Host starts match
-    connection.send(Opcode.MATCH_START, { room_id: currentRoom.id });
-  };
-
-  const handleSelectMobile = (id: number) => {
-    connection.send(Opcode.SELECT_MOBILE, { mobile_id: id });
-  };
-
-  return (
-    <div style={{
-      width: "100%",
-      height: "100%",
-      display: "flex",
-      flexDirection: "column",
-      padding: "16px",
-      gap: "12px",
-      boxSizing: "border-box",
-    }}>
-      {/* Room Header */}
-      <div style={{
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        padding: "10px 20px",
-        background: "rgba(15, 23, 42, 0.95)",
-        borderRadius: "8px",
-        border: "1px solid #334155",
-      }}>
-        <div>
-          <span style={{ fontSize: "16px", fontWeight: "bold", color: "#f8fafc" }}>
-            {currentRoom.name}
-          </span>
-          <span style={{ marginLeft: "10px", fontSize: "12px", color: "#94a3b8" }}>
-            [Mapa: {currentRoom.map_id.toUpperCase()}]
-          </span>
-        </div>
-        <button
-          onClick={handleLeave}
-          style={{
-            padding: "6px 14px",
-            background: "#475569",
-            color: "#fff",
-            border: "none",
-            borderRadius: "4px",
-            cursor: "pointer",
-            fontWeight: "bold",
-          }}
-        >
-          Salir al Lobby
-        </button>
-      </div>
-
-      {/* Main Grid: Teams + Mobile selection + Chat */}
-      <div style={{
-        flex: 1,
-        display: "grid",
-        gridTemplateColumns: "1fr 1fr 340px",
-        gap: "12px",
-        minHeight: 0,
-      }}>
-        {/* Team A (Blue) */}
-        <div style={{
-          background: "rgba(15, 23, 42, 0.9)",
-          borderRadius: "8px",
-          border: "2px solid #2563eb",
-          padding: "12px",
-          display: "flex",
-          flexDirection: "column",
-          gap: "8px",
-        }}>
-          <div style={{ fontWeight: "bold", color: "#60a5fa", borderBottom: "1px solid #1e3a8a", paddingBottom: "6px" }}>
-            EQUIPO AZUL (<span className="num-font">{teamA.length}</span>)
-          </div>
-          <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "8px" }}>
-            {teamA.map((p) => (
-              <div
-                key={p.id}
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  padding: "8px 12px",
-                  background: "#1e293b",
-                  borderRadius: "6px",
-                  border: p.ready ? "1px solid #22c55e" : "1px solid #475569",
-                }}
-              >
-                <div>
-                  <div style={{ fontWeight: "bold", color: "#fff", fontSize: "13px" }}>{p.nickname}</div>
-                  <div style={{ fontSize: "11px", color: "#94a3b8" }}>Móvil: #<span className="num-font">{p.mobile}</span></div>
-                </div>
-                <div style={{
-                  padding: "3px 8px",
-                  borderRadius: "4px",
-                  fontSize: "11px",
-                  fontWeight: "bold",
-                  background: p.ready ? "rgba(34, 197, 94, 0.2)" : "rgba(239, 68, 68, 0.2)",
-                  color: p.ready ? "#4ade80" : "#f87171",
-                }}>
-                  {p.ready ? "LISTO" : "ESPERANDO"}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Team B (Red) */}
-        <div style={{
-          background: "rgba(15, 23, 42, 0.9)",
-          borderRadius: "8px",
-          border: "2px solid #dc2626",
-          padding: "12px",
-          display: "flex",
-          flexDirection: "column",
-          gap: "8px",
-        }}>
-          <div style={{ fontWeight: "bold", color: "#f87171", borderBottom: "1px solid #7f1d1d", paddingBottom: "6px" }}>
-            EQUIPO ROJO (<span className="num-font">{teamB.length}</span>)
-          </div>
-          <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "8px" }}>
-            {teamB.map((p) => (
-              <div
-                key={p.id}
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  padding: "8px 12px",
-                  background: "#1e293b",
-                  borderRadius: "6px",
-                  border: p.ready ? "1px solid #22c55e" : "1px solid #475569",
-                }}
-              >
-                <div>
-                  <div style={{ fontWeight: "bold", color: "#fff", fontSize: "13px" }}>{p.nickname}</div>
-                  <div style={{ fontSize: "11px", color: "#94a3b8" }}>Móvil: #<span className="num-font">{p.mobile}</span></div>
-                </div>
-                <div style={{
-                  padding: "3px 8px",
-                  borderRadius: "4px",
-                  fontSize: "11px",
-                  fontWeight: "bold",
-                  background: p.ready ? "rgba(34, 197, 94, 0.2)" : "rgba(239, 68, 68, 0.2)",
-                  color: p.ready ? "#4ade80" : "#f87171",
-                }}>
-                  {p.ready ? "LISTO" : "ESPERANDO"}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Chat */}
-        <ChatBox />
-      </div>
-
-      {/* Bottom Control Bar */}
-      <div style={{
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        padding: "12px 20px",
-        background: "rgba(15, 23, 42, 0.95)",
-        borderRadius: "8px",
-        border: "1px solid #334155",
-        gap: "20px"
-      }}>
-        <div style={{ flex: 1 }}>
-          <div style={{ fontSize: "12px", color: "#94a3b8", marginBottom: "4px" }}>Selecciona tu Móvil:</div>
-          <MobileSelector selectedMobileId={myPlayer?.mobile ?? 0} onSelectMobile={handleSelectMobile} />
-        </div>
-
-        <div style={{ display: "flex", gap: "12px" }}>
-          <button
-            onClick={handleToggleReady}
-            style={{
-              padding: "14px 28px",
-              background: myPlayer?.ready ? "#eab308" : "#16a34a",
-              color: "#fff",
-              border: "none",
-              borderRadius: "6px",
-              cursor: "pointer",
-              fontWeight: "bold",
-              fontSize: "15px",
-            }}
-          >
-            {myPlayer?.ready ? "CANCELAR" : "LISTO"}
-          </button>
-
-          {isHost && (
-            <button
-              onClick={handleStartGame}
-              style={{
-                padding: "14px 32px",
-                background: "#2563eb",
-                color: "#fff",
-                border: "none",
-                borderRadius: "6px",
-                cursor: "pointer",
-                fontWeight: "bold",
-                fontSize: "15px",
-                boxShadow: "0 0 15px rgba(37,99,235,0.5)",
-              }}
-            >
-              EMPEZAR JUEGO
-            </button>
-          )}
-        </div>
-      </div>
-    </div>
-  );
+const panel:React.CSSProperties={background:"linear-gradient(180deg,#087da9,#004d73)",border:"3px solid #06415c",borderRadius:9,boxShadow:"inset 0 0 0 2px #55d9e8,0 3px 0 #00364e"};
+const button:React.CSSProperties={padding:"10px 15px",background:"linear-gradient(#eaffff,#65d8eb 48%,#0b8bb6 51%,#00618d)",border:"2px solid #c6f8ff",borderRadius:7,color:"#fff",fontWeight:900,textShadow:"1px 2px #00425c",cursor:"pointer"};
+export const RoomScreen:React.FC=()=>{
+ const {currentRoom,user,connection,setScreen}=useStore();
+ if(!currentRoom)return null;
+ const players=Object.values(currentRoom.players||{});
+ const teamA=players.filter(p=>p.team==="A"),teamB=players.filter(p=>p.team==="B");
+ const myPlayer=players.find(p=>p.id===user?.id)||players[0];
+ const isHost=currentRoom.host_id===user?.id;
+ const handleToggleReady=()=>connection.send(Opcode.TOGGLE_READY,{});
+ const handleLeave=()=>{connection.send(Opcode.ROOM_LEAVE,{});setScreen("lobby");};
+ const handleStartGame=()=>connection.send(Opcode.MATCH_START,{room_id:currentRoom.id});
+ const handleSelectMobile=(id:number)=>connection.send(Opcode.SELECT_MOBILE,{mobile_id:id});
+ const renderTeam=(team:typeof teamA,label:string,color:string)=>{
+  const max=4;
+  return <section style={{...panel,padding:9,minWidth:0,display:"flex",flexDirection:"column",gap:7}}>
+   <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",borderBottom:"2px solid rgba(255,255,255,.25)",padding:"3px 4px 8px",color:"#fff"}}><strong style={{fontSize:13,textShadow:"1px 2px #00425c"}}>{label}</strong><b style={{fontSize:11,color:"#d9fbff"}}>{team.length}/{max}</b></div>
+   <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:6}}>
+    {Array.from({length:max},(_,i)=>{const p=team[i];const mobileId=p?.mobile??0;return <div key={p?.id||i} style={{minHeight:112,display:"grid",placeItems:"center",alignContent:"center",gap:3,padding:5,background:p?"linear-gradient(145deg,#087eaa,#004767)":"rgba(0,52,77,.45)",border:p?.ready?"2px solid #76ed91":"2px solid #08749a",borderRadius:5,textAlign:"center"}}>
+      {p?<><MobileSpritePreview mobileId={mobileId} size={58}/><strong style={{fontSize:10,overflow:"hidden",textOverflow:"ellipsis",maxWidth:"100%"}}>{p.nickname}</strong><small style={{fontSize:8,color:"#c9f7ff"}}>{MOBILES_DATA[mobileId]?.name||"Mobile"} • {p.ready?"PRONTO":"AGUARDANDO"}</small></>:<><span style={{fontSize:24,color:"#58c9df"}}>＋</span><small style={{fontSize:9,color:"#b8eaf2"}}>VAGA LIVRE</small></>}
+    </div>})}
+   </div>
+  </section>;
+ };
+ return <main onWheel={e=>e.stopPropagation()} onTouchMove={e=>e.stopPropagation()} style={{position:"absolute",inset:0,zIndex:30,pointerEvents:"auto",overflowY:"auto",overflowX:"hidden",WebkitOverflowScrolling:"touch",overscrollBehaviorY:"contain",touchAction:"pan-y",padding:"clamp(8px,1.7vw,18px)",background:"radial-gradient(ellipse at 50% 0%,#b5f1ec,#4aa9c0 48%,#164f76)",color:"#eaffff",fontFamily:"var(--font-game)"}}>
+  <div style={{width:"min(1180px,100%)",margin:"0 auto",display:"grid",gap:9}}>
+   <header style={{...panel,padding:"9px 13px",display:"flex",justifyContent:"space-between",alignItems:"center",gap:10,flexWrap:"wrap",background:"linear-gradient(90deg,#11c7ce,#0787ae)"}}>
+    <div><small style={{fontSize:9,color:"#00435b",letterSpacing:2}}>GUNFORCE • SALA MULTIPLAYER</small><h1 style={{fontSize:"clamp(17px,2.5vw,24px)",margin:"3px 0",textShadow:"2px 2px #00425c"}}>{currentRoom.name}</h1><small style={{fontSize:9,color:"#d8fbff"}}>MAPA: {currentRoom.map_id.toUpperCase()} • ID {currentRoom.id.slice(0,8)}</small></div>
+    <button onClick={handleLeave} style={button}>◀ SAIR DA SALA</button>
+   </header>
+   <section style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) 190px minmax(0,1fr)",gap:8,alignItems:"stretch"}}>
+    {renderTeam(teamA,"TIME AZUL","#45b9ef")}
+    <section style={{...panel,padding:9,background:"linear-gradient(180deg,#ffb34d,#d87821)",borderColor:"#79421c",boxShadow:"inset 0 0 0 2px #ffe3a1,0 3px 0 #66330f",color:"#542d12",display:"flex",flexDirection:"column",gap:8,justifyContent:"center",textAlign:"center"}}>
+      <strong style={{fontSize:13}}>CONFIGURAÇÃO</strong><div style={{height:84,display:"grid",placeItems:"center",background:"#77421d",border:"2px solid #ffe7aa",borderRadius:5,color:"#fff"}}><span style={{fontSize:10}}>MAPA ATUAL<br/><b style={{fontSize:18}}>{currentRoom.map_id.toUpperCase()}</b></span></div>
+      <div style={{fontSize:10,fontWeight:900}}>MODO DE JOGO<br/><b style={{fontSize:12}}>CLASSIC BATTLE</b></div>
+      <div style={{fontSize:10,fontWeight:900}}>JOGADORES<br/><b style={{fontSize:17}}>{players.length}</b></div>
+      <div style={{fontSize:9}}>HOST: {isHost?"VOCÊ":currentRoom.host_id}</div>
+    </section>
+    {renderTeam(teamB,"TIME VERMELHO","#ef7777")}
+   </section>
+   <section style={{display:"grid",gridTemplateColumns:"minmax(0,1.45fr) minmax(240px,.8fr)",gap:9,minHeight:220}}>
+    <div style={{...panel,padding:10,minWidth:0}}><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,marginBottom:8}}><strong style={{fontSize:12}}>ESCOLHA SEU MOBILE</strong><span style={{fontSize:9,color:"#c9f7ff"}}>{MOBILES_DATA[myPlayer?.mobile??0]?.name||"Armor"}</span></div><MobileSelector selectedMobileId={myPlayer?.mobile??0} onSelectMobile={handleSelectMobile}/><div style={{fontSize:9,color:"#bceefa",marginTop:8}}>Selecione seu mobile antes de marcar presença. O líder da sala poderá iniciar a batalha quando todos estiverem prontos.</div></div>
+    <div style={{...panel,padding:8,minHeight:220,overflow:"hidden"}}><ChatBox/></div>
+   </section>
+   <footer style={{...panel,padding:10,display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,flexWrap:"wrap"}}>
+    <div style={{fontSize:10,color:"#c8f7ff"}}>STATUS: <b style={{color:myPlayer?.ready?"#9affad":"#fff2a6"}}>{myPlayer?.ready?"PRONTO":"AGUARDANDO"}</b></div>
+    <div style={{display:"flex",gap:7,flexWrap:"wrap"}}><button onClick={handleToggleReady} style={{...button,background:myPlayer?.ready?"linear-gradient(#fff0c2,#d89a31)":"linear-gradient(#eaffdd,#6ccf76 48%,#258b4a 51%,#14652f)"}}>{myPlayer?.ready?"CANCELAR":"ESTOU PRONTO"}</button>{isHost&&<button onClick={handleStartGame} style={{...button,padding:"11px 26px",background:"linear-gradient(#f8ffcf,#b7e65a 48%,#4d9b30 51%,#28712b)"}}>▶ INICIAR JOGO</button>}</div>
+   </footer>
+  </div>
+  <style>{`@media(max-width:760px){main>div>section:first-of-type{grid-template-columns:1fr!important}main>div>section:first-of-type>section:nth-child(2){order:-1;min-height:120px}main>div>section:nth-of-type(2){grid-template-columns:1fr!important}}`}</style>
+ </main>;
 };
-
