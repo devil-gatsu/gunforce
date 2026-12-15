@@ -18,7 +18,13 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onBack, onSaved })
     try { return JSON.parse(localStorage.getItem("gunforce.avatarEquipment") || "{}").helmet || null; } catch { return null; }
   });
   const [hairBack, setHairBack] = useState<string | null>(() => {
-    try { return JSON.parse(localStorage.getItem("gunforce.avatarEquipment") || "{}").hairBack || null; } catch { return null; }
+    try { const saved = JSON.parse(localStorage.getItem("gunforce.avatarEquipment") || "{}"); return saved.hairBack ?? "hairback_default"; } catch { return "hairback_default"; }
+  });
+  const [flag, setFlag] = useState<string | null>(() => {
+    try { const saved = JSON.parse(localStorage.getItem("gunforce.avatarEquipment") || "{}"); return saved.flag === undefined ? "flag_default" : saved.flag; } catch { return "flag_default"; }
+  });
+  const [pet, setPet] = useState<string | null>(() => {
+    try { const saved = JSON.parse(localStorage.getItem("gunforce.avatarEquipment") || "{}"); return saved.pet === undefined ? "pet_default" : saved.pet; } catch { return "pet_default"; }
   });
   const [saved, setSaved] = useState(false);
   const [progress, setProgress] = useState(() => ProgressionManager.getProfile());
@@ -34,8 +40,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onBack, onSaved })
     const equipment: AvatarEquipment = {
       helmet,
       hairBack,
-      flag: null,
-      pet: null,
+      flag,
+      pet,
     };
     setNickname(clean);
     try {
@@ -105,8 +111,16 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onBack, onSaved })
             <input type="checkbox" checked={!!helmet} onChange={e => { setHelmet(e.target.checked ? (helmet || "helmet_default") : null); setSaved(false); }} />
             Capacete padrão
           </label>
+          <label style={{ display: "flex", alignItems: "center", gap: "10px", padding: "11px", background: "#0f172a", border: "1px solid #334155", borderRadius: "4px", color: "#e2e8f0", fontSize: "13px" }}>
+            <input type="checkbox" checked={!!flag} onChange={e => { setFlag(e.target.checked ? "flag_default" : null); setSaved(false); }} />
+            Bandeira padrão
+          </label>
+          <label style={{ display: "flex", alignItems: "center", gap: "10px", padding: "11px", background: "#0f172a", border: "1px solid #334155", borderRadius: "4px", color: "#e2e8f0", fontSize: "13px" }}>
+            <input type="checkbox" checked={!!pet} onChange={e => { setPet(e.target.checked ? "pet_default" : null); setSaved(false); }} />
+            Mascote padrão
+          </label>
         </div>
-        <p style={{ margin: 0, color: "#94a3b8", fontSize: "11px", lineHeight: 1.5 }}>As opções usam os sprites já existentes no jogo. Bandeiras e mascotes continuam desativados; novos visuais poderão ser adicionados quando houver artes próprias.</p>
+        <p style={{ margin: 0, color: "#94a3b8", fontSize: "11px", lineHeight: 1.5 }}>As opções usam peças independentes já presentes no repositório: corpo, rosto, olhos, cabelo, capacete, bandeira e mascote. Óculos e outros acessórios poderão ser adicionados quando houver sprites correspondentes.</p>
         <button className="pixel-btn pixel-btn-success" onClick={save} style={{ padding: "10px", cursor: "pointer", color: "#fff" }}>SALVAR PERFIL E AVATAR</button>
         {saved && <span style={{ color: "#4ade80", fontSize: "12px" }}>Perfil e aparência salvos neste dispositivo.</span>}
         <button className="pixel-btn pixel-btn-slate" onClick={onBack} style={{ padding: "10px", cursor: "pointer", color: "#fff" }}>← VOLTAR AO MENU</button>
