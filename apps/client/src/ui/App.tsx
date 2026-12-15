@@ -44,7 +44,7 @@ export const App: React.FC = () => {
     if (arena) arena.setPlayerMobile(mobileId);
   };
 
-  const handleStartSolo = async (requestedBotCount = 1) => {
+  const handleStartSolo = async (requestedBotCount = 1, requestedDifficulty: "easy" | "normal" | "hard" = "normal") => {
     const globals = window as unknown as { __arena?: CombatArena; __engine?: import("../core/engine/GameEngine.js").GameEngine };
     let arena = globals.__arena;
     if (!arena && globals.__engine) {
@@ -60,6 +60,7 @@ export const App: React.FC = () => {
       arena.setPlayerNickname(localNickname);
       arena.setPlayerAvatarEquipment(selectedAvatarEquipment);
       arena.setBotCount(requestedBotCount);
+      arena.setBotDifficulty(requestedDifficulty);
       setArenaInstance(arena);
       setScreen("arena");
     }
