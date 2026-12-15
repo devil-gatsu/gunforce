@@ -48,6 +48,7 @@ export class MobileEntity extends Container {
   private spriteContainer: Container;
   private animSprite?: AnimatedSprite;
   private animTextures?: MobileAnimationTextures;
+  private spriteLoadVersion = 0;
   private currentAnimName: string = "normal";
   public pilot: AvatarRiderEntity;
 
@@ -160,8 +161,13 @@ export class MobileEntity extends Container {
   }
 
   public async loadSprite() {
+    const requestedMobileType = this.mobileType;
+    const loadVersion = ++this.spriteLoadVersion;
     try {
-      const textures = await MobileSpriteManager.loadMobileTextures(this.mobileType);
+      const textures = await MobileSpriteManager.loadMobileTextures(requestedMobileType);
+      // Sprite requests can finish out of order (Armor is loaded during construction).
+      // Ignore stale responses so an older Armor request cannot replace the chosen mobile.
+      if (loadVersion !== this.spriteLoadVersion || requestedMobileType !== this.mobileType) return;
       this.animTextures = textures;
 
       // Hide fallback body once authentic sprite textures are available
