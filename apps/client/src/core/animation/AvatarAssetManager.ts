@@ -1,5 +1,5 @@
 import { Assets, Rectangle, Texture } from "pixi.js";
-import { DRAGONBOUND_AVATARS } from "../constants/dragonboundAvatarCatalog.js";
+import { DRAGONBOUND_AVATARS, dragonboundAvatarSrc } from "../constants/dragonboundAvatarCatalog.js";
 import { AvatarSlotKey, AvatarEquipment } from "../constants/avatarSlots.js";
 
 const ASSET_BASE = import.meta.env.BASE_URL;
@@ -54,15 +54,15 @@ export class AvatarAssetManager {
 
     const loadPromise = (async () => {
       try {
-        const dragonboundId = itemId.match(/^db-avatar-(\\d+)$/)?.[1];
+        const dragonboundId = itemId.match(/^db-avatar-(\d+)$/)?.[1];
         if (dragonboundId) {
           const avatar = DRAGONBOUND_AVATARS.find(item => item.id === Number(dragonboundId));
           if (!avatar) return null;
-          const sheet = await Assets.load<Texture>(avatar.src);
+          const sheet = await Assets.load<Texture>(dragonboundAvatarSrc(avatar));
           if (sheet?.source) sheet.source.scaleMode = "nearest";
           const texture = new Texture({
             source: sheet.source,
-            frame: new Rectangle(avatar.frame.x, 0, avatar.frame.width, avatar.frame.height),
+            frame: new Rectangle(avatar.frame.x, avatar.frame.y, avatar.frame.width, avatar.frame.height),
           });
           texture.source.scaleMode = "nearest";
           this.textureCache.set(itemId, texture);
