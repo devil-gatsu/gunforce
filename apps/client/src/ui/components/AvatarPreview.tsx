@@ -50,9 +50,9 @@ export const AvatarPreview: React.FC<AvatarPreviewProps> = ({ gender = "male", e
       const frame = item.frame;
       return <div key={item.id} aria-hidden="true" style={{
         position: "absolute", left: `calc(50% - ${frame.offsetX * scale}px)`, top: `calc(65% - ${frame.offsetY * scale}px)`,
-        width: frame.width * scale, height: frame.height * scale, zIndex: z,
+        width: frame.width, height: frame.height, zIndex: z, transform: `scale(${scale})`, transformOrigin: "top left",
         backgroundImage: `url("${dragonboundAvatarSrc(item)}")`, backgroundRepeat: "no-repeat",
-        backgroundPosition: `-${frame.x * scale}px -${frame.y * scale}px`,
+        backgroundPosition: `-${frame.x}px -${frame.y}px`,
         backgroundSize: "auto", imageRendering: "pixelated", pointerEvents: "none",
       }} />;
     })}
