@@ -368,7 +368,10 @@ func SimulateProjectileAdv(
 	} else if hitType == HitTerrain {
 		// Self-arm gate: shooter cannot be splashed by own shell inside 20px of muzzle.
 		origin := cfg.Origin
-		damages = CalculateRadialDamage(impactPos, mobiles, cfg.BaseDamage, cfg.BlastRadius*1.5, &origin)
+		radialDamages := CalculateRadialDamage(impactPos, mobiles, cfg.BaseDamage, cfg.BlastRadius*1.5, &origin)
+		for id, dmg := range radialDamages {
+			if dmg > damages[id] { damages[id] = dmg }
+		}
 
 		if cfg.BlastRadius > 0 {
 			// Canonical GunBound crater: wider than tall (aspect 1.0 : 0.85).
