@@ -8,6 +8,7 @@ import { WeatherDefinition, WeatherSlotItem, WeatherRoundInfo, WEATHER_DEFINITIO
 interface ArenaScreenProps {
   arena: CombatArena | null;
   initialMobileId?: number;
+  initialGender?: "male" | "female";
   onExit?: () => void;
 }
 
@@ -30,7 +31,7 @@ const ITEM_LABEL: Record<"dual" | "dual_plus" | "teleport", string> = {
   teleport: "TP",
 };
 
-export const ArenaScreen: React.FC<ArenaScreenProps> = ({ arena, initialMobileId = 0 }) => {
+export const ArenaScreen: React.FC<ArenaScreenProps> = ({ arena, initialMobileId = 0, initialGender = "male" }) => {
   const [playerMobileId, setPlayerMobileId] = useState<number>(initialMobileId);
   const [playerGender, setPlayerGender] = useState<"male" | "female">("male");
   const [, setBotMobileId] = useState<number>(1);
@@ -321,7 +322,11 @@ export const ArenaScreen: React.FC<ArenaScreenProps> = ({ arena, initialMobileId
   useEffect(() => {
     if (!arena) return;
 
-    setPlayerMobileId(arena.player.mobileType);
+    // Apply the garage/profile selections at the engine level before syncing HUD state.
+    arena.setPlayerMobile(initialMobileId);
+    arena.setPlayerGender(initialGender);
+    setPlayerMobileId(initialMobileId);
+    setPlayerGender(initialGender);
     setBotMobileId(arena.bot.mobile.mobileType);
     setAngle(arena.player.getTrueAimAngle());
     setChassisAngle(arena.player.angleDeg);
@@ -517,7 +522,7 @@ export const ArenaScreen: React.FC<ArenaScreenProps> = ({ arena, initialMobileId
       window.removeEventListener("resize", updateHudBounds);
       clearTimeout(hudTimer);
     };
-  }, [arena]);
+  }, [arena, initialMobileId, initialGender]);
 
   const handleSelectShotType = (type: number) => {
     if (!isPlayerTurnActive) return;
