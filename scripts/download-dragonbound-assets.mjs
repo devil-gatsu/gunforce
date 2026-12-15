@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { access, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const catalogPath = "apps/client/src/core/constants/dragonboundAvatarCatalog.ts";
@@ -15,6 +15,8 @@ const workers = Array.from({ length: 12 }, async () => {
   while (uniqueFiles.length) {
     const filename = uniqueFiles.pop();
     if (!filename) return;
+    const destination = path.join(outputDir, filename);
+    try { await access(destination); completed++; continue; } catch {}
     const url = "https://raw.githubusercontent.com/sdykae/Dragonbound-Clone/master/client/static/images/avatars/" + filename;
     let lastError;
     for (let attempt = 1; attempt <= 3; attempt++) {
@@ -27,7 +29,7 @@ const workers = Array.from({ length: 12 }, async () => {
         if (!response.ok) throw new Error("HTTP " + response.status + " for " + filename);
         const bytes = Buffer.from(await response.arrayBuffer());
         if (bytes.length < 64) throw new Error("Invalid image payload for " + filename);
-        await writeFile(path.join(outputDir, filename), bytes);
+        await writeFile(destination, bytes);
         completed++;
         break;
       } catch (error) {
