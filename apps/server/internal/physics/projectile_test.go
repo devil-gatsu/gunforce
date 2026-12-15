@@ -63,3 +63,41 @@ func TestProjectileWithWind(t *testing.T) {
 			shotTailwind.ImpactPos.X, shotNoWind.ImpactPos.X)
 	}
 }
+
+func TestPhoenixShot2TurnsIntoVerticalDive(t *testing.T) {
+	terrain := NewFlatTerrain(2400, 1600, 1500)
+	result := SimulateProjectileAdv(ProjectileConfig{
+		Origin:      Vec2{X: 100, Y: 1000},
+		AngleDeg:    55,
+		Power:       70,
+		By:          375,
+		Ax:          66,
+		Ay:          0.70,
+		BaseDamage:  220,
+		BlastRadius: 42,
+		Facing:      1,
+		PhoenixDive: true,
+	}, terrain, nil)
+
+	if len(result.Trajectory) < 80 {
+		t.Fatalf("expected a full rising and diving trajectory, got %d points", len(result.Trajectory))
+	}
+
+	// The 1200ms phase change is the 75th 16ms sample. From there the
+	// projectile must hold X and continue downward (screen-space Y increases).
+	diveIndex := 75
+	before := result.Trajectory[diveIndex-1]
+	firstDive := result.Trajectory[diveIndex]
+	last := result.Trajectory[len(result.Trajectory)-1]
+	if firstDive.X <= before.X {
+		t.Fatalf("Phoenix should travel horizontally during its climb: before=%v dive=%v", before, firstDive)
+	}
+	for i := diveIndex + 1; i < len(result.Trajectory); i++ {
+		if math.Abs(result.Trajectory[i].X-firstDive.X) > 0.001 {
+			t.Fatalf("Phoenix dive must remain vertical at sample %d: x=%f, expected %f", i, result.Trajectory[i].X, firstDive.X)
+		}
+	}
+	if last.Y <= firstDive.Y {
+		t.Fatalf("Phoenix dive should descend after the transition: first=%v last=%v", firstDive, last)
+	}
+}
