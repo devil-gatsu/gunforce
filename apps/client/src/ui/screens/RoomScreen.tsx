@@ -19,7 +19,7 @@ export const RoomScreen:React.FC=()=>{
  const handleLeave=()=>{connection.send(Opcode.ROOM_LEAVE,{});setScreen("lobby");};
  const handleStartGame=()=>connection.send(Opcode.MATCH_START,{room_id:currentRoom.id});
  const handleSelectMobile=(id:number)=>connection.send(Opcode.SELECT_MOBILE,{mobile_id:id});
- const renderTeam=(team:typeof teamA,label:string,color:string)=>{
+ const renderTeam=(team:typeof teamA,label:string)=>{
   const max=4;
   return <section style={{...panel,padding:9,minWidth:0,display:"flex",flexDirection:"column",gap:7}}>
    <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",borderBottom:"2px solid rgba(255,255,255,.25)",padding:"3px 4px 8px",color:"#fff"}}><strong style={{fontSize:13,textShadow:"1px 2px #00425c"}}>{label}</strong><b style={{fontSize:11,color:"#d9fbff"}}>{team.length}/{max}</b></div>
@@ -37,14 +37,14 @@ export const RoomScreen:React.FC=()=>{
     <button onClick={handleLeave} style={button}>◀ SAIR DA SALA</button>
    </header>
    <section style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) 190px minmax(0,1fr)",gap:8,alignItems:"stretch"}}>
-    {renderTeam(teamA,"TIME AZUL","#45b9ef")}
+    {renderTeam(teamA,"TIME AZUL")}
     <section style={{...panel,padding:9,background:"linear-gradient(180deg,#ffb34d,#d87821)",borderColor:"#79421c",boxShadow:"inset 0 0 0 2px #ffe3a1,0 3px 0 #66330f",color:"#542d12",display:"flex",flexDirection:"column",gap:8,justifyContent:"center",textAlign:"center"}}>
       <strong style={{fontSize:13}}>CONFIGURAÇÃO</strong><div style={{height:84,display:"grid",placeItems:"center",background:"#77421d",border:"2px solid #ffe7aa",borderRadius:5,color:"#fff"}}><span style={{fontSize:10}}>MAPA ATUAL<br/><b style={{fontSize:18}}>{currentRoom.map_id.toUpperCase()}</b></span></div>
       <div style={{fontSize:10,fontWeight:900}}>MODO DE JOGO<br/><b style={{fontSize:12}}>CLASSIC BATTLE</b></div>
       <div style={{fontSize:10,fontWeight:900}}>JOGADORES<br/><b style={{fontSize:17}}>{players.length}</b></div>
       <div style={{fontSize:9}}>HOST: {isHost?"VOCÊ":currentRoom.host_id}</div>
     </section>
-    {renderTeam(teamB,"TIME VERMELHO","#ef7777")}
+    {renderTeam(teamB,"TIME VERMELHO")}
    </section>
    <section style={{display:"grid",gridTemplateColumns:"minmax(0,1.45fr) minmax(240px,.8fr)",gap:9,minHeight:220}}>
     <div style={{...panel,padding:10,minWidth:0}}><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,marginBottom:8}}><strong style={{fontSize:12}}>ESCOLHA SEU MOBILE</strong><span style={{fontSize:9,color:"#c9f7ff"}}>{MOBILES_DATA[myPlayer?.mobile??0]?.name||"Armor"}</span></div><MobileSelector selectedMobileId={myPlayer?.mobile??0} onSelectMobile={handleSelectMobile}/><div style={{fontSize:9,color:"#bceefa",marginTop:8}}>Selecione seu mobile antes de marcar presença. O líder da sala poderá iniciar a batalha quando todos estiverem prontos.</div></div>
