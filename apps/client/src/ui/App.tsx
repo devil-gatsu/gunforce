@@ -5,6 +5,9 @@ import { LoginScreen } from "./screens/LoginScreen.js";
 import { LobbyScreen } from "./screens/LobbyScreen.js";
 import { RoomScreen } from "./screens/RoomScreen.js";
 import { MatchHUD } from "./screens/MatchHUD.js";
+import { HomeScreen } from "./screens/HomeScreen.js";
+import { GarageScreen } from "./screens/GarageScreen.js";
+import { ProfileScreen } from "./screens/ProfileScreen.js";
 import { CombatArena } from "../core/combat/CombatArena.js";
 import { Opcode, ChannelState, RoomState, ProjectileResultState } from "@gumbound/shared";
 
@@ -19,6 +22,32 @@ export const App: React.FC = () => {
   const [winnerTeam, setWinnerTeam] = useState<string | undefined>(undefined);
 
   const [arenaInstance, setArenaInstance] = useState<CombatArena | null>(null);
+  const [selectedMobileId, setSelectedMobileId] = useState<number>(() => {
+    try { return Number(localStorage.getItem("gunforce.mobileId") ?? 0); } catch { return 0; }
+  });
+
+  const handleSelectGarageMobile = (mobileId: number) => {
+    setSelectedMobileId(mobileId);
+    try { localStorage.setItem("gunforce.mobileId", String(mobileId)); } catch {}
+    const arena = (window as unknown as { __arena?: CombatArena }).__arena;
+    if (arena) arena.setPlayerMobile(mobileId);
+  };
+
+  const handleStartSolo = () => {
+    const globals = window as unknown as { __arena?: CombatArena; __engine?: import("../core/engine/GameEngine.js").GameEngine };
+    let arena = globals.__arena;
+    if (!arena && globals.__engine) {
+      arena = new CombatArena(globals.__engine);
+      globals.__arena = arena;
+    } else if (arena) {
+      void arena.resetMap();
+    }
+    if (arena) {
+      arena.setPlayerMobile(selectedMobileId);
+      setArenaInstance(arena);
+      setScreen("arena");
+    }
+  };
 
   useEffect(() => {
     // Acquire CombatArena from window
@@ -59,9 +88,14 @@ export const App: React.FC = () => {
 
     connection.handler.on(Opcode.MATCH_START, () => {
       setWinnerTeam(undefined);
+      const globals = window as unknown as { __arena?: CombatArena; __engine?: import("../core/engine/GameEngine.js").GameEngine };
+      let arena = globals.__arena;
+      if (!arena && globals.__engine) {
+        arena = new CombatArena(globals.__engine);
+        globals.__arena = arena;
+      }
+      if (arena) { arena.serverAuthoritative = true; setArenaInstance(arena); }
       setScreen("match");
-      const arena = (window as unknown as { __arena?: CombatArena }).__arena;
-      if (arena) arena.serverAuthoritative = true;
     });
 
     // Server-authoritative crater (P0-2): the server sims its own terrain and
@@ -134,6 +168,21 @@ export const App: React.FC = () => {
         backdropFilter: "blur(8px)",
       }}>
         <button
+          onClick={() => setScreen("home")}
+          style={{
+            background: screen === "home" ? "#0284c7" : "transparent",
+            color: "#ffffff",
+            border: "none",
+            borderRadius: "14px",
+            padding: "4px 12px",
+            fontSize: "11px",
+            fontWeight: 800,
+            cursor: "pointer",
+          }}
+        >
+          🏠 Menu
+        </button>
+        <button
           onClick={() => setScreen("arena")}
           style={{
             background: screen === "arena" ? "#0284c7" : "transparent",
@@ -183,7 +232,23 @@ export const App: React.FC = () => {
       </div>
 
       {/* Screen views */}
-      {screen === "arena" && <ArenaScreen arena={arenaInstance} />}
+      {screen === "home" && (
+        <HomeScreen
+          onStartSolo={handleStartSolo}
+          onOpenGarage={() => setScreen("garage")}
+          onOpenProfile={() => setScreen("profile")}
+          onOpenMultiplayer={() => setScreen("login")}
+        />
+      )}
+      {screen === "garage" && (
+        <GarageScreen
+          selectedMobileId={selectedMobileId}
+          onSelectMobile={handleSelectGarageMobile}
+          onBack={() => setScreen("home")}
+        />
+      )}
+      {screen === "profile" && <ProfileScreen onBack={() => setScreen("home")} />}
+      {screen === "arena" && <ArenaScreen arena={arenaInstance} initialMobileId={selectedMobileId} />}
       {screen === "login" && <LoginScreen />}
       {screen === "lobby" && <LobbyScreen />}
       {screen === "room" && <RoomScreen />}
