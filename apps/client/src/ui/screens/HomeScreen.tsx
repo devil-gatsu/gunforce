@@ -5,6 +5,7 @@ interface HomeScreenProps {
   onOpenGarage: () => void;
   onOpenProfile: () => void;
   onOpenMultiplayer: () => void;
+  onOpenLobby: () => void;
 }
 
 const actionStyle: React.CSSProperties = {
@@ -19,7 +20,7 @@ const actionStyle: React.CSSProperties = {
 };
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({
-  onStartSolo, onOpenGarage, onOpenProfile, onOpenMultiplayer,
+  onStartSolo, onOpenGarage, onOpenProfile, onOpenMultiplayer, onOpenLobby,
 }) => (
   <main style={{
     position: "absolute", inset: 0, zIndex: 30, pointerEvents: "auto",
@@ -34,7 +35,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       <p style={{ color: "#cbd5e1", fontSize: "15px", margin: "0 0 12px" }}>Escolha seu modo de jogo e prepare-se para a batalha.</p>
       <button className="pixel-btn pixel-btn-primary" style={{ ...actionStyle, background: "linear-gradient(180deg,#0284c7,#075985)" }} onClick={onStartSolo}>⚔️ JOGAR SOLO</button>
       <button className="pixel-btn pixel-btn-slate" style={actionStyle} onClick={onOpenGarage}>🚀 GARAGEM — ESCOLHER MÓVEL</button>
-      <button className="pixel-btn pixel-btn-slate" style={actionStyle} onClick={onOpenProfile}>👤 PERFIL DO JOGADOR</button>
+      <button className="pixel-btn pixel-btn-slate" style={actionStyle} onClick={onOpenProfile}>👤 PERFIL E AVATAR</button>
+      <button className="pixel-btn pixel-btn-slate" style={actionStyle} onClick={onOpenLobby}>🏛️ LOBBY — SALAS LOCAIS</button>
       <button className="pixel-btn pixel-btn-slate" style={actionStyle} onClick={onOpenMultiplayer}>🌐 LOGIN / MULTIPLAYER</button>
       <div style={{ marginTop: "12px", color: "#64748b", fontSize: "11px", lineHeight: 1.6 }}>
         MODO SOLO DISPONÍVEL NO NAVEGADOR • PROGRESSO LOCAL NESTE DISPOSITIVO
