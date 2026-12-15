@@ -1,6 +1,8 @@
 import { Assets, Texture } from "pixi.js";
 import { AvatarSlotKey, AvatarEquipment } from "../constants/avatarSlots.js";
 
+const ASSET_BASE = import.meta.env.BASE_URL;
+
 export class AvatarAssetManager {
   private static textureCache: Map<string, Texture> = new Map();
   private static loadingPromises: Map<string, Promise<Texture | null>> = new Map();
@@ -11,10 +13,13 @@ export class AvatarAssetManager {
    * Full URLs or paths starting with "/" are preserved.
    */
   public static resolveItemPath(itemId: string): string {
-    if (itemId.startsWith("/") || itemId.startsWith("http://") || itemId.startsWith("https://")) {
+    if (itemId.startsWith("http://") || itemId.startsWith("https://")) {
       return itemId;
     }
-    return `/sprites/avatars/default/${itemId}.png`;
+    if (itemId.startsWith("/")) {
+      return `${ASSET_BASE}${itemId.slice(1)}`;
+    }
+    return `${ASSET_BASE}sprites/avatars/default/${itemId}.png`;
   }
 
   /**
