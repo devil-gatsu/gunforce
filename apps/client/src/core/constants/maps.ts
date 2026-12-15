@@ -18,13 +18,15 @@ export interface MapDef {
   botSpawn: { x: number; y: number };
 }
 
+const ASSET_BASE = import.meta.env.BASE_URL;
+
 export const MAPS: Record<string, MapDef> = {
   metamine: {
     id: 9,
     key: "metamine",
     name: "Meta Mine",
-    fg: "/maps/metamine/terreno_metamine.png",
-    bg: "/maps/metamine/fondo_metamine.jpg",
+    fg: `${ASSET_BASE}maps/metamine/terreno_metamine.png`,
+    bg: `${ASSET_BASE}maps/metamine/fondo_metamine.jpg`,
     width: 1409,
     height: 1250, // 360 sky + 760 bridge + 130 bottom abyss clearance
     fgWidth: 1409,
