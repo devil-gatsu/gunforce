@@ -706,6 +706,13 @@ export class CombatArena {
     }
   }
 
+  public setBotDifficulty(difficulty: "easy" | "normal" | "hard") {
+    const skill = difficulty === "easy" ? 0.52 : difficulty === "hard" ? 0.74 : 0.64;
+    for (const bot of this.bots) {
+      bot.difficulty = skill;
+    }
+  }
+
   public resetToSingleBot() {
     while (this.bots.length > 1) {
       const removed = this.bots.pop();
