@@ -74,8 +74,8 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ onBack, onEquipmentChang
               return (
                 <article key={item.id} style={{ padding: "13px", background: "#08111f", border: isEquipped ? "1px solid #4ade80" : "1px solid #26364d", borderRadius: "5px", display: "grid", gap: "9px" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                    <div style={{ width: "58px", height: "58px", display: "grid", placeItems: "center", background: "linear-gradient(145deg,#172554,#020617)", border: "1px solid #334155", borderRadius: "5px" }}>
-                      <span style={{ fontSize: "31px", filter: `drop-shadow(0 0 5px #${swatch})`, color: `#${swatch}` }}>{item.slot === "helmet" ? "⛑" : "✂"}</span>
+                    <div style={{ width: "58px", height: "58px", display: "grid", placeItems: "center", background: "linear-gradient(145deg,#172554,#020617)", border: "1px solid #334155", borderRadius: "5px", overflow: "hidden" }}>
+                      <img alt="" src={`${import.meta.env.BASE_URL}sprites/avatars/default/${item.baseItemId}.png`} style={{ width: "54px", height: "54px", objectFit: "contain", imageRendering: "pixelated", filter: item.id.includes("red") ? "hue-rotate(125deg) saturate(1.6)" : item.id.includes("violet") ? "hue-rotate(245deg) saturate(1.5)" : "hue-rotate(165deg) saturate(1.35)" }} />
                     </div>
                     <div style={{ minWidth: 0 }}><strong style={{ color: "#f8fafc", fontSize: "13px" }}>{item.name}</strong><div style={{ color: item.rarity === "rare" ? "#c084fc" : "#7dd3fc", fontSize: "9px", marginTop: "4px" }}>{item.rarity === "rare" ? "RARO" : "COMUM"} • {item.slot === "helmet" ? "CAPACETE" : "CABELO"}</div></div>
                   </div>
