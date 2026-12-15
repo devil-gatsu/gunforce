@@ -54,8 +54,8 @@ export class AudioManager {
       if (soundName === "turn") soundName = "turn.ogg";
       if (soundName === "start") soundName = "start.mp3";
       const path = soundName.endsWith(".mp3") || soundName.endsWith(".wav") || soundName.endsWith(".ogg")
-        ? `/audio/${soundName}`
-        : `/audio/${soundName}.wav`;
+        ? `${import.meta.env.BASE_URL}audio/${soundName}`
+        : `${import.meta.env.BASE_URL}audio/${soundName}.wav`;
       if (!this.audioCache.has(path)) {
         const audio = new Audio(path);
         audio.preload = "auto";
@@ -75,9 +75,9 @@ export class AudioManager {
 
       let path = "";
       if (sound.endsWith(".mp3") || sound.endsWith(".wav") || sound.endsWith(".ogg")) {
-        path = `/audio/${sound}`;
+        path = `${import.meta.env.BASE_URL}audio/${sound}`;
       } else {
-        path = `/audio/${sound}.wav`;
+        path = `${import.meta.env.BASE_URL}audio/${sound}.wav`;
       }
 
       let audio = this.audioCache.get(path);
@@ -125,13 +125,13 @@ export class AudioManager {
       this.stopMoveLoop();
 
       const ext = soundName.includes(".") ? "" : ".wav";
-      const path = `/audio/${soundName}${ext}`;
+      const path = `${import.meta.env.BASE_URL}audio/${soundName}${ext}`;
       const audio = new Audio(path);
       audio.loop = true;
       audio.volume = Math.max(0, Math.min(1, this.sfxVolume * volScale));
       audio.play().catch(() => {
         // Fallback to .ogg
-        const fallbackPath = `/audio/${soundName}.ogg`;
+        const fallbackPath = `${import.meta.env.BASE_URL}audio/${soundName}.ogg`;
         const fallbackAudio = new Audio(fallbackPath);
         fallbackAudio.loop = true;
         fallbackAudio.volume = Math.max(0, Math.min(1, this.sfxVolume * volScale));
@@ -178,7 +178,7 @@ export class AudioManager {
         this.musicAudio.pause();
       }
 
-      this.musicAudio = new Audio(`/audio/${filename}`);
+      this.musicAudio = new Audio(`${import.meta.env.BASE_URL}audio/${filename}`);
       this.musicAudio.loop = true;
 
       const attemptPlay = () => {
