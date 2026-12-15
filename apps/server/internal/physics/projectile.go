@@ -303,7 +303,13 @@ func SimulateProjectileAdv(
 			}
 
 			// 3. Out of bounds check: wide margins allow full high arcs and off-screen exits
-			if checkPos.X < -1000 || checkPos.X > float64(terrain.Width)+1000 || (cfg.PhoenixSS && phoenixDiveStarted && checkPos.Y >= float64(terrain.Height)-2) || checkPos.Y > float64(terrain.Height)+400 {
+			if cfg.PhoenixSS && phoenixDiveStarted && checkPos.Y >= float64(terrain.Height)-2 {
+				hitType = HitTerrain
+				impactPos = checkPos
+				collided = true
+				break
+			}
+			if checkPos.X < -1000 || checkPos.X > float64(terrain.Width)+1000 || checkPos.Y > float64(terrain.Height)+400 {
 				hitType = HitOOB
 				impactPos = checkPos
 				collided = true
