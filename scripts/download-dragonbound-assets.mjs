@@ -3,7 +3,7 @@ import path from "node:path";
 
 const catalogPath = "apps/client/src/core/constants/dragonboundAvatarCatalog.ts";
 const catalog = await readFile(catalogPath, "utf8");
-const match = catalog.match(/export const DRAGONBOUND_AVATARS: DragonboundAvatarItem\\[\\] = ([\\s\\S]*?);\\nexport const DRAGONBOUND_AVATAR_CATEGORIES/);
+const match = catalog.match(/export const DRAGONBOUND_AVATARS: DragonboundAvatarItem\[\] = ([\s\S]*?);\nexport const DRAGONBOUND_AVATAR_CATEGORIES/);
 if (!match) throw new Error("Could not parse the Dragonbound avatar catalog.");
 const items = JSON.parse(match[1]);
 const uniqueFiles = [...new Set(items.map(item => item.src.split("/").pop()))];
