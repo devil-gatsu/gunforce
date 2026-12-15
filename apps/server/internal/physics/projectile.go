@@ -350,6 +350,11 @@ func SimulateProjectileAdv(
 	if inBlack {
 		cfg.BaseDamage = int(math.Round(float64(cfg.BaseDamage) * 0.75))
 	}
+	if cfg.PhoenixSS {
+		for id := range piercedDamages {
+			damages[id] = cfg.BaseDamage
+		}
+	}
 
 	if hitType == HitMobile && hitMobileID != "" {
 		damages[hitMobileID] = cfg.BaseDamage
