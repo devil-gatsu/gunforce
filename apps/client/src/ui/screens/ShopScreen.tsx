@@ -36,8 +36,13 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ onBack, onEquipmentChang
   const [previewEquipment, setPreviewEquipment] = useState<AvatarEquipment>(equipment);
   const [previewItemId, setPreviewItemId] = useState<string | null>(null);
   const [category, setCategory] = useState<ShopCategory>("all");
+  const [page, setPage] = useState(0);
   const [notice, setNotice] = useState("");
   const filteredItems = useMemo(() => COSMETIC_CATALOG.filter(item => category === "all" || item.category === category), [category]);
+  const pageSize = 9;
+  const pageCount = Math.max(1, Math.ceil(filteredItems.length / pageSize));
+  const visibleItems = filteredItems.slice(page * pageSize, (page + 1) * pageSize);
+  const changeCategory = (next: ShopCategory) => { setCategory(next); setPage(0); };
   const refresh = () => { setGold(ProgressionManager.getProfile().gold); setOwned(InventoryManager.getOwnedItems()); };
   const tryOn = (itemId: string) => {
     const item = COSMETIC_CATALOG.find(entry => entry.id === itemId); if (!item) return;
@@ -68,11 +73,11 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ onBack, onEquipmentChang
             <div style={{background:"#003b55",border:"2px solid #54d9ed",borderRadius:7,padding:"7px 12px",textAlign:"right",boxShadow:"inset 0 0 8px #001e31"}}><div style={{fontSize:9,color:"#a7eefa"}}>SEU SALDO</div><strong style={{fontSize:18,color:"#ffed57",textShadow:"1px 2px #704900"}}>🪙 {gold.toLocaleString("pt-BR")} GOLD</strong></div>
           </header>
           <div style={{display:"flex",gap:5,flexWrap:"wrap",padding:"5px 2px",borderTop:"2px solid #8cf5ff",borderBottom:"2px solid #00435e"}}>
-            {categories.map(c=><button key={c.id} onClick={()=>setCategory(c.id)} style={{flex:"1 1 auto",minWidth:76,padding:"8px 5px",border:category===c.id?"2px solid #fff":"2px solid #005174",borderRadius:7,background:category===c.id?"linear-gradient(#fff,#7deaff 42%,#0783bd 44%,#00527c)":"linear-gradient(#43c9e7,#0878a8)",color:"#fff",fontWeight:900,fontSize:10,textShadow:"1px 2px #00334b",boxShadow:"0 2px 0 #00354d",cursor:"pointer"}}>{c.icon} {c.label}</button>)}
+            {categories.map(c=><button key={c.id} onClick={()=>changeCategory(c.id)} style={{flex:"1 1 auto",minWidth:76,padding:"8px 5px",border:category===c.id?"2px solid #fff":"2px solid #005174",borderRadius:7,background:category===c.id?"linear-gradient(#fff,#7deaff 42%,#0783bd 44%,#00527c)":"linear-gradient(#43c9e7,#0878a8)",color:"#fff",fontWeight:900,fontSize:10,textShadow:"1px 2px #00334b",boxShadow:"0 2px 0 #00354d",cursor:"pointer"}}>{c.icon} {c.label}</button>)}
           </div>
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,padding:"0 4px"}}><strong style={{fontSize:14,textShadow:"1px 2px #00415b"}}>ITENS DISPONÍVEIS</strong><span style={{fontSize:10,color:"#c8f7ff"}}>{filteredItems.length} itens • {owned.length} no inventário</span></div>
           <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:8,alignContent:"start"}}>
-            {filteredItems.map(item=>{
+            {visibleItems.map(item=>{
               const isOwned=owned.includes(item.id),isEquipped=equipment[item.slot]===item.id;
               return <article key={item.id} style={{minWidth:0,display:"flex",flexDirection:"column",gap:5,padding:6,background:"linear-gradient(180deg,#0798c6,#006087)",border:"2px solid #003c58",borderRadius:8,boxShadow:"inset 0 0 0 1px #55dbed,0 2px 0 #00364e"}}>
                 <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:3,background:"linear-gradient(90deg,#8cf0fa,#12a8d1)",borderRadius:5,padding:"4px 5px",color:"#00374d",fontSize:10,fontWeight:900}}><span style={{overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{item.name}</span><span style={{flex:"0 0 auto",background:"#075b9b",color:"#fff",borderRadius:4,padding:"2px 4px",fontSize:8}}>GOLD</span></div>
@@ -88,6 +93,11 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ onBack, onEquipmentChang
               </article>;
             })}
           </div>
+          <nav aria-label="Paginação dos avatares" style={{display:"flex",alignItems:"center",justifyContent:"center",gap:10,padding:"8px 4px",background:"#004663",border:"2px solid #42c9e5",borderRadius:7}}>
+            <button type="button" onClick={()=>setPage(current=>Math.max(0,current-1))} disabled={page===0} style={{padding:"7px 13px",border:"2px solid #b7f6ff",borderRadius:5,background:page===0?"#456b78":"linear-gradient(#e5fdff,#159bc8)",color:page===0?"#b8cbd0":"#003d57",fontWeight:900,cursor:page===0?"not-allowed":"pointer"}}>◀ ANTERIOR</button>
+            <strong aria-live="polite" style={{minWidth:90,textAlign:"center",fontSize:11,color:"#fff"}}>PÁGINA {page+1} / {pageCount}</strong>
+            <button type="button" onClick={()=>setPage(current=>Math.min(pageCount-1,current+1))} disabled={page>=pageCount-1} style={{padding:"7px 13px",border:"2px solid #b7f6ff",borderRadius:5,background:page>=pageCount-1?"#456b78":"linear-gradient(#e5fdff,#159bc8)",color:page>=pageCount-1?"#b8cbd0":"#003d57",fontWeight:900,cursor:page>=pageCount-1?"not-allowed":"pointer"}}>PRÓXIMA ▶</button>
+          </nav>
           {notice&&<div role="status" style={{padding:9,background:"#003e59",border:"2px solid #83eaff",borderRadius:5,fontSize:11,color:"#eaffff"}}>{notice}</div>}
           <div style={{display:"flex",justifyContent:"space-between",gap:8,marginTop:"auto",paddingTop:8}}><button onClick={onBack} style={{padding:"10px 20px",border:"2px solid #b9f7ff",borderRadius:8,background:"linear-gradient(#e5fdff,#159bc8)",color:"#003d57",fontWeight:900,cursor:"pointer"}}>◀ VOLTAR</button><span style={{fontSize:9,color:"#c7f5ff",alignSelf:"center"}}>GUNFORCE • AVATAR SHOP</span></div>
         </section>
