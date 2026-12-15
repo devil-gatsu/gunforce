@@ -1139,10 +1139,14 @@ export class CombatArena {
     // as deep as it digs down into a floor. No column projection here: a column
     // scan (findSurfaceY) is purely vertical and lifts the center up a cliff face,
     // carving the horizontal half of the crater in open air.
-    // 1. Excavate 3D crater on Metamine terrain — SKIPPED in server-authoritative
-    // mode; the server's ProjectileResult.TerrainDelta already cleared the exact
-    // ellipse and applying both would double-dig (see applyServerTerrainDelta).
-    if (!this.serverAuthoritative) {
+    // Phoenix SS carves a continuous narrow tunnel during its rearward dive.
+    const phoenixTunnel = traj.extraMeta?.phoenixTunnel as { x: number; y: number }[] | undefined;
+    if (phoenixTunnel?.length && !this.serverAuthoritative) {
+      for (let i = 0; i < phoenixTunnel.length; i += 3) {
+        const p = phoenixTunnel[i];
+        this.terrain.carveCrater(p.x, p.y, 7, 7);
+      }
+    } else if (!this.serverAuthoritative) {
       this.terrain.carveCrater(x, y, traj.bungeRadius, traj.bungeRadius * 0.85);
     }
 
@@ -1163,11 +1167,18 @@ export class CombatArena {
     let maxDamageApplied = 0;
     let hitMobileDirectly = traj.hitType === "player";
 
+    const phoenixDirectHits = new Set((traj.extraMeta?.phoenixDirectHits as string[] | undefined) || []);
     for (const b of this.bots) {
       if (b.isDead || b.mobile.hp <= 0) continue;
       const distToBot = Math.hypot(b.mobile.x - x, (b.mobile.y - 14) - y);
 
-      if (distToBot <= blastRadius) {
+      if (phoenixDirectHits.has(b.mobile.id)) {
+        const directDamage = traj.damage;
+        hitMobileDirectly = true;
+        maxDamageApplied = Math.max(maxDamageApplied, directDamage);
+        b.takeDamage(directDamage, x, y);
+        if (this.onCombatLog) this.onCombatLog({ target: b.mobile.nickname, amount: directDamage, source: shooter === this.player ? "player" : "bot" });
+      } else if (distToBot <= blastRadius) {
         const appliedDamage = Math.max(
           SPLASH_FLOOR,
           Math.round(traj.damage - distToBot)
