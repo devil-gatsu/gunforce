@@ -1,5 +1,5 @@
-// Authorized Dragonbound-Clone avatar index. Sprite sheets are loaded from jsDelivr CDN.
-export interface DragonboundAvatarItem { id:number; asset:number; type:"h"|"b"|"g"|"f"; gender:"m"|"f"|"a"; name:string; shop:boolean; goldPerm:number; cashPerm:number; category:"head"|"body"|"glasses"|"flag"; frame:{x:number;width:number;height:number}; src:string; }
+// Catalog derived from the authorized Dragonbound-Clone avatar index.
+export interface DragonboundAvatarItem { id:number; asset:number; type:"h"|"b"|"g"|"f"; gender:"m"|"f"|"a"; name:string; shop:boolean; goldPerm:number; cashPerm:number; category:"head"|"body"|"glasses"|"flag"; frame:{x:number;y:number;width:number;height:number;offsetX:number;offsetY:number}; src:string; }
 export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
   {
     "id": 1,
@@ -12,11 +12,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "head",
     "frame": {
-      "x": 41,
-      "width": 44,
-      "height": 33
+      "x": 0,
+      "y": 0,
+      "width": 40,
+      "height": 32,
+      "offsetX": 11,
+      "offsetY": 31
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03289.png"
+    "src": "sprites/avatars/dragonbound/mh03289.png"
   },
   {
     "id": 2,
@@ -29,11 +32,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "body",
     "frame": {
-      "x": 22,
+      "x": 0,
+      "y": 0,
       "width": 21,
-      "height": 16
+      "height": 16,
+      "offsetX": 3,
+      "offsetY": 3
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03288.png"
+    "src": "sprites/avatars/dragonbound/mb03288.png"
   },
   {
     "id": 3,
@@ -46,11 +52,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "head",
     "frame": {
-      "x": 41,
-      "width": 44,
-      "height": 33
+      "x": 0,
+      "y": 0,
+      "width": 40,
+      "height": 32,
+      "offsetX": 11,
+      "offsetY": 31
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03312.png"
+    "src": "sprites/avatars/dragonbound/fh03312.png"
   },
   {
     "id": 4,
@@ -63,11 +72,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "body",
     "frame": {
-      "x": 22,
+      "x": 0,
+      "y": 0,
       "width": 21,
-      "height": 16
+      "height": 16,
+      "offsetX": 3,
+      "offsetY": 3
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03313.png"
+    "src": "sprites/avatars/dragonbound/fb03313.png"
   },
   {
     "id": 5,
@@ -80,11 +92,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 80,
     "category": "head",
     "frame": {
-      "x": 27,
-      "width": 27,
-      "height": 23
+      "x": 0,
+      "y": 0,
+      "width": 26,
+      "height": 23,
+      "offsetX": 2,
+      "offsetY": 24
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00001.png"
+    "src": "sprites/avatars/dragonbound/mh00001.png"
   },
   {
     "id": 6,
@@ -97,11 +112,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "head",
     "frame": {
-      "x": 29,
-      "width": 27,
-      "height": 39
+      "x": 0,
+      "y": 0,
+      "width": 28,
+      "height": 38,
+      "offsetX": 2,
+      "offsetY": 27
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00012.png"
+    "src": "sprites/avatars/dragonbound/mh00012.png"
   },
   {
     "id": 7,
@@ -114,11 +132,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 230,
     "category": "head",
     "frame": {
-      "x": 40,
-      "width": 38,
-      "height": 29
+      "x": 0,
+      "y": 0,
+      "width": 39,
+      "height": 28,
+      "offsetX": 7,
+      "offsetY": 26
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00013.png"
+    "src": "sprites/avatars/dragonbound/mh00013.png"
   },
   {
     "id": 8,
@@ -131,11 +152,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 190,
     "category": "head",
     "frame": {
-      "x": 45,
-      "width": 41,
-      "height": 30
+      "x": 0,
+      "y": 0,
+      "width": 44,
+      "height": 30,
+      "offsetX": 4,
+      "offsetY": 31
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00016.png"
+    "src": "sprites/avatars/dragonbound/mh00016.png"
   },
   {
     "id": 9,
@@ -148,11 +172,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 600,
     "category": "head",
     "frame": {
-      "x": 34,
-      "width": 35,
-      "height": 33
+      "x": 0,
+      "y": 0,
+      "width": 33,
+      "height": 33,
+      "offsetX": 2,
+      "offsetY": 32
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00025.png"
+    "src": "sprites/avatars/dragonbound/mh00025.png"
   },
   {
     "id": 10,
@@ -165,11 +192,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 230,
     "category": "head",
     "frame": {
-      "x": 42,
-      "width": 40,
-      "height": 36
+      "x": 0,
+      "y": 0,
+      "width": 41,
+      "height": 36,
+      "offsetX": 9,
+      "offsetY": 37
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00028.png"
+    "src": "sprites/avatars/dragonbound/mh00028.png"
   },
   {
     "id": 11,
@@ -182,11 +212,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "head",
     "frame": {
-      "x": 39,
-      "width": 39,
-      "height": 54
+      "x": 0,
+      "y": 0,
+      "width": 38,
+      "height": 56,
+      "offsetX": 0,
+      "offsetY": 42
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00029.png"
+    "src": "sprites/avatars/dragonbound/mh00029.png"
   },
   {
     "id": 12,
@@ -199,11 +232,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "head",
     "frame": {
-      "x": 27,
-      "width": 24,
-      "height": 39
+      "x": 0,
+      "y": 0,
+      "width": 26,
+      "height": 39,
+      "offsetX": -1,
+      "offsetY": 40
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00037.png"
+    "src": "sprites/avatars/dragonbound/mh00037.png"
   },
   {
     "id": 13,
@@ -216,11 +252,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 1000,
     "category": "head",
     "frame": {
-      "x": 38,
-      "width": 32,
-      "height": 34
+      "x": 0,
+      "y": 0,
+      "width": 37,
+      "height": 35,
+      "offsetX": 2,
+      "offsetY": 33
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00039.png"
+    "src": "sprites/avatars/dragonbound/mh00039.png"
   },
   {
     "id": 14,
@@ -233,11 +272,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "head",
     "frame": {
-      "x": 39,
-      "width": 51,
-      "height": 38
+      "x": 0,
+      "y": 0,
+      "width": 38,
+      "height": 39,
+      "offsetX": 9,
+      "offsetY": 38
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00041.png"
+    "src": "sprites/avatars/dragonbound/mh00041.png"
   },
   {
     "id": 15,
@@ -250,11 +292,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3000,
     "category": "head",
     "frame": {
-      "x": 39,
-      "width": 36,
-      "height": 27
+      "x": 0,
+      "y": 0,
+      "width": 38,
+      "height": 27,
+      "offsetX": 7,
+      "offsetY": 27
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00043.png"
+    "src": "sprites/avatars/dragonbound/mh00043.png"
   },
   {
     "id": 16,
@@ -267,11 +312,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "head",
     "frame": {
-      "x": 29,
-      "width": 27,
-      "height": 25
+      "x": 0,
+      "y": 0,
+      "width": 28,
+      "height": 25,
+      "offsetX": 2,
+      "offsetY": 26
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00044.png"
+    "src": "sprites/avatars/dragonbound/mh00044.png"
   },
   {
     "id": 17,
@@ -284,11 +332,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "head",
     "frame": {
-      "x": 45,
-      "width": 47,
-      "height": 37
+      "x": 0,
+      "y": 0,
+      "width": 44,
+      "height": 37,
+      "offsetX": 0,
+      "offsetY": 37
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00050.png"
+    "src": "sprites/avatars/dragonbound/mh00050.png"
   },
   {
     "id": 18,
@@ -301,11 +352,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3000,
     "category": "head",
     "frame": {
-      "x": 34,
-      "width": 31,
-      "height": 29
+      "x": 0,
+      "y": 0,
+      "width": 33,
+      "height": 29,
+      "offsetX": 0,
+      "offsetY": 30
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00051.png"
+    "src": "sprites/avatars/dragonbound/mh00051.png"
   },
   {
     "id": 19,
@@ -318,11 +372,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6400,
     "category": "head",
     "frame": {
-      "x": 36,
-      "width": 34,
-      "height": 35
+      "x": 0,
+      "y": 0,
+      "width": 35,
+      "height": 35,
+      "offsetX": 2,
+      "offsetY": 36
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00067.png"
+    "src": "sprites/avatars/dragonbound/mh00067.png"
   },
   {
     "id": 20,
@@ -335,11 +392,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6800,
     "category": "head",
     "frame": {
-      "x": 33,
-      "width": 33,
-      "height": 32
+      "x": 0,
+      "y": 0,
+      "width": 32,
+      "height": 32,
+      "offsetX": 3,
+      "offsetY": 32
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00070.png"
+    "src": "sprites/avatars/dragonbound/mh00070.png"
   },
   {
     "id": 21,
@@ -352,11 +412,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "head",
     "frame": {
-      "x": 50,
-      "width": 42,
-      "height": 35
+      "x": 0,
+      "y": 0,
+      "width": 49,
+      "height": 36,
+      "offsetX": 13,
+      "offsetY": 34
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00071.png"
+    "src": "sprites/avatars/dragonbound/mh00071.png"
   },
   {
     "id": 22,
@@ -369,11 +432,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 150,
     "category": "body",
     "frame": {
-      "x": 26,
+      "x": 0,
+      "y": 0,
       "width": 25,
-      "height": 27
+      "height": 27,
+      "offsetX": 9,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00001.png"
+    "src": "sprites/avatars/dragonbound/mb00001.png"
   },
   {
     "id": 23,
@@ -386,11 +452,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 380,
     "category": "body",
     "frame": {
-      "x": 28,
+      "x": 0,
+      "y": 0,
       "width": 27,
-      "height": 29
+      "height": 28,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00012.png"
+    "src": "sprites/avatars/dragonbound/mb00012.png"
   },
   {
     "id": 24,
@@ -403,11 +472,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 230,
     "category": "body",
     "frame": {
-      "x": 34,
+      "x": 0,
+      "y": 0,
       "width": 33,
-      "height": 29
+      "height": 29,
+      "offsetX": 11,
+      "offsetY": 8
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00015.png"
+    "src": "sprites/avatars/dragonbound/mb00015.png"
   },
   {
     "id": 25,
@@ -420,11 +492,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "body",
     "frame": {
-      "x": 44,
+      "x": 0,
+      "y": 0,
       "width": 43,
-      "height": 38
+      "height": 37,
+      "offsetX": 8,
+      "offsetY": 16
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00018.png"
+    "src": "sprites/avatars/dragonbound/mb00018.png"
   },
   {
     "id": 26,
@@ -437,11 +512,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 300,
     "category": "body",
     "frame": {
-      "x": 30,
+      "x": 0,
+      "y": 0,
       "width": 29,
-      "height": 27
+      "height": 27,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00026.png"
+    "src": "sprites/avatars/dragonbound/mb00026.png"
   },
   {
     "id": 27,
@@ -454,11 +532,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 1000,
     "category": "body",
     "frame": {
-      "x": 30,
+      "x": 0,
+      "y": 0,
       "width": 29,
-      "height": 28
+      "height": 28,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00037.png"
+    "src": "sprites/avatars/dragonbound/mb00037.png"
   },
   {
     "id": 28,
@@ -471,11 +552,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "body",
     "frame": {
-      "x": 29,
+      "x": 0,
+      "y": 0,
       "width": 28,
-      "height": 27
+      "height": 27,
+      "offsetX": 9,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00039.png"
+    "src": "sprites/avatars/dragonbound/mb00039.png"
   },
   {
     "id": 29,
@@ -488,11 +572,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4500,
     "category": "body",
     "frame": {
-      "x": 33,
+      "x": 0,
+      "y": 0,
       "width": 32,
-      "height": 28
+      "height": 28,
+      "offsetX": 9,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00041.png"
+    "src": "sprites/avatars/dragonbound/mb00041.png"
   },
   {
     "id": 30,
@@ -505,11 +592,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "body",
     "frame": {
-      "x": 28,
+      "x": 0,
+      "y": 0,
       "width": 27,
-      "height": 27
+      "height": 27,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00042.png"
+    "src": "sprites/avatars/dragonbound/mb00042.png"
   },
   {
     "id": 31,
@@ -522,11 +612,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "body",
     "frame": {
-      "x": 30,
+      "x": 0,
+      "y": 0,
       "width": 29,
-      "height": 27
+      "height": 27,
+      "offsetX": 10,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00048.png"
+    "src": "sprites/avatars/dragonbound/mb00048.png"
   },
   {
     "id": 32,
@@ -539,11 +632,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7100,
     "category": "body",
     "frame": {
-      "x": 27,
+      "x": 0,
+      "y": 0,
       "width": 26,
-      "height": 27
+      "height": 26,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00071.png"
+    "src": "sprites/avatars/dragonbound/mb00071.png"
   },
   {
     "id": 33,
@@ -556,11 +652,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "body",
     "frame": {
-      "x": 48,
+      "x": 0,
+      "y": 0,
       "width": 47,
-      "height": 28
+      "height": 28,
+      "offsetX": 10,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00072.png"
+    "src": "sprites/avatars/dragonbound/mb00072.png"
   },
   {
     "id": 34,
@@ -573,11 +672,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 150,
     "category": "head",
     "frame": {
-      "x": 36,
-      "width": 36,
-      "height": 45
+      "x": 0,
+      "y": 0,
+      "width": 35,
+      "height": 45,
+      "offsetX": 6,
+      "offsetY": 39
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00009.png"
+    "src": "sprites/avatars/dragonbound/fh00009.png"
   },
   {
     "id": 35,
@@ -590,11 +692,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3000,
     "category": "head",
     "frame": {
-      "x": 37,
+      "x": 0,
+      "y": 0,
       "width": 36,
-      "height": 36
+      "height": 36,
+      "offsetX": 0,
+      "offsetY": 32
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00011.png"
+    "src": "sprites/avatars/dragonbound/fh00011.png"
   },
   {
     "id": 36,
@@ -607,11 +712,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2300,
     "category": "head",
     "frame": {
-      "x": 38,
-      "width": 35,
-      "height": 33
+      "x": 0,
+      "y": 0,
+      "width": 37,
+      "height": 33,
+      "offsetX": 3,
+      "offsetY": 30
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00014.png"
+    "src": "sprites/avatars/dragonbound/fh00014.png"
   },
   {
     "id": 37,
@@ -624,11 +732,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "head",
     "frame": {
-      "x": 30,
+      "x": 0,
+      "y": 0,
       "width": 29,
-      "height": 41
+      "height": 41,
+      "offsetX": 0,
+      "offsetY": 41
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00038.png"
+    "src": "sprites/avatars/dragonbound/fh00038.png"
   },
   {
     "id": 38,
@@ -641,11 +752,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 1000,
     "category": "head",
     "frame": {
-      "x": 37,
-      "width": 32,
-      "height": 39
+      "x": 0,
+      "y": 0,
+      "width": 36,
+      "height": 39,
+      "offsetX": 0,
+      "offsetY": 29
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00042.png"
+    "src": "sprites/avatars/dragonbound/fh00042.png"
   },
   {
     "id": 39,
@@ -658,11 +772,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "head",
     "frame": {
-      "x": 31,
+      "x": 0,
+      "y": 0,
       "width": 30,
-      "height": 39
+      "height": 39,
+      "offsetX": -1,
+      "offsetY": 34
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00047.png"
+    "src": "sprites/avatars/dragonbound/fh00047.png"
   },
   {
     "id": 40,
@@ -675,11 +792,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "head",
     "frame": {
-      "x": 39,
-      "width": 42,
-      "height": 35
+      "x": 0,
+      "y": 0,
+      "width": 38,
+      "height": 35,
+      "offsetX": 0,
+      "offsetY": 35
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00052.png"
+    "src": "sprites/avatars/dragonbound/fh00052.png"
   },
   {
     "id": 41,
@@ -692,11 +812,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "head",
     "frame": {
-      "x": 32,
-      "width": 38,
-      "height": 27
+      "x": 0,
+      "y": 0,
+      "width": 31,
+      "height": 27,
+      "offsetX": 1,
+      "offsetY": 26
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00055.png"
+    "src": "sprites/avatars/dragonbound/fh00055.png"
   },
   {
     "id": 42,
@@ -709,11 +832,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6900,
     "category": "head",
     "frame": {
-      "x": 26,
+      "x": 0,
+      "y": 0,
       "width": 25,
-      "height": 29
+      "height": 29,
+      "offsetX": 0,
+      "offsetY": 26
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00068.png"
+    "src": "sprites/avatars/dragonbound/fh00068.png"
   },
   {
     "id": 43,
@@ -726,11 +852,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "head",
     "frame": {
-      "x": 45,
-      "width": 38,
-      "height": 43
+      "x": 0,
+      "y": 0,
+      "width": 44,
+      "height": 43,
+      "offsetX": 1,
+      "offsetY": 37
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00075.png"
+    "src": "sprites/avatars/dragonbound/fh00075.png"
   },
   {
     "id": 44,
@@ -743,11 +872,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4500,
     "category": "body",
     "frame": {
-      "x": 45,
+      "x": 0,
+      "y": 0,
       "width": 44,
-      "height": 34
+      "height": 34,
+      "offsetX": 10,
+      "offsetY": 14
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00034.png"
+    "src": "sprites/avatars/dragonbound/fb00034.png"
   },
   {
     "id": 45,
@@ -760,11 +892,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3200,
     "category": "body",
     "frame": {
-      "x": 28,
+      "x": 0,
+      "y": 0,
       "width": 27,
-      "height": 26
+      "height": 26,
+      "offsetX": 9,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00037.png"
+    "src": "sprites/avatars/dragonbound/fb00037.png"
   },
   {
     "id": 46,
@@ -777,11 +912,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 1000,
     "category": "body",
     "frame": {
-      "x": 29,
-      "width": 27,
-      "height": 27
+      "x": 0,
+      "y": 0,
+      "width": 28,
+      "height": 27,
+      "offsetX": 8,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00040.png"
+    "src": "sprites/avatars/dragonbound/fb00040.png"
   },
   {
     "id": 47,
@@ -794,11 +932,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "body",
     "frame": {
-      "x": 24,
+      "x": 0,
+      "y": 0,
       "width": 23,
-      "height": 23
+      "height": 23,
+      "offsetX": 5,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00045.png"
+    "src": "sprites/avatars/dragonbound/fb00045.png"
   },
   {
     "id": 48,
@@ -811,11 +952,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "body",
     "frame": {
-      "x": 31,
-      "width": 29,
-      "height": 27
+      "x": 0,
+      "y": 0,
+      "width": 30,
+      "height": 27,
+      "offsetX": 10,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00050.png"
+    "src": "sprites/avatars/dragonbound/fb00050.png"
   },
   {
     "id": 49,
@@ -828,11 +972,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "body",
     "frame": {
-      "x": 26,
+      "x": 0,
+      "y": 0,
       "width": 25,
-      "height": 27
+      "height": 27,
+      "offsetX": 9,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00053.png"
+    "src": "sprites/avatars/dragonbound/fb00053.png"
   },
   {
     "id": 50,
@@ -845,11 +992,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7100,
     "category": "body",
     "frame": {
-      "x": 26,
+      "x": 0,
+      "y": 0,
       "width": 25,
-      "height": 27
+      "height": 27,
+      "offsetX": 8,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00071.png"
+    "src": "sprites/avatars/dragonbound/fb00071.png"
   },
   {
     "id": 51,
@@ -862,11 +1012,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "body",
     "frame": {
-      "x": 38,
-      "width": 38,
-      "height": 35
+      "x": 0,
+      "y": 0,
+      "width": 37,
+      "height": 35,
+      "offsetX": 7,
+      "offsetY": 15
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00072.png"
+    "src": "sprites/avatars/dragonbound/fb00072.png"
   },
   {
     "id": 52,
@@ -879,11 +1032,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4100,
     "category": "body",
     "frame": {
-      "x": 24,
+      "x": 0,
+      "y": 0,
       "width": 23,
-      "height": 25
+      "height": 25,
+      "offsetX": 7,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00011.png"
+    "src": "sprites/avatars/dragonbound/fb00011.png"
   },
   {
     "id": 53,
@@ -896,11 +1052,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3000,
     "category": "body",
     "frame": {
-      "x": 25,
+      "x": 0,
+      "y": 0,
       "width": 24,
-      "height": 26
+      "height": 26,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00013.png"
+    "src": "sprites/avatars/dragonbound/fb00013.png"
   },
   {
     "id": 54,
@@ -913,11 +1072,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "body",
     "frame": {
-      "x": 41,
+      "x": 0,
+      "y": 0,
       "width": 40,
-      "height": 34
+      "height": 33,
+      "offsetX": 7,
+      "offsetY": 14
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00021.png"
+    "src": "sprites/avatars/dragonbound/fb00021.png"
   },
   {
     "id": 55,
@@ -930,11 +1092,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3000,
     "category": "body",
     "frame": {
-      "x": 24,
+      "x": 0,
+      "y": 0,
       "width": 23,
-      "height": 25
+      "height": 25,
+      "offsetX": 8,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00031.png"
+    "src": "sprites/avatars/dragonbound/fb00031.png"
   },
   {
     "id": 56,
@@ -947,11 +1112,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 150,
     "category": "glasses",
     "frame": {
-      "x": 9,
-      "width": 6,
-      "height": 7
+      "x": 0,
+      "y": 0,
+      "width": 8,
+      "height": 7,
+      "offsetX": -9,
+      "offsetY": 9
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mg00005.png"
+    "src": "sprites/avatars/dragonbound/mg00005.png"
   },
   {
     "id": 57,
@@ -964,11 +1132,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 230,
     "category": "glasses",
     "frame": {
-      "x": 20,
-      "width": 21,
-      "height": 8
+      "x": 0,
+      "y": 0,
+      "width": 19,
+      "height": 8,
+      "offsetX": 0,
+      "offsetY": 13
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mg00008.png"
+    "src": "sprites/avatars/dragonbound/mg00008.png"
   },
   {
     "id": 58,
@@ -981,11 +1152,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9000,
     "category": "glasses",
     "frame": {
-      "x": 18,
-      "width": 16,
-      "height": 14
+      "x": 0,
+      "y": 0,
+      "width": 17,
+      "height": 14,
+      "offsetX": -8,
+      "offsetY": 17
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mg00022.png"
+    "src": "sprites/avatars/dragonbound/mg00022.png"
   },
   {
     "id": 59,
@@ -998,11 +1172,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 1000,
     "category": "glasses",
     "frame": {
-      "x": 7,
-      "width": 7,
-      "height": 7
+      "x": 0,
+      "y": 0,
+      "width": 6,
+      "height": 7,
+      "offsetX": 0,
+      "offsetY": 10
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mg00023.png"
+    "src": "sprites/avatars/dragonbound/mg00023.png"
   },
   {
     "id": 60,
@@ -1015,11 +1192,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "glasses",
     "frame": {
-      "x": 14,
-      "width": 24,
-      "height": 30
+      "x": 0,
+      "y": 0,
+      "width": 13,
+      "height": 33,
+      "offsetX": -5,
+      "offsetY": 25
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mg00019.png"
+    "src": "sprites/avatars/dragonbound/mg00019.png"
   },
   {
     "id": 61,
@@ -1032,11 +1212,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2300,
     "category": "glasses",
     "frame": {
-      "x": 13,
-      "width": 16,
-      "height": 8
+      "x": 0,
+      "y": 0,
+      "width": 12,
+      "height": 8,
+      "offsetX": 1,
+      "offsetY": 14
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mg00025.png"
+    "src": "sprites/avatars/dragonbound/mg00025.png"
   },
   {
     "id": 62,
@@ -1049,11 +1232,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4200,
     "category": "glasses",
     "frame": {
-      "x": 17,
-      "width": 19,
-      "height": 8
+      "x": 0,
+      "y": 0,
+      "width": 16,
+      "height": 8,
+      "offsetX": 1,
+      "offsetY": 13
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mg00030.png"
+    "src": "sprites/avatars/dragonbound/mg00030.png"
   },
   {
     "id": 63,
@@ -1066,11 +1252,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3500,
     "category": "glasses",
     "frame": {
-      "x": 20,
-      "width": 22,
-      "height": 29
+      "x": 0,
+      "y": 0,
+      "width": 19,
+      "height": 29,
+      "offsetX": 6,
+      "offsetY": 30
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mg00031.png"
+    "src": "sprites/avatars/dragonbound/mg00031.png"
   },
   {
     "id": 64,
@@ -1083,11 +1272,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9400,
     "category": "glasses",
     "frame": {
-      "x": 16,
-      "width": 14,
-      "height": 16
+      "x": 0,
+      "y": 0,
+      "width": 15,
+      "height": 16,
+      "offsetX": -6,
+      "offsetY": 17
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mg00032.png"
+    "src": "sprites/avatars/dragonbound/mg00032.png"
   },
   {
     "id": 65,
@@ -1100,11 +1292,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9400,
     "category": "glasses",
     "frame": {
-      "x": 15,
+      "x": 0,
+      "y": 0,
       "width": 14,
-      "height": 15
+      "height": 15,
+      "offsetX": -8,
+      "offsetY": 18
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mg00033.png"
+    "src": "sprites/avatars/dragonbound/mg00033.png"
   },
   {
     "id": 66,
@@ -1117,11 +1312,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "glasses",
     "frame": {
-      "x": 16,
+      "x": 0,
+      "y": 0,
       "width": 15,
-      "height": 16
+      "height": 16,
+      "offsetX": -6,
+      "offsetY": 18
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mg00034.png"
+    "src": "sprites/avatars/dragonbound/mg00034.png"
   },
   {
     "id": 67,
@@ -1134,11 +1332,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7100,
     "category": "glasses",
     "frame": {
-      "x": 33,
-      "width": 29,
-      "height": 31
+      "x": 0,
+      "y": 0,
+      "width": 32,
+      "height": 31,
+      "offsetX": 0,
+      "offsetY": 32
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mg00037.png"
+    "src": "sprites/avatars/dragonbound/mg00037.png"
   },
   {
     "id": 68,
@@ -1151,11 +1352,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6000,
     "category": "glasses",
     "frame": {
-      "x": 29,
-      "width": 25,
-      "height": 24
+      "x": 0,
+      "y": 0,
+      "width": 28,
+      "height": 24,
+      "offsetX": 0,
+      "offsetY": 25
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mg00038.png"
+    "src": "sprites/avatars/dragonbound/mg00038.png"
   },
   {
     "id": 69,
@@ -1168,11 +1372,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8300,
     "category": "glasses",
     "frame": {
-      "x": 31,
-      "width": 27,
-      "height": 31
+      "x": 0,
+      "y": 0,
+      "width": 30,
+      "height": 31,
+      "offsetX": 0,
+      "offsetY": 32
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mg00039.png"
+    "src": "sprites/avatars/dragonbound/mg00039.png"
   },
   {
     "id": 70,
@@ -1185,11 +1392,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "glasses",
     "frame": {
-      "x": 29,
-      "width": 25,
-      "height": 24
+      "x": 0,
+      "y": 0,
+      "width": 28,
+      "height": 24,
+      "offsetX": 0,
+      "offsetY": 25
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mg00041.png"
+    "src": "sprites/avatars/dragonbound/mg00041.png"
   },
   {
     "id": 71,
@@ -1202,11 +1412,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 1900,
     "category": "glasses",
     "frame": {
-      "x": 8,
-      "width": 13,
-      "height": 14
+      "x": 0,
+      "y": 0,
+      "width": 7,
+      "height": 13,
+      "offsetX": -3,
+      "offsetY": 9
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mg00043.png"
+    "src": "sprites/avatars/dragonbound/mg00043.png"
   },
   {
     "id": 72,
@@ -1219,11 +1432,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 1900,
     "category": "glasses",
     "frame": {
-      "x": 61,
-      "width": 67,
-      "height": 54
+      "x": 0,
+      "y": 0,
+      "width": 60,
+      "height": 54,
+      "offsetX": 54,
+      "offsetY": 64
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mg00046.png"
+    "src": "sprites/avatars/dragonbound/mg00046.png"
   },
   {
     "id": 73,
@@ -1236,11 +1452,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7500,
     "category": "glasses",
     "frame": {
-      "x": 26,
+      "x": 0,
+      "y": 0,
       "width": 25,
-      "height": 26
+      "height": 27,
+      "offsetX": 11,
+      "offsetY": 60
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mg00047.png"
+    "src": "sprites/avatars/dragonbound/mg00047.png"
   },
   {
     "id": 74,
@@ -1253,11 +1472,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4500,
     "category": "glasses",
     "frame": {
-      "x": 19,
+      "x": 0,
+      "y": 0,
       "width": 18,
-      "height": 44
+      "height": 44,
+      "offsetX": 14,
+      "offsetY": 35
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mg00054.png"
+    "src": "sprites/avatars/dragonbound/mg00054.png"
   },
   {
     "id": 75,
@@ -1270,11 +1492,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3800,
     "category": "glasses",
     "frame": {
-      "x": 10,
+      "x": 0,
+      "y": 0,
       "width": 9,
-      "height": 46
+      "height": 51,
+      "offsetX": 7,
+      "offsetY": 46
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mg00059.png"
+    "src": "sprites/avatars/dragonbound/mg00059.png"
   },
   {
     "id": 76,
@@ -1287,11 +1512,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3800,
     "category": "glasses",
     "frame": {
-      "x": 10,
+      "x": 0,
+      "y": 0,
       "width": 9,
-      "height": 46
+      "height": 51,
+      "offsetX": 7,
+      "offsetY": 46
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mg00060.png"
+    "src": "sprites/avatars/dragonbound/mg00060.png"
   },
   {
     "id": 77,
@@ -1304,11 +1532,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "glasses",
     "frame": {
-      "x": 47,
-      "width": 45,
-      "height": 34
+      "x": 0,
+      "y": 0,
+      "width": 46,
+      "height": 34,
+      "offsetX": -2,
+      "offsetY": 34
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mg00062.png"
+    "src": "sprites/avatars/dragonbound/mg00062.png"
   },
   {
     "id": 78,
@@ -1321,11 +1552,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "glasses",
     "frame": {
-      "x": 16,
+      "x": 0,
+      "y": 0,
       "width": 15,
-      "height": 16
+      "height": 16,
+      "offsetX": -9,
+      "offsetY": 19
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mg00064.png"
+    "src": "sprites/avatars/dragonbound/mg00064.png"
   },
   {
     "id": 79,
@@ -1338,11 +1572,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 150,
     "category": "glasses",
     "frame": {
-      "x": 8,
-      "width": 8,
-      "height": 7
+      "x": 0,
+      "y": 0,
+      "width": 7,
+      "height": 7,
+      "offsetX": -4,
+      "offsetY": 9
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fg00004.png"
+    "src": "sprites/avatars/dragonbound/fg00004.png"
   },
   {
     "id": 80,
@@ -1355,11 +1592,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 230,
     "category": "glasses",
     "frame": {
-      "x": 22,
-      "width": 23,
-      "height": 9
+      "x": 0,
+      "y": 0,
+      "width": 21,
+      "height": 8,
+      "offsetX": 1,
+      "offsetY": 14
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fg00006.png"
+    "src": "sprites/avatars/dragonbound/fg00006.png"
   },
   {
     "id": 81,
@@ -1372,11 +1612,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 40,
     "category": "glasses",
     "frame": {
-      "x": 8,
+      "x": 0,
+      "y": 0,
       "width": 7,
-      "height": 6
+      "height": 6,
+      "offsetX": 3,
+      "offsetY": 10
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fg00023.png"
+    "src": "sprites/avatars/dragonbound/fg00023.png"
   },
   {
     "id": 82,
@@ -1389,11 +1632,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2300,
     "category": "glasses",
     "frame": {
-      "x": 7,
-      "width": 12,
-      "height": 8
+      "x": 0,
+      "y": 0,
+      "width": 6,
+      "height": 8,
+      "offsetX": 1,
+      "offsetY": 14
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fg00025.png"
+    "src": "sprites/avatars/dragonbound/fg00025.png"
   },
   {
     "id": 83,
@@ -1406,11 +1652,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4200,
     "category": "glasses",
     "frame": {
-      "x": 13,
-      "width": 17,
-      "height": 8
+      "x": 0,
+      "y": 0,
+      "width": 12,
+      "height": 7,
+      "offsetX": 0,
+      "offsetY": 13
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fg00030.png"
+    "src": "sprites/avatars/dragonbound/fg00030.png"
   },
   {
     "id": 84,
@@ -1423,11 +1672,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9000,
     "category": "glasses",
     "frame": {
-      "x": 18,
-      "width": 16,
-      "height": 14
+      "x": 0,
+      "y": 0,
+      "width": 17,
+      "height": 14,
+      "offsetX": -8,
+      "offsetY": 17
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fg00022.png"
+    "src": "sprites/avatars/dragonbound/fg00022.png"
   },
   {
     "id": 85,
@@ -1440,11 +1692,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9400,
     "category": "glasses",
     "frame": {
-      "x": 16,
-      "width": 14,
-      "height": 16
+      "x": 0,
+      "y": 0,
+      "width": 15,
+      "height": 16,
+      "offsetX": -6,
+      "offsetY": 17
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fg00032.png"
+    "src": "sprites/avatars/dragonbound/fg00032.png"
   },
   {
     "id": 86,
@@ -1457,11 +1712,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "glasses",
     "frame": {
-      "x": 14,
-      "width": 24,
-      "height": 30
+      "x": 0,
+      "y": 0,
+      "width": 13,
+      "height": 33,
+      "offsetX": -5,
+      "offsetY": 25
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fg00019.png"
+    "src": "sprites/avatars/dragonbound/fg00019.png"
   },
   {
     "id": 87,
@@ -1474,11 +1732,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9400,
     "category": "glasses",
     "frame": {
-      "x": 15,
+      "x": 0,
+      "y": 0,
       "width": 14,
-      "height": 15
+      "height": 15,
+      "offsetX": -8,
+      "offsetY": 18
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fg00033.png"
+    "src": "sprites/avatars/dragonbound/fg00033.png"
   },
   {
     "id": 88,
@@ -1491,11 +1752,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "glasses",
     "frame": {
-      "x": 16,
+      "x": 0,
+      "y": 0,
       "width": 15,
-      "height": 16
+      "height": 16,
+      "offsetX": -6,
+      "offsetY": 18
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fg00034.png"
+    "src": "sprites/avatars/dragonbound/fg00034.png"
   },
   {
     "id": 89,
@@ -1508,11 +1772,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7100,
     "category": "glasses",
     "frame": {
-      "x": 33,
-      "width": 29,
-      "height": 31
+      "x": 0,
+      "y": 0,
+      "width": 32,
+      "height": 31,
+      "offsetX": 0,
+      "offsetY": 32
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fg00037.png"
+    "src": "sprites/avatars/dragonbound/fg00037.png"
   },
   {
     "id": 90,
@@ -1525,11 +1792,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6000,
     "category": "glasses",
     "frame": {
-      "x": 29,
-      "width": 25,
-      "height": 24
+      "x": 0,
+      "y": 0,
+      "width": 28,
+      "height": 24,
+      "offsetX": 0,
+      "offsetY": 25
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fg00038.png"
+    "src": "sprites/avatars/dragonbound/fg00038.png"
   },
   {
     "id": 91,
@@ -1542,11 +1812,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8300,
     "category": "glasses",
     "frame": {
-      "x": 31,
-      "width": 27,
-      "height": 31
+      "x": 0,
+      "y": 0,
+      "width": 30,
+      "height": 31,
+      "offsetX": 0,
+      "offsetY": 32
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fg00039.png"
+    "src": "sprites/avatars/dragonbound/fg00039.png"
   },
   {
     "id": 92,
@@ -1559,11 +1832,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 1900,
     "category": "glasses",
     "frame": {
-      "x": 6,
-      "width": 15,
-      "height": 11
+      "x": 0,
+      "y": 0,
+      "width": 5,
+      "height": 10,
+      "offsetX": -4,
+      "offsetY": 9
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fg00043.png"
+    "src": "sprites/avatars/dragonbound/fg00043.png"
   },
   {
     "id": 93,
@@ -1576,11 +1852,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "glasses",
     "frame": {
-      "x": 29,
-      "width": 25,
-      "height": 24
+      "x": 0,
+      "y": 0,
+      "width": 28,
+      "height": 24,
+      "offsetX": 0,
+      "offsetY": 25
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fg00041.png"
+    "src": "sprites/avatars/dragonbound/fg00041.png"
   },
   {
     "id": 94,
@@ -1593,11 +1872,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 1900,
     "category": "glasses",
     "frame": {
-      "x": 61,
-      "width": 67,
-      "height": 54
+      "x": 0,
+      "y": 0,
+      "width": 60,
+      "height": 54,
+      "offsetX": 54,
+      "offsetY": 64
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fg00046.png"
+    "src": "sprites/avatars/dragonbound/fg00046.png"
   },
   {
     "id": 95,
@@ -1610,11 +1892,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "glasses",
     "frame": {
-      "x": 15,
-      "width": 15,
-      "height": 61
+      "x": 0,
+      "y": 0,
+      "width": 14,
+      "height": 61,
+      "offsetX": 11,
+      "offsetY": 55
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fg00048.png"
+    "src": "sprites/avatars/dragonbound/fg00048.png"
   },
   {
     "id": 96,
@@ -1627,11 +1912,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7500,
     "category": "glasses",
     "frame": {
-      "x": 26,
+      "x": 0,
+      "y": 0,
       "width": 25,
-      "height": 26
+      "height": 27,
+      "offsetX": 11,
+      "offsetY": 60
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fg00047.png"
+    "src": "sprites/avatars/dragonbound/fg00047.png"
   },
   {
     "id": 97,
@@ -1644,11 +1932,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 1900,
     "category": "glasses",
     "frame": {
-      "x": 12,
+      "x": 0,
+      "y": 0,
       "width": 11,
-      "height": 47
+      "height": 47,
+      "offsetX": 10,
+      "offsetY": 44
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fg00050.png"
+    "src": "sprites/avatars/dragonbound/fg00050.png"
   },
   {
     "id": 98,
@@ -1661,11 +1952,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3800,
     "category": "glasses",
     "frame": {
-      "x": 10,
+      "x": 0,
+      "y": 0,
       "width": 9,
-      "height": 46
+      "height": 51,
+      "offsetX": 7,
+      "offsetY": 46
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fg00059.png"
+    "src": "sprites/avatars/dragonbound/fg00059.png"
   },
   {
     "id": 99,
@@ -1678,11 +1972,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4500,
     "category": "glasses",
     "frame": {
-      "x": 19,
+      "x": 0,
+      "y": 0,
       "width": 18,
-      "height": 44
+      "height": 44,
+      "offsetX": 14,
+      "offsetY": 35
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fg00055.png"
+    "src": "sprites/avatars/dragonbound/fg00055.png"
   },
   {
     "id": 100,
@@ -1695,11 +1992,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3800,
     "category": "glasses",
     "frame": {
-      "x": 10,
+      "x": 0,
+      "y": 0,
       "width": 9,
-      "height": 46
+      "height": 51,
+      "offsetX": 7,
+      "offsetY": 46
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fg00060.png"
+    "src": "sprites/avatars/dragonbound/fg00060.png"
   },
   {
     "id": 101,
@@ -1712,11 +2012,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "glasses",
     "frame": {
-      "x": 16,
+      "x": 0,
+      "y": 0,
       "width": 15,
-      "height": 17
+      "height": 17,
+      "offsetX": -8,
+      "offsetY": 18
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fg00064.png"
+    "src": "sprites/avatars/dragonbound/fg00064.png"
   },
   {
     "id": 102,
@@ -1729,11 +2032,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "glasses",
     "frame": {
-      "x": 47,
-      "width": 45,
-      "height": 34
+      "x": 0,
+      "y": 0,
+      "width": 46,
+      "height": 34,
+      "offsetX": -2,
+      "offsetY": 34
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fg00062.png"
+    "src": "sprites/avatars/dragonbound/fg00062.png"
   },
   {
     "id": 103,
@@ -1746,11 +2052,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 410,
     "category": "flag",
     "frame": {
-      "x": 46,
+      "x": 0,
+      "y": 0,
       "width": 45,
-      "height": 53
+      "height": 53,
+      "offsetX": -4,
+      "offsetY": 43
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00049.png"
+    "src": "sprites/avatars/dragonbound/mf00049.png"
   },
   {
     "id": 104,
@@ -1763,11 +2072,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 260,
     "category": "flag",
     "frame": {
-      "x": 33,
+      "x": 0,
+      "y": 0,
       "width": 32,
-      "height": 46
+      "height": 46,
+      "offsetX": -13,
+      "offsetY": 37
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00050.png"
+    "src": "sprites/avatars/dragonbound/mf00050.png"
   },
   {
     "id": 105,
@@ -1780,11 +2092,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 490,
     "category": "flag",
     "frame": {
-      "x": 37,
+      "x": 0,
+      "y": 0,
       "width": 36,
-      "height": 34
+      "height": 34,
+      "offsetX": -10,
+      "offsetY": 31
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00051.png"
+    "src": "sprites/avatars/dragonbound/mf00051.png"
   },
   {
     "id": 106,
@@ -1797,11 +2112,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 230,
     "category": "flag",
     "frame": {
-      "x": 39,
+      "x": 0,
+      "y": 0,
       "width": 38,
-      "height": 39
+      "height": 39,
+      "offsetX": -7,
+      "offsetY": 35
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00052.png"
+    "src": "sprites/avatars/dragonbound/mf00052.png"
   },
   {
     "id": 107,
@@ -1814,11 +2132,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 340,
     "category": "flag",
     "frame": {
-      "x": 30,
+      "x": 0,
+      "y": 0,
       "width": 29,
-      "height": 38
+      "height": 38,
+      "offsetX": -15,
+      "offsetY": 35
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00057.png"
+    "src": "sprites/avatars/dragonbound/mf00057.png"
   },
   {
     "id": 108,
@@ -1831,11 +2152,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 230,
     "category": "flag",
     "frame": {
-      "x": 34,
+      "x": 0,
+      "y": 0,
       "width": 33,
-      "height": 38
+      "height": 38,
+      "offsetX": -8,
+      "offsetY": 42
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00058.png"
+    "src": "sprites/avatars/dragonbound/mf00058.png"
   },
   {
     "id": 109,
@@ -1848,11 +2172,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "flag",
     "frame": {
-      "x": 24,
+      "x": 0,
+      "y": 0,
       "width": 23,
-      "height": 33
+      "height": 33,
+      "offsetX": -13,
+      "offsetY": 34
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00059.png"
+    "src": "sprites/avatars/dragonbound/mf00059.png"
   },
   {
     "id": 110,
@@ -1865,11 +2192,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 260,
     "category": "flag",
     "frame": {
-      "x": 26,
-      "width": 28,
-      "height": 40
+      "x": 0,
+      "y": 0,
+      "width": 25,
+      "height": 43,
+      "offsetX": -9,
+      "offsetY": 42
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00060.png"
+    "src": "sprites/avatars/dragonbound/mf00060.png"
   },
   {
     "id": 111,
@@ -1882,11 +2212,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 680,
     "category": "flag",
     "frame": {
-      "x": 65,
+      "x": 0,
+      "y": 0,
       "width": 64,
-      "height": 63
+      "height": 63,
+      "offsetX": 12,
+      "offsetY": 52
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00063.png"
+    "src": "sprites/avatars/dragonbound/mf00063.png"
   },
   {
     "id": 112,
@@ -1899,11 +2232,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 500,
     "category": "flag",
     "frame": {
-      "x": 44,
-      "width": 42,
-      "height": 61
+      "x": 0,
+      "y": 0,
+      "width": 43,
+      "height": 61,
+      "offsetX": -12,
+      "offsetY": 60
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00065.png"
+    "src": "sprites/avatars/dragonbound/mf00065.png"
   },
   {
     "id": 113,
@@ -1916,11 +2252,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3800,
     "category": "flag",
     "frame": {
-      "x": 37,
+      "x": 0,
+      "y": 0,
       "width": 36,
-      "height": 64
+      "height": 64,
+      "offsetX": 16,
+      "offsetY": 45
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00069.png"
+    "src": "sprites/avatars/dragonbound/mf00069.png"
   },
   {
     "id": 114,
@@ -1933,11 +2272,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3800,
     "category": "flag",
     "frame": {
-      "x": 57,
-      "width": 55,
-      "height": 48
+      "x": 0,
+      "y": 0,
+      "width": 56,
+      "height": 47,
+      "offsetX": 3,
+      "offsetY": 26
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00068.png"
+    "src": "sprites/avatars/dragonbound/mf00068.png"
   },
   {
     "id": 115,
@@ -1950,11 +2292,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 5300,
     "category": "flag",
     "frame": {
-      "x": 37,
+      "x": 0,
+      "y": 0,
       "width": 36,
-      "height": 37
+      "height": 37,
+      "offsetX": -1,
+      "offsetY": 18
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00071.png"
+    "src": "sprites/avatars/dragonbound/mf00071.png"
   },
   {
     "id": 116,
@@ -1967,11 +2312,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 5300,
     "category": "flag",
     "frame": {
-      "x": 38,
+      "x": 0,
+      "y": 0,
       "width": 37,
-      "height": 36
+      "height": 36,
+      "offsetX": 0,
+      "offsetY": 18
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00072.png"
+    "src": "sprites/avatars/dragonbound/mf00072.png"
   },
   {
     "id": 117,
@@ -1984,11 +2332,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "flag",
     "frame": {
-      "x": 36,
+      "x": 0,
+      "y": 0,
       "width": 35,
-      "height": 79
+      "height": 79,
+      "offsetX": -21,
+      "offsetY": 53
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af00073.png"
+    "src": "sprites/avatars/dragonbound/af00073.png"
   },
   {
     "id": 118,
@@ -2001,11 +2352,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 55555,
     "category": "flag",
     "frame": {
-      "x": 45,
-      "width": 43,
-      "height": 33
+      "x": 0,
+      "y": 0,
+      "width": 44,
+      "height": 33,
+      "offsetX": -11,
+      "offsetY": 44
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00074.png"
+    "src": "sprites/avatars/dragonbound/mf00074.png"
   },
   {
     "id": 119,
@@ -2018,11 +2372,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3800,
     "category": "flag",
     "frame": {
-      "x": 54,
+      "x": 0,
+      "y": 0,
       "width": 53,
-      "height": 71
+      "height": 72,
+      "offsetX": -9,
+      "offsetY": 64
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00076.png"
+    "src": "sprites/avatars/dragonbound/mf00076.png"
   },
   {
     "id": 120,
@@ -2035,11 +2392,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 1000,
     "category": "flag",
     "frame": {
-      "x": 43,
+      "x": 0,
+      "y": 0,
       "width": 42,
-      "height": 50
+      "height": 50,
+      "offsetX": -2,
+      "offsetY": 42
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00078.png"
+    "src": "sprites/avatars/dragonbound/mf00078.png"
   },
   {
     "id": 121,
@@ -2052,11 +2412,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3400,
     "category": "flag",
     "frame": {
-      "x": 38,
+      "x": 0,
+      "y": 0,
       "width": 37,
-      "height": 40
+      "height": 40,
+      "offsetX": -9,
+      "offsetY": 38
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00079.png"
+    "src": "sprites/avatars/dragonbound/mf00079.png"
   },
   {
     "id": 122,
@@ -2069,11 +2432,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2300,
     "category": "flag",
     "frame": {
-      "x": 32,
+      "x": 0,
+      "y": 0,
       "width": 31,
-      "height": 47
+      "height": 47,
+      "offsetX": -5,
+      "offsetY": 35
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00080.png"
+    "src": "sprites/avatars/dragonbound/mf00080.png"
   },
   {
     "id": 123,
@@ -2086,11 +2452,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4900,
     "category": "flag",
     "frame": {
-      "x": 33,
+      "x": 0,
+      "y": 0,
       "width": 32,
-      "height": 42
+      "height": 42,
+      "offsetX": -12,
+      "offsetY": 35
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00081.png"
+    "src": "sprites/avatars/dragonbound/mf00081.png"
   },
   {
     "id": 124,
@@ -2103,11 +2472,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3800,
     "category": "flag",
     "frame": {
-      "x": 35,
+      "x": 0,
+      "y": 0,
       "width": 34,
-      "height": 43
+      "height": 43,
+      "offsetX": -11,
+      "offsetY": 39
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00083.png"
+    "src": "sprites/avatars/dragonbound/mf00083.png"
   },
   {
     "id": 125,
@@ -2120,11 +2492,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3800,
     "category": "flag",
     "frame": {
-      "x": 46,
+      "x": 0,
+      "y": 0,
       "width": 45,
-      "height": 48
+      "height": 48,
+      "offsetX": -7,
+      "offsetY": 33
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00086.png"
+    "src": "sprites/avatars/dragonbound/mf00086.png"
   },
   {
     "id": 126,
@@ -2137,11 +2512,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 20000,
     "category": "flag",
     "frame": {
-      "x": 45,
-      "width": 45,
-      "height": 45
+      "x": 0,
+      "y": 0,
+      "width": 44,
+      "height": 45,
+      "offsetX": -6,
+      "offsetY": 32
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00095.png"
+    "src": "sprites/avatars/dragonbound/mf00095.png"
   },
   {
     "id": 127,
@@ -2154,11 +2532,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "flag",
     "frame": {
-      "x": 41,
-      "width": 41,
-      "height": 47
+      "x": 0,
+      "y": 0,
+      "width": 40,
+      "height": 47,
+      "offsetX": -6,
+      "offsetY": 39
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00118.png"
+    "src": "sprites/avatars/dragonbound/mf00118.png"
   },
   {
     "id": 128,
@@ -2171,11 +2552,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6000,
     "category": "flag",
     "frame": {
-      "x": 36,
+      "x": 0,
+      "y": 0,
       "width": 35,
-      "height": 47
+      "height": 47,
+      "offsetX": -11,
+      "offsetY": 40
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00103.png"
+    "src": "sprites/avatars/dragonbound/mf00103.png"
   },
   {
     "id": 129,
@@ -2188,11 +2572,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "flag",
     "frame": {
-      "x": 48,
+      "x": 0,
+      "y": 0,
       "width": 47,
-      "height": 38
+      "height": 38,
+      "offsetX": 0,
+      "offsetY": 37
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00124.png"
+    "src": "sprites/avatars/dragonbound/mf00124.png"
   },
   {
     "id": 130,
@@ -2205,11 +2592,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4900,
     "category": "flag",
     "frame": {
-      "x": 47,
+      "x": 0,
+      "y": 0,
       "width": 46,
-      "height": 52
+      "height": 52,
+      "offsetX": -9,
+      "offsetY": 42
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00130.png"
+    "src": "sprites/avatars/dragonbound/mf00130.png"
   },
   {
     "id": 131,
@@ -2222,11 +2612,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "flag",
     "frame": {
-      "x": 40,
+      "x": 0,
+      "y": 0,
       "width": 39,
-      "height": 46
+      "height": 46,
+      "offsetX": -11,
+      "offsetY": 39
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00096.png"
+    "src": "sprites/avatars/dragonbound/mf00096.png"
   },
   {
     "id": 132,
@@ -2239,11 +2632,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "flag",
     "frame": {
-      "x": 32,
+      "x": 0,
+      "y": 0,
       "width": 31,
-      "height": 38
+      "height": 39,
+      "offsetX": -8,
+      "offsetY": 45
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00119.png"
+    "src": "sprites/avatars/dragonbound/mf00119.png"
   },
   {
     "id": 133,
@@ -2256,11 +2652,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3400,
     "category": "flag",
     "frame": {
-      "x": 35,
+      "x": 0,
+      "y": 0,
       "width": 34,
-      "height": 41
+      "height": 41,
+      "offsetX": -9,
+      "offsetY": 33
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00132.png"
+    "src": "sprites/avatars/dragonbound/mf00132.png"
   },
   {
     "id": 134,
@@ -2273,11 +2672,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2300,
     "category": "flag",
     "frame": {
-      "x": 44,
+      "x": 0,
+      "y": 0,
       "width": 43,
-      "height": 32
+      "height": 32,
+      "offsetX": -6,
+      "offsetY": 32
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00134.png"
+    "src": "sprites/avatars/dragonbound/mf00134.png"
   },
   {
     "id": 135,
@@ -2290,11 +2692,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "flag",
     "frame": {
-      "x": 38,
+      "x": 0,
+      "y": 0,
       "width": 37,
-      "height": 45
+      "height": 45,
+      "offsetX": -8,
+      "offsetY": 45
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00163.png"
+    "src": "sprites/avatars/dragonbound/mf00163.png"
   },
   {
     "id": 136,
@@ -2307,11 +2712,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4100,
     "category": "flag",
     "frame": {
-      "x": 43,
-      "width": 40,
-      "height": 34
+      "x": 0,
+      "y": 0,
+      "width": 42,
+      "height": 34,
+      "offsetX": -9,
+      "offsetY": 34
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00138.png"
+    "src": "sprites/avatars/dragonbound/mf00138.png"
   },
   {
     "id": 137,
@@ -2324,11 +2732,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "flag",
     "frame": {
-      "x": 56,
+      "x": 0,
+      "y": 0,
       "width": 55,
-      "height": 38
+      "height": 38,
+      "offsetX": 14,
+      "offsetY": 33
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00164.png"
+    "src": "sprites/avatars/dragonbound/mf00164.png"
   },
   {
     "id": 138,
@@ -2341,11 +2752,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "head",
     "frame": {
-      "x": 25,
-      "width": 23,
-      "height": 25
+      "x": 0,
+      "y": 0,
+      "width": 24,
+      "height": 25,
+      "offsetX": 1,
+      "offsetY": 23
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00020.png"
+    "src": "sprites/avatars/dragonbound/mh00020.png"
   },
   {
     "id": 139,
@@ -2358,11 +2772,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 1500,
     "category": "head",
     "frame": {
-      "x": 33,
+      "x": 0,
+      "y": 0,
       "width": 32,
-      "height": 32
+      "height": 32,
+      "offsetX": 4,
+      "offsetY": 33
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00058.png"
+    "src": "sprites/avatars/dragonbound/mh00058.png"
   },
   {
     "id": 140,
@@ -2375,11 +2792,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4950,
     "category": "head",
     "frame": {
-      "x": 34,
-      "width": 32,
-      "height": 37
+      "x": 0,
+      "y": 0,
+      "width": 33,
+      "height": 37,
+      "offsetX": 2,
+      "offsetY": 33
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00069.png"
+    "src": "sprites/avatars/dragonbound/mh00069.png"
   },
   {
     "id": 141,
@@ -2392,11 +2812,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7300,
     "category": "head",
     "frame": {
-      "x": 30,
-      "width": 33,
-      "height": 32
+      "x": 0,
+      "y": 0,
+      "width": 29,
+      "height": 32,
+      "offsetX": 2,
+      "offsetY": 32
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00072.png"
+    "src": "sprites/avatars/dragonbound/mh00072.png"
   },
   {
     "id": 142,
@@ -2409,11 +2832,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4150,
     "category": "head",
     "frame": {
-      "x": 29,
-      "width": 27,
-      "height": 28
+      "x": 0,
+      "y": 0,
+      "width": 28,
+      "height": 28,
+      "offsetX": 1,
+      "offsetY": 28
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00074.png"
+    "src": "sprites/avatars/dragonbound/mh00074.png"
   },
   {
     "id": 143,
@@ -2426,11 +2852,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3550,
     "category": "head",
     "frame": {
-      "x": 30,
-      "width": 38,
-      "height": 35
+      "x": 0,
+      "y": 0,
+      "width": 29,
+      "height": 35,
+      "offsetX": 4,
+      "offsetY": 31
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00075.png"
+    "src": "sprites/avatars/dragonbound/mh00075.png"
   },
   {
     "id": 144,
@@ -2443,11 +2872,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2650,
     "category": "head",
     "frame": {
-      "x": 50,
-      "width": 52,
-      "height": 44
+      "x": 0,
+      "y": 0,
+      "width": 49,
+      "height": 44,
+      "offsetX": 12,
+      "offsetY": 42
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00076.png"
+    "src": "sprites/avatars/dragonbound/mh00076.png"
   },
   {
     "id": 145,
@@ -2460,11 +2892,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "head",
     "frame": {
-      "x": 50,
-      "width": 40,
-      "height": 40
+      "x": 0,
+      "y": 0,
+      "width": 49,
+      "height": 40,
+      "offsetX": 5,
+      "offsetY": 40
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00077.png"
+    "src": "sprites/avatars/dragonbound/mh00077.png"
   },
   {
     "id": 146,
@@ -2477,11 +2912,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3000,
     "category": "head",
     "frame": {
-      "x": 35,
-      "width": 28,
-      "height": 31
+      "x": 0,
+      "y": 0,
+      "width": 34,
+      "height": 31,
+      "offsetX": 3,
+      "offsetY": 32
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00078.png"
+    "src": "sprites/avatars/dragonbound/mh00078.png"
   },
   {
     "id": 147,
@@ -2494,11 +2932,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4500,
     "category": "head",
     "frame": {
-      "x": 35,
-      "width": 35,
-      "height": 34
+      "x": 0,
+      "y": 0,
+      "width": 34,
+      "height": 34,
+      "offsetX": 1,
+      "offsetY": 32
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00081.png"
+    "src": "sprites/avatars/dragonbound/mh00081.png"
   },
   {
     "id": 148,
@@ -2511,11 +2952,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3750,
     "category": "head",
     "frame": {
-      "x": 35,
-      "width": 28,
-      "height": 32
+      "x": 0,
+      "y": 0,
+      "width": 34,
+      "height": 32,
+      "offsetX": 7,
+      "offsetY": 32
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00083.png"
+    "src": "sprites/avatars/dragonbound/mh00083.png"
   },
   {
     "id": 149,
@@ -2528,11 +2972,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4500,
     "category": "head",
     "frame": {
-      "x": 37,
-      "width": 49,
-      "height": 44
+      "x": 0,
+      "y": 0,
+      "width": 36,
+      "height": 45,
+      "offsetX": 6,
+      "offsetY": 45
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00084.png"
+    "src": "sprites/avatars/dragonbound/mh00084.png"
   },
   {
     "id": 150,
@@ -2545,11 +2992,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "head",
     "frame": {
-      "x": 44,
-      "width": 42,
-      "height": 74
+      "x": 0,
+      "y": 0,
+      "width": 43,
+      "height": 74,
+      "offsetX": 3,
+      "offsetY": 56
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00090.png"
+    "src": "sprites/avatars/dragonbound/mh00090.png"
   },
   {
     "id": 151,
@@ -2562,11 +3012,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "head",
     "frame": {
-      "x": 57,
-      "width": 61,
-      "height": 60
+      "x": 0,
+      "y": 0,
+      "width": 56,
+      "height": 60,
+      "offsetX": 11,
+      "offsetY": 61
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00091.png"
+    "src": "sprites/avatars/dragonbound/mh00091.png"
   },
   {
     "id": 152,
@@ -2579,11 +3032,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "head",
     "frame": {
-      "x": 53,
-      "width": 35,
-      "height": 40
+      "x": 0,
+      "y": 0,
+      "width": 52,
+      "height": 40,
+      "offsetX": 5,
+      "offsetY": 41
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00092.png"
+    "src": "sprites/avatars/dragonbound/mh00092.png"
   },
   {
     "id": 153,
@@ -2596,11 +3052,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4900,
     "category": "head",
     "frame": {
-      "x": 38,
-      "width": 27,
-      "height": 37
+      "x": 0,
+      "y": 0,
+      "width": 37,
+      "height": 38,
+      "offsetX": 1,
+      "offsetY": 35
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00093.png"
+    "src": "sprites/avatars/dragonbound/mh00093.png"
   },
   {
     "id": 154,
@@ -2613,11 +3072,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 5050,
     "category": "head",
     "frame": {
-      "x": 37,
-      "width": 26,
-      "height": 45
+      "x": 0,
+      "y": 0,
+      "width": 36,
+      "height": 44,
+      "offsetX": -1,
+      "offsetY": 28
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00094.png"
+    "src": "sprites/avatars/dragonbound/mh00094.png"
   },
   {
     "id": 155,
@@ -2630,11 +3092,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7500,
     "category": "head",
     "frame": {
-      "x": 37,
-      "width": 32,
-      "height": 34
+      "x": 0,
+      "y": 0,
+      "width": 36,
+      "height": 33,
+      "offsetX": 2,
+      "offsetY": 34
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00095.png"
+    "src": "sprites/avatars/dragonbound/mh00095.png"
   },
   {
     "id": 156,
@@ -2647,11 +3112,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7500,
     "category": "head",
     "frame": {
-      "x": 41,
-      "width": 34,
-      "height": 38
+      "x": 0,
+      "y": 0,
+      "width": 40,
+      "height": 38,
+      "offsetX": 11,
+      "offsetY": 39
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00096.png"
+    "src": "sprites/avatars/dragonbound/mh00096.png"
   },
   {
     "id": 157,
@@ -2664,11 +3132,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3550,
     "category": "head",
     "frame": {
-      "x": 48,
-      "width": 38,
-      "height": 40
+      "x": 0,
+      "y": 0,
+      "width": 47,
+      "height": 40,
+      "offsetX": 13,
+      "offsetY": 41
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00097.png"
+    "src": "sprites/avatars/dragonbound/mh00097.png"
   },
   {
     "id": 158,
@@ -2681,11 +3152,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3400,
     "category": "head",
     "frame": {
-      "x": 36,
-      "width": 26,
-      "height": 50
+      "x": 0,
+      "y": 0,
+      "width": 35,
+      "height": 50,
+      "offsetX": 9,
+      "offsetY": 42
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00098.png"
+    "src": "sprites/avatars/dragonbound/mh00098.png"
   },
   {
     "id": 159,
@@ -2698,11 +3172,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "head",
     "frame": {
-      "x": 31,
-      "width": 29,
-      "height": 27
+      "x": 0,
+      "y": 0,
+      "width": 30,
+      "height": 27,
+      "offsetX": 3,
+      "offsetY": 27
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00099.png"
+    "src": "sprites/avatars/dragonbound/mh00099.png"
   },
   {
     "id": 160,
@@ -2715,11 +3192,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3400,
     "category": "head",
     "frame": {
-      "x": 38,
-      "width": 29,
-      "height": 31
+      "x": 0,
+      "y": 0,
+      "width": 37,
+      "height": 31,
+      "offsetX": -1,
+      "offsetY": 32
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00100.png"
+    "src": "sprites/avatars/dragonbound/mh00100.png"
   },
   {
     "id": 161,
@@ -2732,11 +3212,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3750,
     "category": "head",
     "frame": {
-      "x": 36,
-      "width": 37,
-      "height": 36
+      "x": 0,
+      "y": 0,
+      "width": 35,
+      "height": 36,
+      "offsetX": 2,
+      "offsetY": 37
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00101.png"
+    "src": "sprites/avatars/dragonbound/mh00101.png"
   },
   {
     "id": 162,
@@ -2749,11 +3232,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 750,
     "category": "head",
     "frame": {
-      "x": 26,
-      "width": 24,
-      "height": 22
+      "x": 0,
+      "y": 0,
+      "width": 25,
+      "height": 22,
+      "offsetX": 0,
+      "offsetY": 23
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00109.png"
+    "src": "sprites/avatars/dragonbound/mh00109.png"
   },
   {
     "id": 163,
@@ -2766,11 +3252,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 50,
     "category": "head",
     "frame": {
-      "x": 42,
+      "x": 0,
+      "y": 0,
       "width": 41,
-      "height": 25
+      "height": 25,
+      "offsetX": 6,
+      "offsetY": 26
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00110.png"
+    "src": "sprites/avatars/dragonbound/mh00110.png"
   },
   {
     "id": 164,
@@ -2783,11 +3272,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 50,
     "category": "head",
     "frame": {
-      "x": 53,
-      "width": 53,
-      "height": 25
+      "x": 0,
+      "y": 0,
+      "width": 52,
+      "height": 25,
+      "offsetX": 16,
+      "offsetY": 26
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00111.png"
+    "src": "sprites/avatars/dragonbound/mh00111.png"
   },
   {
     "id": 165,
@@ -2800,11 +3292,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3000,
     "category": "head",
     "frame": {
-      "x": 31,
-      "width": 27,
-      "height": 29
+      "x": 0,
+      "y": 0,
+      "width": 30,
+      "height": 29,
+      "offsetX": 5,
+      "offsetY": 29
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00112.png"
+    "src": "sprites/avatars/dragonbound/mh00112.png"
   },
   {
     "id": 166,
@@ -2817,11 +3312,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3000,
     "category": "head",
     "frame": {
-      "x": 44,
-      "width": 33,
-      "height": 28
+      "x": 0,
+      "y": 0,
+      "width": 43,
+      "height": 28,
+      "offsetX": 10,
+      "offsetY": 29
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00113.png"
+    "src": "sprites/avatars/dragonbound/mh00113.png"
   },
   {
     "id": 167,
@@ -2834,11 +3332,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3750,
     "category": "head",
     "frame": {
-      "x": 32,
-      "width": 30,
-      "height": 30
+      "x": 0,
+      "y": 0,
+      "width": 31,
+      "height": 29,
+      "offsetX": 0,
+      "offsetY": 26
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00114.png"
+    "src": "sprites/avatars/dragonbound/mh00114.png"
   },
   {
     "id": 168,
@@ -2851,11 +3352,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3750,
     "category": "head",
     "frame": {
-      "x": 23,
-      "width": 21,
-      "height": 30
+      "x": 0,
+      "y": 0,
+      "width": 22,
+      "height": 29,
+      "offsetX": -1,
+      "offsetY": 29
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00119.png"
+    "src": "sprites/avatars/dragonbound/mh00119.png"
   },
   {
     "id": 169,
@@ -2868,11 +3372,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "head",
     "frame": {
-      "x": 25,
+      "x": 0,
+      "y": 0,
       "width": 24,
-      "height": 23
+      "height": 23,
+      "offsetX": 0,
+      "offsetY": 24
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00120.png"
+    "src": "sprites/avatars/dragonbound/mh00120.png"
   },
   {
     "id": 170,
@@ -2885,11 +3392,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "head",
     "frame": {
-      "x": 31,
-      "width": 31,
-      "height": 38
+      "x": 0,
+      "y": 0,
+      "width": 30,
+      "height": 38,
+      "offsetX": 1,
+      "offsetY": 37
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00121.png"
+    "src": "sprites/avatars/dragonbound/mh00121.png"
   },
   {
     "id": 171,
@@ -2902,11 +3412,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8250,
     "category": "head",
     "frame": {
-      "x": 37,
+      "x": 0,
+      "y": 0,
       "width": 36,
-      "height": 37
+      "height": 38,
+      "offsetX": 7,
+      "offsetY": 39
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00122.png"
+    "src": "sprites/avatars/dragonbound/mh00122.png"
   },
   {
     "id": 172,
@@ -2919,11 +3432,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4900,
     "category": "head",
     "frame": {
-      "x": 39,
-      "width": 29,
-      "height": 48
+      "x": 0,
+      "y": 0,
+      "width": 38,
+      "height": 50,
+      "offsetX": -1,
+      "offsetY": 47
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00123.png"
+    "src": "sprites/avatars/dragonbound/mh00123.png"
   },
   {
     "id": 173,
@@ -2936,11 +3452,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2650,
     "category": "head",
     "frame": {
-      "x": 38,
-      "width": 31,
-      "height": 35
+      "x": 0,
+      "y": 0,
+      "width": 37,
+      "height": 34,
+      "offsetX": 1,
+      "offsetY": 33
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00124.png"
+    "src": "sprites/avatars/dragonbound/mh00124.png"
   },
   {
     "id": 174,
@@ -2953,11 +3472,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8250,
     "category": "head",
     "frame": {
-      "x": 29,
-      "width": 27,
-      "height": 43
+      "x": 0,
+      "y": 0,
+      "width": 28,
+      "height": 43,
+      "offsetX": 1,
+      "offsetY": 43
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00125.png"
+    "src": "sprites/avatars/dragonbound/mh00125.png"
   },
   {
     "id": 175,
@@ -2970,11 +3492,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3750,
     "category": "head",
     "frame": {
-      "x": 40,
-      "width": 42,
-      "height": 45
+      "x": 0,
+      "y": 0,
+      "width": 39,
+      "height": 45,
+      "offsetX": -1,
+      "offsetY": 46
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00126.png"
+    "src": "sprites/avatars/dragonbound/mh00126.png"
   },
   {
     "id": 176,
@@ -2987,11 +3512,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2650,
     "category": "head",
     "frame": {
-      "x": 29,
-      "width": 22,
-      "height": 38
+      "x": 0,
+      "y": 0,
+      "width": 28,
+      "height": 38,
+      "offsetX": 2,
+      "offsetY": 38
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00128.png"
+    "src": "sprites/avatars/dragonbound/mh00128.png"
   },
   {
     "id": 177,
@@ -3004,11 +3532,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4900,
     "category": "head",
     "frame": {
-      "x": 51,
-      "width": 46,
-      "height": 43
+      "x": 0,
+      "y": 0,
+      "width": 50,
+      "height": 42,
+      "offsetX": 3,
+      "offsetY": 43
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00130.png"
+    "src": "sprites/avatars/dragonbound/mh00130.png"
   },
   {
     "id": 178,
@@ -3021,11 +3552,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3750,
     "category": "head",
     "frame": {
-      "x": 37,
-      "width": 29,
-      "height": 48
+      "x": 0,
+      "y": 0,
+      "width": 36,
+      "height": 48,
+      "offsetX": 2,
+      "offsetY": 48
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00131.png"
+    "src": "sprites/avatars/dragonbound/mh00131.png"
   },
   {
     "id": 179,
@@ -3038,11 +3572,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4150,
     "category": "head",
     "frame": {
-      "x": 34,
-      "width": 35,
-      "height": 33
+      "x": 0,
+      "y": 0,
+      "width": 33,
+      "height": 33,
+      "offsetX": 1,
+      "offsetY": 32
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00132.png"
+    "src": "sprites/avatars/dragonbound/mh00132.png"
   },
   {
     "id": 180,
@@ -3055,11 +3592,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 13000,
     "category": "head",
     "frame": {
-      "x": 41,
-      "width": 32,
-      "height": 26
+      "x": 0,
+      "y": 0,
+      "width": 40,
+      "height": 26,
+      "offsetX": 3,
+      "offsetY": 27
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00133.png"
+    "src": "sprites/avatars/dragonbound/mh00133.png"
   },
   {
     "id": 181,
@@ -3072,11 +3612,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "head",
     "frame": {
-      "x": 35,
-      "width": 29,
-      "height": 25
+      "x": 0,
+      "y": 0,
+      "width": 34,
+      "height": 26,
+      "offsetX": 0,
+      "offsetY": 25
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00134.png"
+    "src": "sprites/avatars/dragonbound/mh00134.png"
   },
   {
     "id": 182,
@@ -3089,11 +3632,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "head",
     "frame": {
-      "x": 49,
-      "width": 42,
-      "height": 46
+      "x": 0,
+      "y": 0,
+      "width": 48,
+      "height": 45,
+      "offsetX": 2,
+      "offsetY": 46
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00135.png"
+    "src": "sprites/avatars/dragonbound/mh00135.png"
   },
   {
     "id": 183,
@@ -3106,11 +3652,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "head",
     "frame": {
-      "x": 44,
-      "width": 46,
-      "height": 43
+      "x": 0,
+      "y": 0,
+      "width": 43,
+      "height": 42,
+      "offsetX": -1,
+      "offsetY": 43
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00137.png"
+    "src": "sprites/avatars/dragonbound/mh00137.png"
   },
   {
     "id": 184,
@@ -3123,11 +3672,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "head",
     "frame": {
-      "x": 31,
-      "width": 23,
-      "height": 39
+      "x": 0,
+      "y": 0,
+      "width": 30,
+      "height": 38,
+      "offsetX": -1,
+      "offsetY": 38
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00138.png"
+    "src": "sprites/avatars/dragonbound/mh00138.png"
   },
   {
     "id": 185,
@@ -3140,11 +3692,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2650,
     "category": "head",
     "frame": {
-      "x": 45,
-      "width": 34,
-      "height": 34
+      "x": 0,
+      "y": 0,
+      "width": 44,
+      "height": 35,
+      "offsetX": 4,
+      "offsetY": 34
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00139.png"
+    "src": "sprites/avatars/dragonbound/mh00139.png"
   },
   {
     "id": 186,
@@ -3157,11 +3712,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2650,
     "category": "head",
     "frame": {
-      "x": 39,
-      "width": 32,
-      "height": 32
+      "x": 0,
+      "y": 0,
+      "width": 38,
+      "height": 32,
+      "offsetX": 4,
+      "offsetY": 31
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00140.png"
+    "src": "sprites/avatars/dragonbound/mh00140.png"
   },
   {
     "id": 187,
@@ -3174,11 +3732,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "head",
     "frame": {
-      "x": 44,
-      "width": 29,
-      "height": 25
+      "x": 0,
+      "y": 0,
+      "width": 43,
+      "height": 25,
+      "offsetX": 1,
+      "offsetY": 26
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00141.png"
+    "src": "sprites/avatars/dragonbound/mh00141.png"
   },
   {
     "id": 188,
@@ -3191,11 +3752,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4150,
     "category": "head",
     "frame": {
-      "x": 48,
-      "width": 45,
-      "height": 46
+      "x": 0,
+      "y": 0,
+      "width": 47,
+      "height": 45,
+      "offsetX": 4,
+      "offsetY": 44
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00142.png"
+    "src": "sprites/avatars/dragonbound/mh00142.png"
   },
   {
     "id": 189,
@@ -3208,11 +3772,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 400,
     "category": "head",
     "frame": {
-      "x": 51,
-      "width": 43,
-      "height": 34
+      "x": 0,
+      "y": 0,
+      "width": 50,
+      "height": 34,
+      "offsetX": 8,
+      "offsetY": 35
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00143.png"
+    "src": "sprites/avatars/dragonbound/mh00143.png"
   },
   {
     "id": 190,
@@ -3225,11 +3792,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3750,
     "category": "head",
     "frame": {
-      "x": 37,
-      "width": 30,
-      "height": 30
+      "x": 0,
+      "y": 0,
+      "width": 36,
+      "height": 30,
+      "offsetX": 4,
+      "offsetY": 30
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00144.png"
+    "src": "sprites/avatars/dragonbound/mh00144.png"
   },
   {
     "id": 191,
@@ -3242,11 +3812,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2650,
     "category": "head",
     "frame": {
-      "x": 36,
-      "width": 39,
-      "height": 37
+      "x": 0,
+      "y": 0,
+      "width": 35,
+      "height": 37,
+      "offsetX": 1,
+      "offsetY": 36
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00145.png"
+    "src": "sprites/avatars/dragonbound/mh00145.png"
   },
   {
     "id": 192,
@@ -3259,11 +3832,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2650,
     "category": "head",
     "frame": {
-      "x": 31,
-      "width": 28,
-      "height": 33
+      "x": 0,
+      "y": 0,
+      "width": 30,
+      "height": 33,
+      "offsetX": 5,
+      "offsetY": 34
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00146.png"
+    "src": "sprites/avatars/dragonbound/mh00146.png"
   },
   {
     "id": 193,
@@ -3276,11 +3852,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "head",
     "frame": {
-      "x": 40,
-      "width": 35,
-      "height": 35
+      "x": 0,
+      "y": 0,
+      "width": 39,
+      "height": 35,
+      "offsetX": 1,
+      "offsetY": 36
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00147.png"
+    "src": "sprites/avatars/dragonbound/mh00147.png"
   },
   {
     "id": 194,
@@ -3293,11 +3872,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "head",
     "frame": {
-      "x": 49,
-      "width": 43,
-      "height": 32
+      "x": 0,
+      "y": 0,
+      "width": 48,
+      "height": 32,
+      "offsetX": 10,
+      "offsetY": 33
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00148.png"
+    "src": "sprites/avatars/dragonbound/mh00148.png"
   },
   {
     "id": 195,
@@ -3310,11 +3892,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 5650,
     "category": "head",
     "frame": {
-      "x": 58,
-      "width": 59,
-      "height": 59
+      "x": 0,
+      "y": 0,
+      "width": 57,
+      "height": 59,
+      "offsetX": 13,
+      "offsetY": 56
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00149.png"
+    "src": "sprites/avatars/dragonbound/mh00149.png"
   },
   {
     "id": 196,
@@ -3327,11 +3912,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3750,
     "category": "head",
     "frame": {
-      "x": 26,
-      "width": 23,
-      "height": 47
+      "x": 0,
+      "y": 0,
+      "width": 25,
+      "height": 47,
+      "offsetX": 0,
+      "offsetY": 48
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00150.png"
+    "src": "sprites/avatars/dragonbound/mh00150.png"
   },
   {
     "id": 197,
@@ -3344,11 +3932,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "head",
     "frame": {
-      "x": 41,
-      "width": 32,
-      "height": 26
+      "x": 0,
+      "y": 0,
+      "width": 40,
+      "height": 26,
+      "offsetX": 3,
+      "offsetY": 27
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00285.png"
+    "src": "sprites/avatars/dragonbound/mh00285.png"
   },
   {
     "id": 198,
@@ -3361,11 +3952,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "head",
     "frame": {
-      "x": 45,
-      "width": 28,
-      "height": 35
+      "x": 0,
+      "y": 0,
+      "width": 44,
+      "height": 34,
+      "offsetX": 6,
+      "offsetY": 35
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00632.png"
+    "src": "sprites/avatars/dragonbound/mh00632.png"
   },
   {
     "id": 199,
@@ -3378,11 +3972,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 80,
     "category": "head",
     "frame": {
-      "x": 29,
+      "x": 0,
+      "y": 0,
       "width": 28,
-      "height": 24
+      "height": 24,
+      "offsetX": 2,
+      "offsetY": 24
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00003.png"
+    "src": "sprites/avatars/dragonbound/fh00003.png"
   },
   {
     "id": 200,
@@ -3395,11 +3992,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 150,
     "category": "head",
     "frame": {
-      "x": 32,
-      "width": 36,
-      "height": 40
+      "x": 0,
+      "y": 0,
+      "width": 31,
+      "height": 41,
+      "offsetX": 4,
+      "offsetY": 32
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00005.png"
+    "src": "sprites/avatars/dragonbound/fh00005.png"
   },
   {
     "id": 201,
@@ -3412,11 +4012,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 70,
     "category": "head",
     "frame": {
-      "x": 31,
-      "width": 33,
-      "height": 27
+      "x": 0,
+      "y": 0,
+      "width": 30,
+      "height": 27,
+      "offsetX": 0,
+      "offsetY": 26
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00006.png"
+    "src": "sprites/avatars/dragonbound/fh00006.png"
   },
   {
     "id": 202,
@@ -3429,11 +4032,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 40,
     "category": "head",
     "frame": {
-      "x": 31,
-      "width": 24,
-      "height": 34
+      "x": 0,
+      "y": 0,
+      "width": 30,
+      "height": 34,
+      "offsetX": 1,
+      "offsetY": 27
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00010.png"
+    "src": "sprites/avatars/dragonbound/fh00010.png"
   },
   {
     "id": 203,
@@ -3446,11 +4052,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "head",
     "frame": {
-      "x": 25,
-      "width": 26,
-      "height": 38
+      "x": 0,
+      "y": 0,
+      "width": 24,
+      "height": 37,
+      "offsetX": -1,
+      "offsetY": 26
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00013.png"
+    "src": "sprites/avatars/dragonbound/fh00013.png"
   },
   {
     "id": 204,
@@ -3463,11 +4072,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "head",
     "frame": {
-      "x": 25,
-      "width": 23,
-      "height": 26
+      "x": 0,
+      "y": 0,
+      "width": 24,
+      "height": 26,
+      "offsetX": 0,
+      "offsetY": 25
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00021.png"
+    "src": "sprites/avatars/dragonbound/fh00021.png"
   },
   {
     "id": 205,
@@ -3480,11 +4092,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 1150,
     "category": "head",
     "frame": {
-      "x": 34,
-      "width": 32,
-      "height": 43
+      "x": 0,
+      "y": 0,
+      "width": 33,
+      "height": 43,
+      "offsetX": 4,
+      "offsetY": 34
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00024.png"
+    "src": "sprites/avatars/dragonbound/fh00024.png"
   },
   {
     "id": 206,
@@ -3497,11 +4112,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 1500,
     "category": "head",
     "frame": {
-      "x": 26,
-      "width": 24,
-      "height": 42
+      "x": 0,
+      "y": 0,
+      "width": 25,
+      "height": 42,
+      "offsetX": -1,
+      "offsetY": 33
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00031.png"
+    "src": "sprites/avatars/dragonbound/fh00031.png"
   },
   {
     "id": 207,
@@ -3514,11 +4132,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 1150,
     "category": "head",
     "frame": {
-      "x": 29,
-      "width": 27,
-      "height": 34
+      "x": 0,
+      "y": 0,
+      "width": 28,
+      "height": 35,
+      "offsetX": 1,
+      "offsetY": 24
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00033.png"
+    "src": "sprites/avatars/dragonbound/fh00033.png"
   },
   {
     "id": 208,
@@ -3531,11 +4152,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 1500,
     "category": "head",
     "frame": {
-      "x": 33,
-      "width": 40,
-      "height": 29
+      "x": 0,
+      "y": 0,
+      "width": 32,
+      "height": 30,
+      "offsetX": 3,
+      "offsetY": 24
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00036.png"
+    "src": "sprites/avatars/dragonbound/fh00036.png"
   },
   {
     "id": 209,
@@ -3548,11 +4172,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 1750,
     "category": "head",
     "frame": {
-      "x": 42,
-      "width": 37,
-      "height": 35
+      "x": 0,
+      "y": 0,
+      "width": 41,
+      "height": 35,
+      "offsetX": 7,
+      "offsetY": 26
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00049.png"
+    "src": "sprites/avatars/dragonbound/fh00049.png"
   },
   {
     "id": 210,
@@ -3565,11 +4192,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3000,
     "category": "head",
     "frame": {
-      "x": 29,
-      "width": 26,
-      "height": 37
+      "x": 0,
+      "y": 0,
+      "width": 28,
+      "height": 37,
+      "offsetX": 0,
+      "offsetY": 25
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00053.png"
+    "src": "sprites/avatars/dragonbound/fh00053.png"
   },
   {
     "id": 211,
@@ -3582,11 +4212,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 1500,
     "category": "head",
     "frame": {
-      "x": 28,
-      "width": 26,
-      "height": 31
+      "x": 0,
+      "y": 0,
+      "width": 27,
+      "height": 31,
+      "offsetX": 2,
+      "offsetY": 28
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00057.png"
+    "src": "sprites/avatars/dragonbound/fh00057.png"
   },
   {
     "id": 212,
@@ -3599,11 +4232,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "head",
     "frame": {
-      "x": 39,
-      "width": 41,
-      "height": 61
+      "x": 0,
+      "y": 0,
+      "width": 38,
+      "height": 61,
+      "offsetX": 1,
+      "offsetY": 43
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00072.png"
+    "src": "sprites/avatars/dragonbound/fh00072.png"
   },
   {
     "id": 213,
@@ -3616,11 +4252,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4950,
     "category": "head",
     "frame": {
-      "x": 34,
-      "width": 32,
-      "height": 41
+      "x": 0,
+      "y": 0,
+      "width": 33,
+      "height": 41,
+      "offsetX": 3,
+      "offsetY": 34
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00073.png"
+    "src": "sprites/avatars/dragonbound/fh00073.png"
   },
   {
     "id": 214,
@@ -3633,11 +4272,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6800,
     "category": "head",
     "frame": {
-      "x": 36,
-      "width": 34,
-      "height": 47
+      "x": 0,
+      "y": 0,
+      "width": 35,
+      "height": 47,
+      "offsetX": 2,
+      "offsetY": 31
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00074.png"
+    "src": "sprites/avatars/dragonbound/fh00074.png"
   },
   {
     "id": 215,
@@ -3650,11 +4292,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7300,
     "category": "head",
     "frame": {
-      "x": 49,
-      "width": 46,
-      "height": 35
+      "x": 0,
+      "y": 0,
+      "width": 48,
+      "height": 34,
+      "offsetX": 14,
+      "offsetY": 32
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00076.png"
+    "src": "sprites/avatars/dragonbound/fh00076.png"
   },
   {
     "id": 216,
@@ -3667,11 +4312,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4150,
     "category": "head",
     "frame": {
-      "x": 29,
-      "width": 27,
-      "height": 28
+      "x": 0,
+      "y": 0,
+      "width": 28,
+      "height": 28,
+      "offsetX": 1,
+      "offsetY": 28
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00078.png"
+    "src": "sprites/avatars/dragonbound/fh00078.png"
   },
   {
     "id": 217,
@@ -3684,11 +4332,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3550,
     "category": "head",
     "frame": {
-      "x": 33,
-      "width": 39,
-      "height": 37
+      "x": 0,
+      "y": 0,
+      "width": 32,
+      "height": 37,
+      "offsetX": 6,
+      "offsetY": 32
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00079.png"
+    "src": "sprites/avatars/dragonbound/fh00079.png"
   },
   {
     "id": 218,
@@ -3701,11 +4352,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2650,
     "category": "head",
     "frame": {
-      "x": 45,
-      "width": 50,
-      "height": 45
+      "x": 0,
+      "y": 0,
+      "width": 44,
+      "height": 46,
+      "offsetX": 8,
+      "offsetY": 41
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00080.png"
+    "src": "sprites/avatars/dragonbound/fh00080.png"
   },
   {
     "id": 219,
@@ -3718,11 +4372,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6950,
     "category": "head",
     "frame": {
-      "x": 50,
-      "width": 40,
-      "height": 41
+      "x": 0,
+      "y": 0,
+      "width": 49,
+      "height": 41,
+      "offsetX": 5,
+      "offsetY": 40
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00081.png"
+    "src": "sprites/avatars/dragonbound/fh00081.png"
   },
   {
     "id": 220,
@@ -3735,11 +4392,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3000,
     "category": "head",
     "frame": {
-      "x": 38,
-      "width": 30,
-      "height": 35
+      "x": 0,
+      "y": 0,
+      "width": 37,
+      "height": 36,
+      "offsetX": 2,
+      "offsetY": 30
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00082.png"
+    "src": "sprites/avatars/dragonbound/fh00082.png"
   },
   {
     "id": 221,
@@ -3752,11 +4412,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4500,
     "category": "head",
     "frame": {
-      "x": 44,
-      "width": 38,
-      "height": 37
+      "x": 0,
+      "y": 0,
+      "width": 43,
+      "height": 37,
+      "offsetX": 2,
+      "offsetY": 31
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00085.png"
+    "src": "sprites/avatars/dragonbound/fh00085.png"
   },
   {
     "id": 222,
@@ -3769,11 +4432,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3750,
     "category": "head",
     "frame": {
-      "x": 42,
-      "width": 36,
-      "height": 34
+      "x": 0,
+      "y": 0,
+      "width": 41,
+      "height": 34,
+      "offsetX": 10,
+      "offsetY": 33
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00087.png"
+    "src": "sprites/avatars/dragonbound/fh00087.png"
   },
   {
     "id": 223,
@@ -3786,11 +4452,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4500,
     "category": "head",
     "frame": {
-      "x": 54,
-      "width": 40,
-      "height": 42
+      "x": 0,
+      "y": 0,
+      "width": 53,
+      "height": 42,
+      "offsetX": 11,
+      "offsetY": 38
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00090.png"
+    "src": "sprites/avatars/dragonbound/fh00090.png"
   },
   {
     "id": 224,
@@ -3803,11 +4472,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "head",
     "frame": {
-      "x": 48,
-      "width": 39,
-      "height": 67
+      "x": 0,
+      "y": 0,
+      "width": 47,
+      "height": 68,
+      "offsetX": 2,
+      "offsetY": 53
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00094.png"
+    "src": "sprites/avatars/dragonbound/fh00094.png"
   },
   {
     "id": 225,
@@ -3820,11 +4492,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8250,
     "category": "head",
     "frame": {
-      "x": 53,
-      "width": 37,
-      "height": 40
+      "x": 0,
+      "y": 0,
+      "width": 52,
+      "height": 41,
+      "offsetX": 7,
+      "offsetY": 40
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00096.png"
+    "src": "sprites/avatars/dragonbound/fh00096.png"
   },
   {
     "id": 226,
@@ -3837,11 +4512,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4900,
     "category": "head",
     "frame": {
-      "x": 40,
-      "width": 29,
-      "height": 41
+      "x": 0,
+      "y": 0,
+      "width": 39,
+      "height": 41,
+      "offsetX": 1,
+      "offsetY": 38
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00097.png"
+    "src": "sprites/avatars/dragonbound/fh00097.png"
   },
   {
     "id": 227,
@@ -3854,11 +4532,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 5050,
     "category": "head",
     "frame": {
-      "x": 32,
-      "width": 27,
-      "height": 40
+      "x": 0,
+      "y": 0,
+      "width": 31,
+      "height": 40,
+      "offsetX": -1,
+      "offsetY": 28
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00098.png"
+    "src": "sprites/avatars/dragonbound/fh00098.png"
   },
   {
     "id": 228,
@@ -3871,11 +4552,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7500,
     "category": "head",
     "frame": {
-      "x": 41,
-      "width": 41,
-      "height": 33
+      "x": 0,
+      "y": 0,
+      "width": 40,
+      "height": 34,
+      "offsetX": 2,
+      "offsetY": 30
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00099.png"
+    "src": "sprites/avatars/dragonbound/fh00099.png"
   },
   {
     "id": 229,
@@ -3888,11 +4572,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7500,
     "category": "head",
     "frame": {
-      "x": 41,
-      "width": 34,
-      "height": 40
+      "x": 0,
+      "y": 0,
+      "width": 40,
+      "height": 41,
+      "offsetX": 7,
+      "offsetY": 40
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00100.png"
+    "src": "sprites/avatars/dragonbound/fh00100.png"
   },
   {
     "id": 230,
@@ -3905,11 +4592,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3750,
     "category": "head",
     "frame": {
-      "x": 58,
-      "width": 43,
-      "height": 40
+      "x": 0,
+      "y": 0,
+      "width": 57,
+      "height": 40,
+      "offsetX": 12,
+      "offsetY": 40
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00101.png"
+    "src": "sprites/avatars/dragonbound/fh00101.png"
   },
   {
     "id": 231,
@@ -3922,11 +4612,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3400,
     "category": "head",
     "frame": {
-      "x": 35,
-      "width": 27,
-      "height": 50
+      "x": 0,
+      "y": 0,
+      "width": 34,
+      "height": 50,
+      "offsetX": 8,
+      "offsetY": 41
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00102.png"
+    "src": "sprites/avatars/dragonbound/fh00102.png"
   },
   {
     "id": 232,
@@ -3939,11 +4632,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "head",
     "frame": {
-      "x": 29,
-      "width": 26,
-      "height": 27
+      "x": 0,
+      "y": 0,
+      "width": 28,
+      "height": 27,
+      "offsetX": 2,
+      "offsetY": 27
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00103.png"
+    "src": "sprites/avatars/dragonbound/fh00103.png"
   },
   {
     "id": 233,
@@ -3956,11 +4652,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3400,
     "category": "head",
     "frame": {
-      "x": 35,
-      "width": 28,
-      "height": 34
+      "x": 0,
+      "y": 0,
+      "width": 34,
+      "height": 34,
+      "offsetX": 0,
+      "offsetY": 32
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00104.png"
+    "src": "sprites/avatars/dragonbound/fh00104.png"
   },
   {
     "id": 234,
@@ -3973,11 +4672,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3750,
     "category": "head",
     "frame": {
-      "x": 32,
-      "width": 35,
-      "height": 40
+      "x": 0,
+      "y": 0,
+      "width": 31,
+      "height": 40,
+      "offsetX": 0,
+      "offsetY": 40
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00105.png"
+    "src": "sprites/avatars/dragonbound/fh00105.png"
   },
   {
     "id": 235,
@@ -3990,11 +4692,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 230,
     "category": "head",
     "frame": {
-      "x": 24,
+      "x": 0,
+      "y": 0,
       "width": 23,
-      "height": 25
+      "height": 26,
+      "offsetX": 1,
+      "offsetY": 24
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00106.png"
+    "src": "sprites/avatars/dragonbound/fh00106.png"
   },
   {
     "id": 236,
@@ -4007,11 +4712,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3750,
     "category": "head",
     "frame": {
-      "x": 25,
-      "width": 21,
-      "height": 39
+      "x": 0,
+      "y": 0,
+      "width": 24,
+      "height": 39,
+      "offsetX": -1,
+      "offsetY": 29
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00107.png"
+    "src": "sprites/avatars/dragonbound/fh00107.png"
   },
   {
     "id": 237,
@@ -4024,11 +4732,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3400,
     "category": "head",
     "frame": {
-      "x": 35,
-      "width": 30,
-      "height": 31
+      "x": 0,
+      "y": 0,
+      "width": 34,
+      "height": 32,
+      "offsetX": 1,
+      "offsetY": 28
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00108.png"
+    "src": "sprites/avatars/dragonbound/fh00108.png"
   },
   {
     "id": 238,
@@ -4041,11 +4752,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4000,
     "category": "head",
     "frame": {
-      "x": 28,
-      "width": 31,
-      "height": 28
+      "x": 0,
+      "y": 0,
+      "width": 27,
+      "height": 27,
+      "offsetX": 1,
+      "offsetY": 27
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00110.png"
+    "src": "sprites/avatars/dragonbound/fh00110.png"
   },
   {
     "id": 239,
@@ -4058,11 +4772,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4000,
     "category": "head",
     "frame": {
-      "x": 30,
-      "width": 30,
-      "height": 25
+      "x": 0,
+      "y": 0,
+      "width": 29,
+      "height": 25,
+      "offsetX": 3,
+      "offsetY": 24
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00111.png"
+    "src": "sprites/avatars/dragonbound/fh00111.png"
   },
   {
     "id": 240,
@@ -4075,11 +4792,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3000,
     "category": "head",
     "frame": {
-      "x": 33,
-      "width": 26,
-      "height": 31
+      "x": 0,
+      "y": 0,
+      "width": 32,
+      "height": 33,
+      "offsetX": 1,
+      "offsetY": 28
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00115.png"
+    "src": "sprites/avatars/dragonbound/fh00115.png"
   },
   {
     "id": 241,
@@ -4092,11 +4812,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3000,
     "category": "head",
     "frame": {
-      "x": 44,
-      "width": 33,
-      "height": 35
+      "x": 0,
+      "y": 0,
+      "width": 43,
+      "height": 35,
+      "offsetX": 10,
+      "offsetY": 29
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00117.png"
+    "src": "sprites/avatars/dragonbound/fh00117.png"
   },
   {
     "id": 242,
@@ -4109,11 +4832,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "head",
     "frame": {
-      "x": 47,
-      "width": 45,
-      "height": 36
+      "x": 0,
+      "y": 0,
+      "width": 46,
+      "height": 37,
+      "offsetX": 10,
+      "offsetY": 33
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00121.png"
+    "src": "sprites/avatars/dragonbound/fh00121.png"
   },
   {
     "id": 243,
@@ -4126,11 +4852,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "head",
     "frame": {
-      "x": 30,
-      "width": 31,
-      "height": 37
+      "x": 0,
+      "y": 0,
+      "width": 29,
+      "height": 37,
+      "offsetX": 0,
+      "offsetY": 36
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00125.png"
+    "src": "sprites/avatars/dragonbound/fh00125.png"
   },
   {
     "id": 244,
@@ -4143,11 +4872,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8250,
     "category": "head",
     "frame": {
-      "x": 39,
-      "width": 36,
-      "height": 37
+      "x": 0,
+      "y": 0,
+      "width": 38,
+      "height": 37,
+      "offsetX": 8,
+      "offsetY": 38
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00126.png"
+    "src": "sprites/avatars/dragonbound/fh00126.png"
   },
   {
     "id": 245,
@@ -4160,11 +4892,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4900,
     "category": "head",
     "frame": {
-      "x": 32,
+      "x": 0,
+      "y": 0,
       "width": 31,
-      "height": 61
+      "height": 60,
+      "offsetX": 1,
+      "offsetY": 56
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00127.png"
+    "src": "sprites/avatars/dragonbound/fh00127.png"
   },
   {
     "id": 246,
@@ -4177,11 +4912,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2650,
     "category": "head",
     "frame": {
-      "x": 39,
-      "width": 33,
-      "height": 34
+      "x": 0,
+      "y": 0,
+      "width": 38,
+      "height": 33,
+      "offsetX": 2,
+      "offsetY": 33
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00128.png"
+    "src": "sprites/avatars/dragonbound/fh00128.png"
   },
   {
     "id": 247,
@@ -4194,11 +4932,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "head",
     "frame": {
-      "x": 41,
-      "width": 39,
-      "height": 45
+      "x": 0,
+      "y": 0,
+      "width": 40,
+      "height": 45,
+      "offsetX": 1,
+      "offsetY": 46
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00130.png"
+    "src": "sprites/avatars/dragonbound/fh00130.png"
   },
   {
     "id": 248,
@@ -4211,11 +4952,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2650,
     "category": "head",
     "frame": {
-      "x": 30,
-      "width": 23,
-      "height": 39
+      "x": 0,
+      "y": 0,
+      "width": 29,
+      "height": 39,
+      "offsetX": -2,
+      "offsetY": 38
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00132.png"
+    "src": "sprites/avatars/dragonbound/fh00132.png"
   },
   {
     "id": 249,
@@ -4228,11 +4972,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4900,
     "category": "head",
     "frame": {
-      "x": 50,
-      "width": 46,
-      "height": 44
+      "x": 0,
+      "y": 0,
+      "width": 49,
+      "height": 44,
+      "offsetX": 2,
+      "offsetY": 44
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00134.png"
+    "src": "sprites/avatars/dragonbound/fh00134.png"
   },
   {
     "id": 250,
@@ -4245,11 +4992,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3750,
     "category": "head",
     "frame": {
-      "x": 38,
-      "width": 29,
-      "height": 47
+      "x": 0,
+      "y": 0,
+      "width": 37,
+      "height": 47,
+      "offsetX": 3,
+      "offsetY": 47
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00135.png"
+    "src": "sprites/avatars/dragonbound/fh00135.png"
   },
   {
     "id": 251,
@@ -4262,11 +5012,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4150,
     "category": "head",
     "frame": {
-      "x": 35,
-      "width": 36,
-      "height": 33
+      "x": 0,
+      "y": 0,
+      "width": 34,
+      "height": 34,
+      "offsetX": 1,
+      "offsetY": 33
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00136.png"
+    "src": "sprites/avatars/dragonbound/fh00136.png"
   },
   {
     "id": 252,
@@ -4279,11 +5032,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 13000,
     "category": "head",
     "frame": {
-      "x": 36,
-      "width": 29,
-      "height": 29
+      "x": 0,
+      "y": 0,
+      "width": 35,
+      "height": 30,
+      "offsetX": 8,
+      "offsetY": 28
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00137.png"
+    "src": "sprites/avatars/dragonbound/fh00137.png"
   },
   {
     "id": 253,
@@ -4296,11 +5052,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "head",
     "frame": {
-      "x": 43,
-      "width": 32,
-      "height": 23
+      "x": 0,
+      "y": 0,
+      "width": 42,
+      "height": 24,
+      "offsetX": 5,
+      "offsetY": 24
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00138.png"
+    "src": "sprites/avatars/dragonbound/fh00138.png"
   },
   {
     "id": 254,
@@ -4313,11 +5072,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "head",
     "frame": {
-      "x": 49,
-      "width": 41,
-      "height": 45
+      "x": 0,
+      "y": 0,
+      "width": 48,
+      "height": 44,
+      "offsetX": 2,
+      "offsetY": 44
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00139.png"
+    "src": "sprites/avatars/dragonbound/fh00139.png"
   },
   {
     "id": 255,
@@ -4330,11 +5092,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3750,
     "category": "head",
     "frame": {
-      "x": 29,
-      "width": 27,
-      "height": 25
+      "x": 0,
+      "y": 0,
+      "width": 28,
+      "height": 25,
+      "offsetX": 2,
+      "offsetY": 25
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00140.png"
+    "src": "sprites/avatars/dragonbound/fh00140.png"
   },
   {
     "id": 256,
@@ -4347,11 +5112,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "head",
     "frame": {
-      "x": 42,
-      "width": 40,
-      "height": 37
+      "x": 0,
+      "y": 0,
+      "width": 41,
+      "height": 36,
+      "offsetX": 0,
+      "offsetY": 36
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00141.png"
+    "src": "sprites/avatars/dragonbound/fh00141.png"
   },
   {
     "id": 257,
@@ -4364,11 +5132,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "head",
     "frame": {
-      "x": 31,
-      "width": 25,
-      "height": 39
+      "x": 0,
+      "y": 0,
+      "width": 30,
+      "height": 39,
+      "offsetX": 0,
+      "offsetY": 39
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00142.png"
+    "src": "sprites/avatars/dragonbound/fh00142.png"
   },
   {
     "id": 258,
@@ -4381,11 +5152,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2650,
     "category": "head",
     "frame": {
-      "x": 50,
-      "width": 42,
-      "height": 41
+      "x": 0,
+      "y": 0,
+      "width": 49,
+      "height": 41,
+      "offsetX": 7,
+      "offsetY": 38
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00143.png"
+    "src": "sprites/avatars/dragonbound/fh00143.png"
   },
   {
     "id": 259,
@@ -4398,11 +5172,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2650,
     "category": "head",
     "frame": {
-      "x": 39,
-      "width": 33,
-      "height": 32
+      "x": 0,
+      "y": 0,
+      "width": 38,
+      "height": 32,
+      "offsetX": 3,
+      "offsetY": 32
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00144.png"
+    "src": "sprites/avatars/dragonbound/fh00144.png"
   },
   {
     "id": 260,
@@ -4415,11 +5192,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "head",
     "frame": {
-      "x": 46,
-      "width": 52,
-      "height": 53
+      "x": 0,
+      "y": 0,
+      "width": 45,
+      "height": 53,
+      "offsetX": 2,
+      "offsetY": 31
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00145.png"
+    "src": "sprites/avatars/dragonbound/fh00145.png"
   },
   {
     "id": 261,
@@ -4432,11 +5212,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 400,
     "category": "head",
     "frame": {
-      "x": 42,
-      "width": 36,
-      "height": 29
+      "x": 0,
+      "y": 0,
+      "width": 41,
+      "height": 29,
+      "offsetX": 8,
+      "offsetY": 29
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00147.png"
+    "src": "sprites/avatars/dragonbound/fh00147.png"
   },
   {
     "id": 262,
@@ -4449,11 +5232,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2650,
     "category": "head",
     "frame": {
-      "x": 37,
-      "width": 39,
-      "height": 49
+      "x": 0,
+      "y": 0,
+      "width": 36,
+      "height": 49,
+      "offsetX": 1,
+      "offsetY": 36
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00149.png"
+    "src": "sprites/avatars/dragonbound/fh00149.png"
   },
   {
     "id": 263,
@@ -4466,11 +5252,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2650,
     "category": "head",
     "frame": {
-      "x": 31,
-      "width": 29,
-      "height": 35
+      "x": 0,
+      "y": 0,
+      "width": 30,
+      "height": 35,
+      "offsetX": 4,
+      "offsetY": 34
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00150.png"
+    "src": "sprites/avatars/dragonbound/fh00150.png"
   },
   {
     "id": 264,
@@ -4483,11 +5272,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "head",
     "frame": {
-      "x": 39,
-      "width": 36,
-      "height": 35
+      "x": 0,
+      "y": 0,
+      "width": 38,
+      "height": 35,
+      "offsetX": 1,
+      "offsetY": 36
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00151.png"
+    "src": "sprites/avatars/dragonbound/fh00151.png"
   },
   {
     "id": 265,
@@ -4500,11 +5292,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "head",
     "frame": {
-      "x": 31,
-      "width": 34,
-      "height": 57
+      "x": 0,
+      "y": 0,
+      "width": 30,
+      "height": 58,
+      "offsetX": 0,
+      "offsetY": 58
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00122.png"
+    "src": "sprites/avatars/dragonbound/fh00122.png"
   },
   {
     "id": 266,
@@ -4517,11 +5312,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "body",
     "frame": {
-      "x": 29,
+      "x": 0,
+      "y": 0,
       "width": 28,
-      "height": 25
+      "height": 25,
+      "offsetX": 10,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00019.png"
+    "src": "sprites/avatars/dragonbound/mb00019.png"
   },
   {
     "id": 267,
@@ -4534,11 +5332,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2950,
     "category": "body",
     "frame": {
-      "x": 26,
+      "x": 0,
+      "y": 0,
       "width": 25,
-      "height": 27
+      "height": 27,
+      "offsetX": 9,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00065.png"
+    "src": "sprites/avatars/dragonbound/mb00065.png"
   },
   {
     "id": 268,
@@ -4551,11 +5352,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3450,
     "category": "body",
     "frame": {
-      "x": 28,
+      "x": 0,
+      "y": 0,
       "width": 27,
-      "height": 28
+      "height": 28,
+      "offsetX": 9,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00066.png"
+    "src": "sprites/avatars/dragonbound/mb00066.png"
   },
   {
     "id": 269,
@@ -4568,11 +5372,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4150,
     "category": "body",
     "frame": {
-      "x": 36,
+      "x": 0,
+      "y": 0,
       "width": 35,
-      "height": 29
+      "height": 29,
+      "offsetX": 11,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00067.png"
+    "src": "sprites/avatars/dragonbound/mb00067.png"
   },
   {
     "id": 270,
@@ -4585,11 +5392,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3400,
     "category": "body",
     "frame": {
-      "x": 31,
+      "x": 0,
+      "y": 0,
       "width": 30,
-      "height": 29
+      "height": 29,
+      "offsetX": 12,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00068.png"
+    "src": "sprites/avatars/dragonbound/mb00068.png"
   },
   {
     "id": 271,
@@ -4602,11 +5412,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4500,
     "category": "body",
     "frame": {
-      "x": 30,
+      "x": 0,
+      "y": 0,
       "width": 29,
-      "height": 29
+      "height": 29,
+      "offsetX": 9,
+      "offsetY": 8
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00069.png"
+    "src": "sprites/avatars/dragonbound/mb00069.png"
   },
   {
     "id": 272,
@@ -4619,11 +5432,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4500,
     "category": "body",
     "frame": {
-      "x": 27,
+      "x": 0,
+      "y": 0,
       "width": 26,
-      "height": 28
+      "height": 28,
+      "offsetX": 9,
+      "offsetY": 8
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00070.png"
+    "src": "sprites/avatars/dragonbound/mb00070.png"
   },
   {
     "id": 273,
@@ -4636,11 +5452,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2800,
     "category": "body",
     "frame": {
-      "x": 27,
+      "x": 0,
+      "y": 0,
       "width": 26,
-      "height": 27
+      "height": 27,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00073.png"
+    "src": "sprites/avatars/dragonbound/mb00073.png"
   },
   {
     "id": 274,
@@ -4653,11 +5472,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 13000,
     "category": "body",
     "frame": {
-      "x": 41,
-      "width": 39,
-      "height": 36
+      "x": 0,
+      "y": 0,
+      "width": 40,
+      "height": 35,
+      "offsetX": 9,
+      "offsetY": 16
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00074.png"
+    "src": "sprites/avatars/dragonbound/mb00074.png"
   },
   {
     "id": 275,
@@ -4670,11 +5492,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3550,
     "category": "body",
     "frame": {
-      "x": 45,
+      "x": 0,
+      "y": 0,
       "width": 44,
-      "height": 32
+      "height": 32,
+      "offsetX": 10,
+      "offsetY": 10
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00075.png"
+    "src": "sprites/avatars/dragonbound/mb00075.png"
   },
   {
     "id": 276,
@@ -4687,11 +5512,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3200,
     "category": "body",
     "frame": {
-      "x": 39,
+      "x": 0,
+      "y": 0,
       "width": 38,
-      "height": 29
+      "height": 29,
+      "offsetX": 9,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00076.png"
+    "src": "sprites/avatars/dragonbound/mb00076.png"
   },
   {
     "id": 277,
@@ -4704,11 +5532,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 1900,
     "category": "body",
     "frame": {
-      "x": 27,
+      "x": 0,
+      "y": 0,
       "width": 26,
-      "height": 28
+      "height": 28,
+      "offsetX": 9,
+      "offsetY": 8
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00077.png"
+    "src": "sprites/avatars/dragonbound/mb00077.png"
   },
   {
     "id": 278,
@@ -4721,11 +5552,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 5250,
     "category": "body",
     "frame": {
-      "x": 45,
+      "x": 0,
+      "y": 0,
       "width": 44,
-      "height": 28
+      "height": 28,
+      "offsetX": 10,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00078.png"
+    "src": "sprites/avatars/dragonbound/mb00078.png"
   },
   {
     "id": 279,
@@ -4738,11 +5572,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3400,
     "category": "body",
     "frame": {
-      "x": 38,
+      "x": 0,
+      "y": 0,
       "width": 37,
-      "height": 32
+      "height": 33,
+      "offsetX": 6,
+      "offsetY": 14
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00079.png"
+    "src": "sprites/avatars/dragonbound/mb00079.png"
   },
   {
     "id": 280,
@@ -4755,11 +5592,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3000,
     "category": "body",
     "frame": {
-      "x": 30,
+      "x": 0,
+      "y": 0,
       "width": 29,
-      "height": 29
+      "height": 29,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00080.png"
+    "src": "sprites/avatars/dragonbound/mb00080.png"
   },
   {
     "id": 281,
@@ -4772,11 +5612,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2650,
     "category": "body",
     "frame": {
-      "x": 36,
+      "x": 0,
+      "y": 0,
       "width": 35,
-      "height": 27
+      "height": 27,
+      "offsetX": 8,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00081.png"
+    "src": "sprites/avatars/dragonbound/mb00081.png"
   },
   {
     "id": 282,
@@ -4789,11 +5632,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3750,
     "category": "body",
     "frame": {
-      "x": 29,
+      "x": 0,
+      "y": 0,
       "width": 28,
-      "height": 26
+      "height": 26,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00082.png"
+    "src": "sprites/avatars/dragonbound/mb00082.png"
   },
   {
     "id": 283,
@@ -4806,11 +5652,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3750,
     "category": "body",
     "frame": {
-      "x": 35,
+      "x": 0,
+      "y": 0,
       "width": 34,
-      "height": 27
+      "height": 27,
+      "offsetX": 7,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00083.png"
+    "src": "sprites/avatars/dragonbound/mb00083.png"
   },
   {
     "id": 284,
@@ -4823,11 +5672,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3000,
     "category": "body",
     "frame": {
-      "x": 30,
+      "x": 0,
+      "y": 0,
       "width": 29,
-      "height": 28
+      "height": 28,
+      "offsetX": 8,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00084.png"
+    "src": "sprites/avatars/dragonbound/mb00084.png"
   },
   {
     "id": 285,
@@ -4840,11 +5692,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4150,
     "category": "body",
     "frame": {
-      "x": 29,
+      "x": 0,
+      "y": 0,
       "width": 28,
-      "height": 28
+      "height": 28,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00085.png"
+    "src": "sprites/avatars/dragonbound/mb00085.png"
   },
   {
     "id": 286,
@@ -4857,11 +5712,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4500,
     "category": "body",
     "frame": {
-      "x": 29,
+      "x": 0,
+      "y": 0,
       "width": 28,
-      "height": 25
+      "height": 25,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00086.png"
+    "src": "sprites/avatars/dragonbound/mb00086.png"
   },
   {
     "id": 287,
@@ -4874,11 +5732,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3400,
     "category": "body",
     "frame": {
-      "x": 27,
+      "x": 0,
+      "y": 0,
       "width": 26,
-      "height": 26
+      "height": 26,
+      "offsetX": 8,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00087.png"
+    "src": "sprites/avatars/dragonbound/mb00087.png"
   },
   {
     "id": 288,
@@ -4891,11 +5752,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3550,
     "category": "body",
     "frame": {
-      "x": 28,
+      "x": 0,
+      "y": 0,
       "width": 27,
-      "height": 26
+      "height": 26,
+      "offsetX": 8,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00089.png"
+    "src": "sprites/avatars/dragonbound/mb00089.png"
   },
   {
     "id": 289,
@@ -4908,11 +5772,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "body",
     "frame": {
-      "x": 26,
+      "x": 0,
+      "y": 0,
       "width": 25,
-      "height": 25
+      "height": 25,
+      "offsetX": 7,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00090.png"
+    "src": "sprites/avatars/dragonbound/mb00090.png"
   },
   {
     "id": 290,
@@ -4925,11 +5792,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2800,
     "category": "body",
     "frame": {
-      "x": 43,
+      "x": 0,
+      "y": 0,
       "width": 42,
-      "height": 30
+      "height": 30,
+      "offsetX": 8,
+      "offsetY": 9
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00091.png"
+    "src": "sprites/avatars/dragonbound/mb00091.png"
   },
   {
     "id": 291,
@@ -4942,11 +5812,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6750,
     "category": "body",
     "frame": {
-      "x": 37,
+      "x": 0,
+      "y": 0,
       "width": 36,
-      "height": 26
+      "height": 26,
+      "offsetX": 9,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00092.png"
+    "src": "sprites/avatars/dragonbound/mb00092.png"
   },
   {
     "id": 292,
@@ -4959,11 +5832,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4500,
     "category": "body",
     "frame": {
-      "x": 34,
+      "x": 0,
+      "y": 0,
       "width": 33,
-      "height": 25
+      "height": 25,
+      "offsetX": 8,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00093.png"
+    "src": "sprites/avatars/dragonbound/mb00093.png"
   },
   {
     "id": 293,
@@ -4976,11 +5852,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4700,
     "category": "body",
     "frame": {
-      "x": 28,
+      "x": 0,
+      "y": 0,
       "width": 27,
-      "height": 26
+      "height": 26,
+      "offsetX": 8,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00094.png"
+    "src": "sprites/avatars/dragonbound/mb00094.png"
   },
   {
     "id": 294,
@@ -4993,11 +5872,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4500,
     "category": "body",
     "frame": {
-      "x": 58,
+      "x": 0,
+      "y": 0,
       "width": 57,
-      "height": 48
+      "height": 49,
+      "offsetX": 9,
+      "offsetY": 29
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00095.png"
+    "src": "sprites/avatars/dragonbound/mb00095.png"
   },
   {
     "id": 295,
@@ -5010,11 +5892,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4500,
     "category": "body",
     "frame": {
-      "x": 45,
+      "x": 0,
+      "y": 0,
       "width": 44,
-      "height": 35
+      "height": 35,
+      "offsetX": 8,
+      "offsetY": 15
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00096.png"
+    "src": "sprites/avatars/dragonbound/mb00096.png"
   },
   {
     "id": 296,
@@ -5027,11 +5912,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3750,
     "category": "body",
     "frame": {
-      "x": 31,
+      "x": 0,
+      "y": 0,
       "width": 30,
-      "height": 27
+      "height": 27,
+      "offsetX": 8,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00097.png"
+    "src": "sprites/avatars/dragonbound/mb00097.png"
   },
   {
     "id": 297,
@@ -5044,11 +5932,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2650,
     "category": "body",
     "frame": {
-      "x": 34,
+      "x": 0,
+      "y": 0,
       "width": 33,
-      "height": 27
+      "height": 27,
+      "offsetX": 10,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00098.png"
+    "src": "sprites/avatars/dragonbound/mb00098.png"
   },
   {
     "id": 298,
@@ -5061,11 +5952,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "body",
     "frame": {
-      "x": 31,
+      "x": 0,
+      "y": 0,
       "width": 30,
-      "height": 25
+      "height": 25,
+      "offsetX": 7,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00099.png"
+    "src": "sprites/avatars/dragonbound/mb00099.png"
   },
   {
     "id": 299,
@@ -5078,11 +5972,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2650,
     "category": "body",
     "frame": {
-      "x": 27,
+      "x": 0,
+      "y": 0,
       "width": 26,
-      "height": 28
+      "height": 28,
+      "offsetX": 9,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00100.png"
+    "src": "sprites/avatars/dragonbound/mb00100.png"
   },
   {
     "id": 300,
@@ -5095,11 +5992,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2650,
     "category": "body",
     "frame": {
-      "x": 30,
+      "x": 0,
+      "y": 0,
       "width": 29,
-      "height": 27
+      "height": 27,
+      "offsetX": 8,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00101.png"
+    "src": "sprites/avatars/dragonbound/mb00101.png"
   },
   {
     "id": 301,
@@ -5112,11 +6012,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3000,
     "category": "body",
     "frame": {
-      "x": 27,
+      "x": 0,
+      "y": 0,
       "width": 26,
-      "height": 26
+      "height": 26,
+      "offsetX": 8,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00103.png"
+    "src": "sprites/avatars/dragonbound/mb00103.png"
   },
   {
     "id": 302,
@@ -5129,11 +6032,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 1900,
     "category": "body",
     "frame": {
-      "x": 26,
+      "x": 0,
+      "y": 0,
       "width": 25,
-      "height": 26
+      "height": 26,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00108.png"
+    "src": "sprites/avatars/dragonbound/mb00108.png"
   },
   {
     "id": 303,
@@ -5146,11 +6052,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 5250,
     "category": "body",
     "frame": {
-      "x": 28,
+      "x": 0,
+      "y": 0,
       "width": 27,
-      "height": 27
+      "height": 27,
+      "offsetX": 10,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00111.png"
+    "src": "sprites/avatars/dragonbound/mb00111.png"
   },
   {
     "id": 304,
@@ -5163,11 +6072,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 5250,
     "category": "body",
     "frame": {
-      "x": 33,
+      "x": 0,
+      "y": 0,
       "width": 32,
-      "height": 28
+      "height": 28,
+      "offsetX": 10,
+      "offsetY": 8
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00112.png"
+    "src": "sprites/avatars/dragonbound/mb00112.png"
   },
   {
     "id": 305,
@@ -5180,11 +6092,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6000,
     "category": "body",
     "frame": {
-      "x": 31,
-      "width": 29,
-      "height": 30
+      "x": 0,
+      "y": 0,
+      "width": 30,
+      "height": 30,
+      "offsetX": 10,
+      "offsetY": 9
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00113.png"
+    "src": "sprites/avatars/dragonbound/mb00113.png"
   },
   {
     "id": 306,
@@ -5197,11 +6112,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3400,
     "category": "body",
     "frame": {
-      "x": 34,
+      "x": 0,
+      "y": 0,
       "width": 33,
-      "height": 26
+      "height": 26,
+      "offsetX": 8,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00118.png"
+    "src": "sprites/avatars/dragonbound/mb00118.png"
   },
   {
     "id": 307,
@@ -5214,11 +6132,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "body",
     "frame": {
-      "x": 26,
+      "x": 0,
+      "y": 0,
       "width": 25,
-      "height": 27
+      "height": 27,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00119.png"
+    "src": "sprites/avatars/dragonbound/mb00119.png"
   },
   {
     "id": 308,
@@ -5231,11 +6152,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "body",
     "frame": {
-      "x": 35,
+      "x": 0,
+      "y": 0,
       "width": 34,
-      "height": 26
+      "height": 26,
+      "offsetX": 9,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00121.png"
+    "src": "sprites/avatars/dragonbound/mb00121.png"
   },
   {
     "id": 309,
@@ -5248,11 +6172,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6750,
     "category": "body",
     "frame": {
-      "x": 53,
+      "x": 0,
+      "y": 0,
       "width": 52,
-      "height": 46
+      "height": 46,
+      "offsetX": 12,
+      "offsetY": 22
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00122.png"
+    "src": "sprites/avatars/dragonbound/mb00122.png"
   },
   {
     "id": 310,
@@ -5265,11 +6192,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4500,
     "category": "body",
     "frame": {
-      "x": 33,
+      "x": 0,
+      "y": 0,
       "width": 32,
-      "height": 27
+      "height": 27,
+      "offsetX": 8,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00123.png"
+    "src": "sprites/avatars/dragonbound/mb00123.png"
   },
   {
     "id": 311,
@@ -5282,11 +6212,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3750,
     "category": "body",
     "frame": {
-      "x": 47,
+      "x": 0,
+      "y": 0,
       "width": 46,
-      "height": 26
+      "height": 26,
+      "offsetX": 9,
+      "offsetY": 5
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00126.png"
+    "src": "sprites/avatars/dragonbound/mb00126.png"
   },
   {
     "id": 312,
@@ -5299,11 +6232,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3750,
     "category": "body",
     "frame": {
-      "x": 27,
+      "x": 0,
+      "y": 0,
       "width": 26,
-      "height": 26
+      "height": 26,
+      "offsetX": 10,
+      "offsetY": 5
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00127.png"
+    "src": "sprites/avatars/dragonbound/mb00127.png"
   },
   {
     "id": 313,
@@ -5316,11 +6252,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2650,
     "category": "body",
     "frame": {
-      "x": 36,
+      "x": 0,
+      "y": 0,
       "width": 35,
-      "height": 39
+      "height": 39,
+      "offsetX": 5,
+      "offsetY": 19
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00128.png"
+    "src": "sprites/avatars/dragonbound/mb00128.png"
   },
   {
     "id": 314,
@@ -5333,11 +6272,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3000,
     "category": "body",
     "frame": {
-      "x": 35,
+      "x": 0,
+      "y": 0,
       "width": 34,
-      "height": 26
+      "height": 26,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00131.png"
+    "src": "sprites/avatars/dragonbound/mb00131.png"
   },
   {
     "id": 315,
@@ -5350,11 +6292,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2800,
     "category": "body",
     "frame": {
-      "x": 33,
+      "x": 0,
+      "y": 0,
       "width": 32,
-      "height": 26
+      "height": 26,
+      "offsetX": 8,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00132.png"
+    "src": "sprites/avatars/dragonbound/mb00132.png"
   },
   {
     "id": 316,
@@ -5367,11 +6312,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 13000,
     "category": "body",
     "frame": {
-      "x": 39,
+      "x": 0,
+      "y": 0,
       "width": 38,
-      "height": 34
+      "height": 34,
+      "offsetX": 8,
+      "offsetY": 15
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00133.png"
+    "src": "sprites/avatars/dragonbound/mb00133.png"
   },
   {
     "id": 317,
@@ -5384,11 +6332,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "body",
     "frame": {
-      "x": 41,
+      "x": 0,
+      "y": 0,
       "width": 40,
-      "height": 27
+      "height": 27,
+      "offsetX": 9,
+      "offsetY": 8
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00134.png"
+    "src": "sprites/avatars/dragonbound/mb00134.png"
   },
   {
     "id": 318,
@@ -5401,11 +6352,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "body",
     "frame": {
-      "x": 56,
+      "x": 0,
+      "y": 0,
       "width": 55,
-      "height": 33
+      "height": 33,
+      "offsetX": 9,
+      "offsetY": 12
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00135.png"
+    "src": "sprites/avatars/dragonbound/mb00135.png"
   },
   {
     "id": 319,
@@ -5418,11 +6372,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "body",
     "frame": {
-      "x": 35,
+      "x": 0,
+      "y": 0,
       "width": 34,
-      "height": 28
+      "height": 27,
+      "offsetX": 8,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00137.png"
+    "src": "sprites/avatars/dragonbound/mb00137.png"
   },
   {
     "id": 320,
@@ -5435,11 +6392,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "body",
     "frame": {
-      "x": 36,
+      "x": 0,
+      "y": 0,
       "width": 35,
-      "height": 26
+      "height": 26,
+      "offsetX": 8,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00138.png"
+    "src": "sprites/avatars/dragonbound/mb00138.png"
   },
   {
     "id": 321,
@@ -5452,11 +6412,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2250,
     "category": "body",
     "frame": {
-      "x": 32,
-      "width": 30,
-      "height": 25
+      "x": 0,
+      "y": 0,
+      "width": 31,
+      "height": 25,
+      "offsetX": 8,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00139.png"
+    "src": "sprites/avatars/dragonbound/mb00139.png"
   },
   {
     "id": 322,
@@ -5469,11 +6432,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2250,
     "category": "body",
     "frame": {
-      "x": 30,
+      "x": 0,
+      "y": 0,
       "width": 29,
-      "height": 30
+      "height": 30,
+      "offsetX": 10,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00140.png"
+    "src": "sprites/avatars/dragonbound/mb00140.png"
   },
   {
     "id": 323,
@@ -5486,11 +6452,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "body",
     "frame": {
-      "x": 35,
+      "x": 0,
+      "y": 0,
       "width": 34,
-      "height": 27
+      "height": 26,
+      "offsetX": 8,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00141.png"
+    "src": "sprites/avatars/dragonbound/mb00141.png"
   },
   {
     "id": 324,
@@ -5503,11 +6472,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 400,
     "category": "body",
     "frame": {
-      "x": 51,
+      "x": 0,
+      "y": 0,
       "width": 50,
-      "height": 41
+      "height": 41,
+      "offsetX": 8,
+      "offsetY": 21
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00143.png"
+    "src": "sprites/avatars/dragonbound/mb00143.png"
   },
   {
     "id": 325,
@@ -5520,11 +6492,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 450,
     "category": "body",
     "frame": {
-      "x": 39,
+      "x": 0,
+      "y": 0,
       "width": 38,
-      "height": 28
+      "height": 28,
+      "offsetX": 8,
+      "offsetY": 9
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00146.png"
+    "src": "sprites/avatars/dragonbound/mb00146.png"
   },
   {
     "id": 326,
@@ -5537,11 +6512,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "body",
     "frame": {
-      "x": 34,
-      "width": 34,
-      "height": 25
+      "x": 0,
+      "y": 0,
+      "width": 33,
+      "height": 25,
+      "offsetX": 12,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00147.png"
+    "src": "sprites/avatars/dragonbound/mb00147.png"
   },
   {
     "id": 327,
@@ -5554,11 +6532,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "body",
     "frame": {
-      "x": 48,
-      "width": 46,
-      "height": 33
+      "x": 0,
+      "y": 0,
+      "width": 47,
+      "height": 32,
+      "offsetX": 11,
+      "offsetY": 9
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00285.png"
+    "src": "sprites/avatars/dragonbound/mb00285.png"
   },
   {
     "id": 328,
@@ -5571,11 +6552,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "body",
     "frame": {
-      "x": 39,
+      "x": 0,
+      "y": 0,
       "width": 38,
-      "height": 29
+      "height": 29,
+      "offsetX": 8,
+      "offsetY": 11
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00632.png"
+    "src": "sprites/avatars/dragonbound/mb00632.png"
   },
   {
     "id": 329,
@@ -5588,11 +6572,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "body",
     "frame": {
-      "x": 29,
+      "x": 0,
+      "y": 0,
       "width": 28,
-      "height": 25
+      "height": 25,
+      "offsetX": 10,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00020.png"
+    "src": "sprites/avatars/dragonbound/fb00020.png"
   },
   {
     "id": 330,
@@ -5605,11 +6592,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3400,
     "category": "body",
     "frame": {
-      "x": 31,
-      "width": 29,
-      "height": 29
+      "x": 0,
+      "y": 0,
+      "width": 30,
+      "height": 29,
+      "offsetX": 12,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00068.png"
+    "src": "sprites/avatars/dragonbound/fb00068.png"
   },
   {
     "id": 331,
@@ -5622,11 +6612,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4500,
     "category": "body",
     "frame": {
-      "x": 30,
+      "x": 0,
+      "y": 0,
       "width": 29,
-      "height": 29
+      "height": 29,
+      "offsetX": 9,
+      "offsetY": 8
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00069.png"
+    "src": "sprites/avatars/dragonbound/fb00069.png"
   },
   {
     "id": 332,
@@ -5639,11 +6632,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4500,
     "category": "body",
     "frame": {
-      "x": 28,
+      "x": 0,
+      "y": 0,
       "width": 27,
-      "height": 28
+      "height": 28,
+      "offsetX": 9,
+      "offsetY": 8
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00070.png"
+    "src": "sprites/avatars/dragonbound/fb00070.png"
   },
   {
     "id": 333,
@@ -5656,11 +6652,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2800,
     "category": "body",
     "frame": {
-      "x": 30,
+      "x": 0,
+      "y": 0,
       "width": 29,
-      "height": 27
+      "height": 27,
+      "offsetX": 11,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00073.png"
+    "src": "sprites/avatars/dragonbound/fb00073.png"
   },
   {
     "id": 334,
@@ -5673,11 +6672,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 13000,
     "category": "body",
     "frame": {
-      "x": 40,
+      "x": 0,
+      "y": 0,
       "width": 39,
-      "height": 36
+      "height": 36,
+      "offsetX": 10,
+      "offsetY": 17
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00074.png"
+    "src": "sprites/avatars/dragonbound/fb00074.png"
   },
   {
     "id": 335,
@@ -5690,11 +6692,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3550,
     "category": "body",
     "frame": {
-      "x": 37,
+      "x": 0,
+      "y": 0,
       "width": 36,
-      "height": 31
+      "height": 31,
+      "offsetX": 10,
+      "offsetY": 9
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00075.png"
+    "src": "sprites/avatars/dragonbound/fb00075.png"
   },
   {
     "id": 336,
@@ -5707,11 +6712,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3200,
     "category": "body",
     "frame": {
-      "x": 38,
+      "x": 0,
+      "y": 0,
       "width": 37,
-      "height": 27
+      "height": 27,
+      "offsetX": 11,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00076.png"
+    "src": "sprites/avatars/dragonbound/fb00076.png"
   },
   {
     "id": 337,
@@ -5724,11 +6732,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 1900,
     "category": "body",
     "frame": {
-      "x": 24,
+      "x": 0,
+      "y": 0,
       "width": 23,
-      "height": 28
+      "height": 28,
+      "offsetX": 7,
+      "offsetY": 8
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00077.png"
+    "src": "sprites/avatars/dragonbound/fb00077.png"
   },
   {
     "id": 338,
@@ -5741,11 +6752,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 5250,
     "category": "body",
     "frame": {
-      "x": 42,
+      "x": 0,
+      "y": 0,
       "width": 41,
-      "height": 29
+      "height": 29,
+      "offsetX": 10,
+      "offsetY": 8
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00078.png"
+    "src": "sprites/avatars/dragonbound/fb00078.png"
   },
   {
     "id": 339,
@@ -5758,11 +6772,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3400,
     "category": "body",
     "frame": {
-      "x": 46,
-      "width": 44,
-      "height": 32
+      "x": 0,
+      "y": 0,
+      "width": 45,
+      "height": 31,
+      "offsetX": 7,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00079.png"
+    "src": "sprites/avatars/dragonbound/fb00079.png"
   },
   {
     "id": 340,
@@ -5775,11 +6792,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3000,
     "category": "body",
     "frame": {
-      "x": 26,
+      "x": 0,
+      "y": 0,
       "width": 25,
-      "height": 27
+      "height": 27,
+      "offsetX": 8,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00080.png"
+    "src": "sprites/avatars/dragonbound/fb00080.png"
   },
   {
     "id": 341,
@@ -5792,11 +6812,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2650,
     "category": "body",
     "frame": {
-      "x": 30,
-      "width": 30,
-      "height": 27
+      "x": 0,
+      "y": 0,
+      "width": 29,
+      "height": 27,
+      "offsetX": 6,
+      "offsetY": 5
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00081.png"
+    "src": "sprites/avatars/dragonbound/fb00081.png"
   },
   {
     "id": 342,
@@ -5809,11 +6832,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3750,
     "category": "body",
     "frame": {
-      "x": 28,
+      "x": 0,
+      "y": 0,
       "width": 27,
-      "height": 26
+      "height": 26,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00082.png"
+    "src": "sprites/avatars/dragonbound/fb00082.png"
   },
   {
     "id": 343,
@@ -5826,11 +6852,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3750,
     "category": "body",
     "frame": {
-      "x": 42,
+      "x": 0,
+      "y": 0,
       "width": 41,
-      "height": 29
+      "height": 29,
+      "offsetX": 11,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00083.png"
+    "src": "sprites/avatars/dragonbound/fb00083.png"
   },
   {
     "id": 344,
@@ -5843,11 +6872,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3000,
     "category": "body",
     "frame": {
-      "x": 29,
+      "x": 0,
+      "y": 0,
       "width": 28,
-      "height": 27
+      "height": 27,
+      "offsetX": 7,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00084.png"
+    "src": "sprites/avatars/dragonbound/fb00084.png"
   },
   {
     "id": 345,
@@ -5860,11 +6892,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3550,
     "category": "body",
     "frame": {
-      "x": 24,
+      "x": 0,
+      "y": 0,
       "width": 23,
-      "height": 26
+      "height": 26,
+      "offsetX": 7,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00089.png"
+    "src": "sprites/avatars/dragonbound/fb00089.png"
   },
   {
     "id": 346,
@@ -5877,11 +6912,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "body",
     "frame": {
-      "x": 27,
+      "x": 0,
+      "y": 0,
       "width": 26,
-      "height": 25
+      "height": 25,
+      "offsetX": 9,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00090.png"
+    "src": "sprites/avatars/dragonbound/fb00090.png"
   },
   {
     "id": 347,
@@ -5894,11 +6932,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "body",
     "frame": {
-      "x": 41,
+      "x": 0,
+      "y": 0,
       "width": 40,
-      "height": 26
+      "height": 26,
+      "offsetX": 10,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00091.png"
+    "src": "sprites/avatars/dragonbound/fb00091.png"
   },
   {
     "id": 348,
@@ -5911,11 +6952,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6750,
     "category": "body",
     "frame": {
-      "x": 35,
-      "width": 33,
-      "height": 25
+      "x": 0,
+      "y": 0,
+      "width": 34,
+      "height": 25,
+      "offsetX": 7,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00092.png"
+    "src": "sprites/avatars/dragonbound/fb00092.png"
   },
   {
     "id": 349,
@@ -5928,11 +6972,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4500,
     "category": "body",
     "frame": {
-      "x": 33,
-      "width": 31,
-      "height": 24
+      "x": 0,
+      "y": 0,
+      "width": 32,
+      "height": 24,
+      "offsetX": 7,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00093.png"
+    "src": "sprites/avatars/dragonbound/fb00093.png"
   },
   {
     "id": 350,
@@ -5945,11 +6992,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4700,
     "category": "body",
     "frame": {
-      "x": 27,
+      "x": 0,
+      "y": 0,
       "width": 26,
-      "height": 26
+      "height": 26,
+      "offsetX": 8,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00094.png"
+    "src": "sprites/avatars/dragonbound/fb00094.png"
   },
   {
     "id": 351,
@@ -5962,11 +7012,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7500,
     "category": "body",
     "frame": {
-      "x": 57,
-      "width": 55,
-      "height": 47
+      "x": 0,
+      "y": 0,
+      "width": 56,
+      "height": 49,
+      "offsetX": 8,
+      "offsetY": 30
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00095.png"
+    "src": "sprites/avatars/dragonbound/fb00095.png"
   },
   {
     "id": 352,
@@ -5979,11 +7032,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4500,
     "category": "body",
     "frame": {
-      "x": 42,
+      "x": 0,
+      "y": 0,
       "width": 41,
-      "height": 33
+      "height": 33,
+      "offsetX": 7,
+      "offsetY": 13
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00096.png"
+    "src": "sprites/avatars/dragonbound/fb00096.png"
   },
   {
     "id": 353,
@@ -5996,11 +7052,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "body",
     "frame": {
-      "x": 29,
+      "x": 0,
+      "y": 0,
       "width": 28,
-      "height": 27
+      "height": 27,
+      "offsetX": 12,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00097.png"
+    "src": "sprites/avatars/dragonbound/fb00097.png"
   },
   {
     "id": 354,
@@ -6013,11 +7072,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2650,
     "category": "body",
     "frame": {
-      "x": 33,
+      "x": 0,
+      "y": 0,
       "width": 32,
-      "height": 27
+      "height": 27,
+      "offsetX": 11,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00098.png"
+    "src": "sprites/avatars/dragonbound/fb00098.png"
   },
   {
     "id": 355,
@@ -6030,11 +7092,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "body",
     "frame": {
-      "x": 30,
-      "width": 28,
-      "height": 23
+      "x": 0,
+      "y": 0,
+      "width": 29,
+      "height": 23,
+      "offsetX": 6,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00099.png"
+    "src": "sprites/avatars/dragonbound/fb00099.png"
   },
   {
     "id": 356,
@@ -6047,11 +7112,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2650,
     "category": "body",
     "frame": {
-      "x": 28,
+      "x": 0,
+      "y": 0,
       "width": 27,
-      "height": 29
+      "height": 29,
+      "offsetX": 11,
+      "offsetY": 8
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00100.png"
+    "src": "sprites/avatars/dragonbound/fb00100.png"
   },
   {
     "id": 357,
@@ -6064,11 +7132,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2650,
     "category": "body",
     "frame": {
-      "x": 32,
+      "x": 0,
+      "y": 0,
       "width": 31,
-      "height": 26
+      "height": 26,
+      "offsetX": 11,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00101.png"
+    "src": "sprites/avatars/dragonbound/fb00101.png"
   },
   {
     "id": 358,
@@ -6081,11 +7152,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "body",
     "frame": {
-      "x": 30,
+      "x": 0,
+      "y": 0,
       "width": 29,
-      "height": 31
+      "height": 31,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00102.png"
+    "src": "sprites/avatars/dragonbound/fb00102.png"
   },
   {
     "id": 359,
@@ -6098,11 +7172,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2250,
     "category": "body",
     "frame": {
-      "x": 60,
+      "x": 0,
+      "y": 0,
       "width": 59,
-      "height": 29
+      "height": 29,
+      "offsetX": 9,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00103.png"
+    "src": "sprites/avatars/dragonbound/fb00103.png"
   },
   {
     "id": 360,
@@ -6115,11 +7192,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2800,
     "category": "body",
     "frame": {
-      "x": 36,
+      "x": 0,
+      "y": 0,
       "width": 35,
-      "height": 28
+      "height": 28,
+      "offsetX": 10,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00104.png"
+    "src": "sprites/avatars/dragonbound/fb00104.png"
   },
   {
     "id": 361,
@@ -6132,11 +7212,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 5250,
     "category": "body",
     "frame": {
-      "x": 52,
+      "x": 0,
+      "y": 0,
       "width": 51,
-      "height": 30
+      "height": 30,
+      "offsetX": 10,
+      "offsetY": 12
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00110.png"
+    "src": "sprites/avatars/dragonbound/fb00110.png"
   },
   {
     "id": 362,
@@ -6149,11 +7232,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 5250,
     "category": "body",
     "frame": {
-      "x": 33,
+      "x": 0,
+      "y": 0,
       "width": 32,
-      "height": 28
+      "height": 28,
+      "offsetX": 10,
+      "offsetY": 8
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00112.png"
+    "src": "sprites/avatars/dragonbound/fb00112.png"
   },
   {
     "id": 363,
@@ -6166,11 +7252,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3000,
     "category": "body",
     "frame": {
-      "x": 27,
+      "x": 0,
+      "y": 0,
       "width": 26,
-      "height": 26
+      "height": 26,
+      "offsetX": 10,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00119.png"
+    "src": "sprites/avatars/dragonbound/fb00119.png"
   },
   {
     "id": 364,
@@ -6183,11 +7272,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "body",
     "frame": {
-      "x": 35,
+      "x": 0,
+      "y": 0,
       "width": 34,
-      "height": 25
+      "height": 25,
+      "offsetX": 10,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00121.png"
+    "src": "sprites/avatars/dragonbound/fb00121.png"
   },
   {
     "id": 365,
@@ -6200,11 +7292,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6750,
     "category": "body",
     "frame": {
-      "x": 46,
+      "x": 0,
+      "y": 0,
       "width": 45,
-      "height": 50
+      "height": 51,
+      "offsetX": 13,
+      "offsetY": 28
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00122.png"
+    "src": "sprites/avatars/dragonbound/fb00122.png"
   },
   {
     "id": 366,
@@ -6217,11 +7312,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8888,
     "category": "body",
     "frame": {
-      "x": 47,
+      "x": 0,
+      "y": 0,
       "width": 46,
-      "height": 26
+      "height": 26,
+      "offsetX": 10,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00126.png"
+    "src": "sprites/avatars/dragonbound/fb00126.png"
   },
   {
     "id": 367,
@@ -6234,11 +7332,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2800,
     "category": "body",
     "frame": {
-      "x": 26,
+      "x": 0,
+      "y": 0,
       "width": 25,
-      "height": 26
+      "height": 26,
+      "offsetX": 11,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00127.png"
+    "src": "sprites/avatars/dragonbound/fb00127.png"
   },
   {
     "id": 368,
@@ -6251,11 +7352,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2650,
     "category": "body",
     "frame": {
-      "x": 35,
+      "x": 0,
+      "y": 0,
       "width": 34,
-      "height": 40
+      "height": 40,
+      "offsetX": 6,
+      "offsetY": 21
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00128.png"
+    "src": "sprites/avatars/dragonbound/fb00128.png"
   },
   {
     "id": 369,
@@ -6268,11 +7372,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4500,
     "category": "body",
     "frame": {
-      "x": 42,
-      "width": 42,
-      "height": 32
+      "x": 0,
+      "y": 0,
+      "width": 41,
+      "height": 32,
+      "offsetX": 8,
+      "offsetY": 12
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00130.png"
+    "src": "sprites/avatars/dragonbound/fb00130.png"
   },
   {
     "id": 370,
@@ -6285,11 +7392,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3000,
     "category": "body",
     "frame": {
-      "x": 31,
+      "x": 0,
+      "y": 0,
       "width": 30,
-      "height": 24
+      "height": 24,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00131.png"
+    "src": "sprites/avatars/dragonbound/fb00131.png"
   },
   {
     "id": 371,
@@ -6302,11 +7412,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2800,
     "category": "body",
     "frame": {
-      "x": 32,
+      "x": 0,
+      "y": 0,
       "width": 31,
-      "height": 25
+      "height": 25,
+      "offsetX": 7,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00132.png"
+    "src": "sprites/avatars/dragonbound/fb00132.png"
   },
   {
     "id": 372,
@@ -6319,11 +7432,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 13000,
     "category": "body",
     "frame": {
-      "x": 41,
+      "x": 0,
+      "y": 0,
       "width": 40,
-      "height": 35
+      "height": 35,
+      "offsetX": 10,
+      "offsetY": 17
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00133.png"
+    "src": "sprites/avatars/dragonbound/fb00133.png"
   },
   {
     "id": 373,
@@ -6336,11 +7452,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "body",
     "frame": {
-      "x": 40,
-      "width": 40,
-      "height": 27
+      "x": 0,
+      "y": 0,
+      "width": 39,
+      "height": 27,
+      "offsetX": 11,
+      "offsetY": 9
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00134.png"
+    "src": "sprites/avatars/dragonbound/fb00134.png"
   },
   {
     "id": 374,
@@ -6353,11 +7472,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "body",
     "frame": {
-      "x": 57,
+      "x": 0,
+      "y": 0,
       "width": 56,
-      "height": 35
+      "height": 36,
+      "offsetX": 11,
+      "offsetY": 15
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00135.png"
+    "src": "sprites/avatars/dragonbound/fb00135.png"
   },
   {
     "id": 375,
@@ -6370,11 +7492,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "body",
     "frame": {
-      "x": 36,
-      "width": 36,
-      "height": 27
+      "x": 0,
+      "y": 0,
+      "width": 35,
+      "height": 27,
+      "offsetX": 11,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00137.png"
+    "src": "sprites/avatars/dragonbound/fb00137.png"
   },
   {
     "id": 376,
@@ -6387,11 +7512,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "body",
     "frame": {
-      "x": 35,
+      "x": 0,
+      "y": 0,
       "width": 34,
-      "height": 25
+      "height": 25,
+      "offsetX": 9,
+      "offsetY": 8
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00138.png"
+    "src": "sprites/avatars/dragonbound/fb00138.png"
   },
   {
     "id": 377,
@@ -6404,11 +7532,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2250,
     "category": "body",
     "frame": {
-      "x": 33,
+      "x": 0,
+      "y": 0,
       "width": 32,
-      "height": 26
+      "height": 26,
+      "offsetX": 10,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00139.png"
+    "src": "sprites/avatars/dragonbound/fb00139.png"
   },
   {
     "id": 378,
@@ -6421,11 +7552,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2250,
     "category": "body",
     "frame": {
-      "x": 32,
+      "x": 0,
+      "y": 0,
       "width": 31,
-      "height": 30
+      "height": 30,
+      "offsetX": 11,
+      "offsetY": 8
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00140.png"
+    "src": "sprites/avatars/dragonbound/fb00140.png"
   },
   {
     "id": 379,
@@ -6438,11 +7572,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "body",
     "frame": {
-      "x": 35,
+      "x": 0,
+      "y": 0,
       "width": 34,
-      "height": 27
+      "height": 27,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00141.png"
+    "src": "sprites/avatars/dragonbound/fb00141.png"
   },
   {
     "id": 380,
@@ -6455,11 +7592,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3750,
     "category": "body",
     "frame": {
-      "x": 39,
+      "x": 0,
+      "y": 0,
       "width": 38,
-      "height": 25
+      "height": 25,
+      "offsetX": 10,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00142.png"
+    "src": "sprites/avatars/dragonbound/fb00142.png"
   },
   {
     "id": 381,
@@ -6472,11 +7612,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 400,
     "category": "body",
     "frame": {
-      "x": 49,
+      "x": 0,
+      "y": 0,
       "width": 48,
-      "height": 41
+      "height": 41,
+      "offsetX": 8,
+      "offsetY": 21
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00143.png"
+    "src": "sprites/avatars/dragonbound/fb00143.png"
   },
   {
     "id": 382,
@@ -6489,11 +7632,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "body",
     "frame": {
-      "x": 36,
+      "x": 0,
+      "y": 0,
       "width": 35,
-      "height": 25
+      "height": 25,
+      "offsetX": 11,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00147.png"
+    "src": "sprites/avatars/dragonbound/fb00147.png"
   },
   {
     "id": 383,
@@ -6506,11 +7652,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 50,
     "category": "body",
     "frame": {
-      "x": 30,
+      "x": 0,
+      "y": 0,
       "width": 29,
-      "height": 28
+      "height": 28,
+      "offsetX": 7,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00148.png"
+    "src": "sprites/avatars/dragonbound/fb00148.png"
   },
   {
     "id": 384,
@@ -6523,11 +7672,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 40,
     "category": "body",
     "frame": {
-      "x": 30,
+      "x": 0,
+      "y": 0,
       "width": 29,
-      "height": 30
+      "height": 30,
+      "offsetX": 10,
+      "offsetY": 10
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00149.png"
+    "src": "sprites/avatars/dragonbound/fb00149.png"
   },
   {
     "id": 385,
@@ -6540,11 +7692,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "flag",
     "frame": {
-      "x": 37,
-      "width": 35,
-      "height": 64
+      "x": 0,
+      "y": 0,
+      "width": 36,
+      "height": 70,
+      "offsetX": -13,
+      "offsetY": 48
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00405.png"
+    "src": "sprites/avatars/dragonbound/mf00405.png"
   },
   {
     "id": 387,
@@ -6557,11 +7712,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "flag",
     "frame": {
-      "x": 35,
+      "x": 0,
+      "y": 0,
       "width": 34,
-      "height": 28
+      "height": 28,
+      "offsetX": -15,
+      "offsetY": 37
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00684.png"
+    "src": "sprites/avatars/dragonbound/mf00684.png"
   },
   {
     "id": 388,
@@ -6574,11 +7732,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "flag",
     "frame": {
-      "x": 35,
+      "x": 0,
+      "y": 0,
       "width": 34,
-      "height": 28
+      "height": 28,
+      "offsetX": -15,
+      "offsetY": 37
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf01000.png"
+    "src": "sprites/avatars/dragonbound/mf01000.png"
   },
   {
     "id": 455,
@@ -6591,11 +7752,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9500,
     "category": "head",
     "frame": {
-      "x": 40,
-      "width": 34,
-      "height": 30
+      "x": 0,
+      "y": 0,
+      "width": 39,
+      "height": 29,
+      "offsetX": 6,
+      "offsetY": 30
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh00304.png"
+    "src": "sprites/avatars/dragonbound/mh00304.png"
   },
   {
     "id": 456,
@@ -6608,11 +7772,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9500,
     "category": "head",
     "frame": {
-      "x": 52,
-      "width": 48,
-      "height": 48
+      "x": 0,
+      "y": 0,
+      "width": 51,
+      "height": 46,
+      "offsetX": 3,
+      "offsetY": 42
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh00304.png"
+    "src": "sprites/avatars/dragonbound/fh00304.png"
   },
   {
     "id": 457,
@@ -6625,11 +7792,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "body",
     "frame": {
-      "x": 41,
+      "x": 0,
+      "y": 0,
       "width": 40,
-      "height": 34
+      "height": 34,
+      "offsetX": 9,
+      "offsetY": 12
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb00304.png"
+    "src": "sprites/avatars/dragonbound/mb00304.png"
   },
   {
     "id": 458,
@@ -6642,11 +7812,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "body",
     "frame": {
-      "x": 35,
+      "x": 0,
+      "y": 0,
       "width": 34,
-      "height": 29
+      "height": 29,
+      "offsetX": 10,
+      "offsetY": 8
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb00304.png"
+    "src": "sprites/avatars/dragonbound/fb00304.png"
   },
   {
     "id": 459,
@@ -6659,11 +7832,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9500,
     "category": "glasses",
     "frame": {
-      "x": 74,
-      "width": 75,
-      "height": 83
+      "x": 0,
+      "y": 0,
+      "width": 73,
+      "height": 82,
+      "offsetX": 13,
+      "offsetY": 57
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mg00040.png"
+    "src": "sprites/avatars/dragonbound/mg00040.png"
   },
   {
     "id": 460,
@@ -6676,11 +7852,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "glasses",
     "frame": {
-      "x": 44,
-      "width": 44,
-      "height": 61
+      "x": 0,
+      "y": 0,
+      "width": 43,
+      "height": 59,
+      "offsetX": 35,
+      "offsetY": 50
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mg00149.png"
+    "src": "sprites/avatars/dragonbound/mg00149.png"
   },
   {
     "id": 461,
@@ -6693,11 +7872,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9500,
     "category": "glasses",
     "frame": {
-      "x": 74,
-      "width": 75,
-      "height": 83
+      "x": 0,
+      "y": 0,
+      "width": 73,
+      "height": 82,
+      "offsetX": 13,
+      "offsetY": 57
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fg00040.png"
+    "src": "sprites/avatars/dragonbound/fg00040.png"
   },
   {
     "id": 462,
@@ -6710,11 +7892,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "glasses",
     "frame": {
-      "x": 44,
-      "width": 44,
-      "height": 61
+      "x": 0,
+      "y": 0,
+      "width": 43,
+      "height": 59,
+      "offsetX": 35,
+      "offsetY": 50
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fg00149.png"
+    "src": "sprites/avatars/dragonbound/fg00149.png"
   },
   {
     "id": 463,
@@ -6727,11 +7912,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "flag",
     "frame": {
-      "x": 37,
+      "x": 0,
+      "y": 0,
       "width": 36,
-      "height": 79
+      "height": 79,
+      "offsetX": -14,
+      "offsetY": 62
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mf00422.png"
+    "src": "sprites/avatars/dragonbound/mf00422.png"
   },
   {
     "id": 470,
@@ -6744,11 +7932,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "head",
     "frame": {
-      "x": 50,
-      "width": 42,
-      "height": 35
+      "x": 0,
+      "y": 0,
+      "width": 49,
+      "height": 36,
+      "offsetX": 13,
+      "offsetY": 34
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03005.png"
+    "src": "sprites/avatars/dragonbound/mh03005.png"
   },
   {
     "id": 471,
@@ -6761,11 +7952,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8000,
     "category": "head",
     "frame": {
-      "x": 25,
+      "x": 0,
+      "y": 0,
       "width": 24,
-      "height": 23
+      "height": 23,
+      "offsetX": 0,
+      "offsetY": 24
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03006.png"
+    "src": "sprites/avatars/dragonbound/mh03006.png"
   },
   {
     "id": 472,
@@ -6778,11 +7972,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8000,
     "category": "body",
     "frame": {
-      "x": 26,
+      "x": 0,
+      "y": 0,
       "width": 25,
-      "height": 27
+      "height": 26,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03007.png"
+    "src": "sprites/avatars/dragonbound/mb03007.png"
   },
   {
     "id": 473,
@@ -6795,11 +7992,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "flag",
     "frame": {
-      "x": 35,
+      "x": 0,
+      "y": 0,
       "width": 34,
-      "height": 28
+      "height": 28,
+      "offsetX": -15,
+      "offsetY": 37
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03008.png"
+    "src": "sprites/avatars/dragonbound/af03008.png"
   },
   {
     "id": 476,
@@ -6812,11 +8012,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "glasses",
     "frame": {
-      "x": 70,
-      "width": 72,
-      "height": 83
+      "x": 0,
+      "y": 0,
+      "width": 69,
+      "height": 84,
+      "offsetX": 12,
+      "offsetY": 61
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag00061.png"
+    "src": "sprites/avatars/dragonbound/ag00061.png"
   },
   {
     "id": 477,
@@ -6829,11 +8032,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6000,
     "category": "glasses",
     "frame": {
-      "x": 22,
-      "width": 20,
-      "height": 58
+      "x": 0,
+      "y": 0,
+      "width": 21,
+      "height": 58,
+      "offsetX": 19,
+      "offsetY": 48
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag00130.png"
+    "src": "sprites/avatars/dragonbound/ag00130.png"
   },
   {
     "id": 494,
@@ -6846,11 +8052,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "body",
     "frame": {
-      "x": 48,
+      "x": 0,
+      "y": 0,
       "width": 47,
-      "height": 28
+      "height": 28,
+      "offsetX": 10,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03027.png"
+    "src": "sprites/avatars/dragonbound/mb03027.png"
   },
   {
     "id": 496,
@@ -6863,11 +8072,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "glasses",
     "frame": {
-      "x": 25,
+      "x": 0,
+      "y": 0,
       "width": 24,
-      "height": 23
+      "height": 23,
+      "offsetX": 0,
+      "offsetY": 24
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03029.png"
+    "src": "sprites/avatars/dragonbound/ag03029.png"
   },
   {
     "id": 498,
@@ -6880,11 +8092,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "head",
     "frame": {
-      "x": 50,
-      "width": 42,
-      "height": 35
+      "x": 0,
+      "y": 0,
+      "width": 49,
+      "height": 36,
+      "offsetX": 13,
+      "offsetY": 34
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03031.png"
+    "src": "sprites/avatars/dragonbound/fh03031.png"
   },
   {
     "id": 499,
@@ -6897,11 +8112,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 14000,
     "category": "flag",
     "frame": {
-      "x": 56,
+      "x": 0,
+      "y": 0,
       "width": 55,
-      "height": 72
+      "height": 72,
+      "offsetX": 0,
+      "offsetY": 42
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03032.png"
+    "src": "sprites/avatars/dragonbound/af03032.png"
   },
   {
     "id": 500,
@@ -6914,11 +8132,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "body",
     "frame": {
-      "x": 48,
+      "x": 0,
+      "y": 0,
       "width": 47,
-      "height": 28
+      "height": 28,
+      "offsetX": 10,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03033.png"
+    "src": "sprites/avatars/dragonbound/fb03033.png"
   },
   {
     "id": 505,
@@ -6931,11 +8152,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 14000,
     "category": "flag",
     "frame": {
-      "x": 79,
+      "x": 0,
+      "y": 0,
       "width": 78,
-      "height": 79
+      "height": 79,
+      "offsetX": 0,
+      "offsetY": 55
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03038.png"
+    "src": "sprites/avatars/dragonbound/af03038.png"
   },
   {
     "id": 508,
@@ -6948,11 +8172,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6000,
     "category": "flag",
     "frame": {
-      "x": 47,
+      "x": 0,
+      "y": 0,
       "width": 46,
-      "height": 52
+      "height": 52,
+      "offsetX": -9,
+      "offsetY": 42
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03041.png"
+    "src": "sprites/avatars/dragonbound/af03041.png"
   },
   {
     "id": 509,
@@ -6965,11 +8192,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4000,
     "category": "flag",
     "frame": {
-      "x": 35,
+      "x": 0,
+      "y": 0,
       "width": 34,
-      "height": 60
+      "height": 60,
+      "offsetX": -5,
+      "offsetY": 45
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03042.png"
+    "src": "sprites/avatars/dragonbound/af03042.png"
   },
   {
     "id": 510,
@@ -6982,11 +8212,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 14000,
     "category": "flag",
     "frame": {
-      "x": 84,
+      "x": 0,
+      "y": 0,
       "width": 83,
-      "height": 60
+      "height": 60,
+      "offsetX": 7,
+      "offsetY": 55
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03043.png"
+    "src": "sprites/avatars/dragonbound/af03043.png"
   },
   {
     "id": 519,
@@ -6999,11 +8232,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8000,
     "category": "flag",
     "frame": {
-      "x": 50,
+      "x": 0,
+      "y": 0,
       "width": 49,
-      "height": 46
+      "height": 46,
+      "offsetX": -15,
+      "offsetY": 25
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03052.png"
+    "src": "sprites/avatars/dragonbound/af03052.png"
   },
   {
     "id": 520,
@@ -7016,11 +8252,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 14000,
     "category": "flag",
     "frame": {
-      "x": 56,
+      "x": 0,
+      "y": 0,
       "width": 55,
-      "height": 72
+      "height": 72,
+      "offsetX": 0,
+      "offsetY": 42
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03053.png"
+    "src": "sprites/avatars/dragonbound/af03053.png"
   },
   {
     "id": 521,
@@ -7033,11 +8272,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 16000,
     "category": "glasses",
     "frame": {
-      "x": 62,
-      "width": 62,
-      "height": 75
+      "x": 0,
+      "y": 0,
+      "width": 61,
+      "height": 75,
+      "offsetX": 9,
+      "offsetY": 64
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mg03054.png"
+    "src": "sprites/avatars/dragonbound/mg03054.png"
   },
   {
     "id": 522,
@@ -7050,11 +8292,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 16000,
     "category": "glasses",
     "frame": {
-      "x": 63,
+      "x": 0,
+      "y": 0,
       "width": 62,
-      "height": 84
+      "height": 84,
+      "offsetX": 6,
+      "offsetY": 49
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fg03055.png"
+    "src": "sprites/avatars/dragonbound/fg03055.png"
   },
   {
     "id": 525,
@@ -7067,11 +8312,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "body",
     "frame": {
-      "x": 39,
+      "x": 0,
+      "y": 0,
       "width": 38,
-      "height": 35
+      "height": 35,
+      "offsetX": 3,
+      "offsetY": 5
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03058.png"
+    "src": "sprites/avatars/dragonbound/fb03058.png"
   },
   {
     "id": 526,
@@ -7084,11 +8332,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "head",
     "frame": {
-      "x": 61,
+      "x": 0,
+      "y": 0,
       "width": 60,
-      "height": 49
+      "height": 49,
+      "offsetX": 18,
+      "offsetY": 47
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03059.png"
+    "src": "sprites/avatars/dragonbound/fh03059.png"
   },
   {
     "id": 535,
@@ -7101,11 +8352,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6000,
     "category": "glasses",
     "frame": {
-      "x": 14,
-      "width": 24,
-      "height": 30
+      "x": 0,
+      "y": 0,
+      "width": 13,
+      "height": 33,
+      "offsetX": -5,
+      "offsetY": 25
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03068.png"
+    "src": "sprites/avatars/dragonbound/ag03068.png"
   },
   {
     "id": 537,
@@ -7118,11 +8372,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8000,
     "category": "head",
     "frame": {
-      "x": 44,
-      "width": 46,
-      "height": 43
+      "x": 0,
+      "y": 0,
+      "width": 43,
+      "height": 42,
+      "offsetX": -1,
+      "offsetY": 34
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03070.png"
+    "src": "sprites/avatars/dragonbound/fh03070.png"
   },
   {
     "id": 538,
@@ -7135,11 +8392,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6000,
     "category": "body",
     "frame": {
-      "x": 48,
+      "x": 0,
+      "y": 0,
       "width": 47,
-      "height": 38
+      "height": 38,
+      "offsetX": 10,
+      "offsetY": 16
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03071.png"
+    "src": "sprites/avatars/dragonbound/fb03071.png"
   },
   {
     "id": 539,
@@ -7152,11 +8412,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6000,
     "category": "glasses",
     "frame": {
-      "x": 44,
-      "width": 44,
-      "height": 61
+      "x": 0,
+      "y": 0,
+      "width": 43,
+      "height": 59,
+      "offsetX": 43,
+      "offsetY": 50
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03072.png"
+    "src": "sprites/avatars/dragonbound/ag03072.png"
   },
   {
     "id": 540,
@@ -7169,11 +8432,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6000,
     "category": "flag",
     "frame": {
-      "x": 47,
+      "x": 0,
+      "y": 0,
       "width": 46,
-      "height": 65
+      "height": 65,
+      "offsetX": -14,
+      "offsetY": 59
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03073.png"
+    "src": "sprites/avatars/dragonbound/af03073.png"
   },
   {
     "id": 543,
@@ -7186,11 +8452,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "head",
     "frame": {
-      "x": 50,
-      "width": 42,
-      "height": 35
+      "x": 0,
+      "y": 0,
+      "width": 49,
+      "height": 36,
+      "offsetX": 13,
+      "offsetY": 34
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03076.png"
+    "src": "sprites/avatars/dragonbound/mh03076.png"
   },
   {
     "id": 544,
@@ -7204,10 +8473,13 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "category": "body",
     "frame": {
       "x": 0,
+      "y": 0,
       "width": 26,
-      "height": 27
+      "height": 27,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03077.png"
+    "src": "sprites/avatars/dragonbound/mb03077.png"
   },
   {
     "id": 545,
@@ -7220,11 +8492,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "glasses",
     "frame": {
-      "x": 121,
+      "x": 0,
+      "y": 0,
       "width": 120,
-      "height": 51
+      "height": 51,
+      "offsetX": 80,
+      "offsetY": 24
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03078.png"
+    "src": "sprites/avatars/dragonbound/ag03078.png"
   },
   {
     "id": 546,
@@ -7237,11 +8512,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "flag",
     "frame": {
-      "x": 57,
+      "x": 0,
+      "y": 0,
       "width": 56,
-      "height": 95
+      "height": 95,
+      "offsetX": 17,
+      "offsetY": 67
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03079.png"
+    "src": "sprites/avatars/dragonbound/af03079.png"
   },
   {
     "id": 549,
@@ -7254,11 +8532,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "head",
     "frame": {
-      "x": 25,
-      "width": 25,
-      "height": 28
+      "x": 0,
+      "y": 0,
+      "width": 24,
+      "height": 28,
+      "offsetX": 0,
+      "offsetY": 25
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03082.png"
+    "src": "sprites/avatars/dragonbound/mh03082.png"
   },
   {
     "id": 550,
@@ -7271,11 +8552,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "body",
     "frame": {
-      "x": 41,
+      "x": 0,
+      "y": 0,
       "width": 40,
-      "height": 34
+      "height": 34,
+      "offsetX": 9,
+      "offsetY": 12
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03083.png"
+    "src": "sprites/avatars/dragonbound/mb03083.png"
   },
   {
     "id": 551,
@@ -7288,11 +8572,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "glasses",
     "frame": {
-      "x": 56,
+      "x": 0,
+      "y": 0,
       "width": 55,
-      "height": 72
+      "height": 72,
+      "offsetX": 45,
+      "offsetY": 49
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03084.png"
+    "src": "sprites/avatars/dragonbound/ag03084.png"
   },
   {
     "id": 552,
@@ -7305,11 +8592,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "flag",
     "frame": {
-      "x": 32,
+      "x": 0,
+      "y": 0,
       "width": 31,
-      "height": 47
+      "height": 47,
+      "offsetX": -8,
+      "offsetY": 35
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03085.png"
+    "src": "sprites/avatars/dragonbound/af03085.png"
   },
   {
     "id": 555,
@@ -7322,11 +8612,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 16000,
     "category": "glasses",
     "frame": {
-      "x": 71,
+      "x": 0,
+      "y": 0,
       "width": 70,
-      "height": 70
+      "height": 70,
+      "offsetX": 5,
+      "offsetY": 53
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03088.png"
+    "src": "sprites/avatars/dragonbound/ag03088.png"
   },
   {
     "id": 558,
@@ -7339,11 +8632,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "glasses",
     "frame": {
-      "x": 32,
+      "x": 0,
+      "y": 0,
       "width": 31,
-      "height": 23
+      "height": 23,
+      "offsetX": -20,
+      "offsetY": 40
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03091.png"
+    "src": "sprites/avatars/dragonbound/ag03091.png"
   },
   {
     "id": 559,
@@ -7356,11 +8652,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "head",
     "frame": {
-      "x": 50,
-      "width": 42,
-      "height": 35
+      "x": 0,
+      "y": 0,
+      "width": 49,
+      "height": 36,
+      "offsetX": 13,
+      "offsetY": 34
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03092.png"
+    "src": "sprites/avatars/dragonbound/mh03092.png"
   },
   {
     "id": 560,
@@ -7373,11 +8672,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "body",
     "frame": {
-      "x": 27,
-      "width": 25,
-      "height": 27
+      "x": 0,
+      "y": 0,
+      "width": 26,
+      "height": 26,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03093.png"
+    "src": "sprites/avatars/dragonbound/mb03093.png"
   },
   {
     "id": 561,
@@ -7390,11 +8692,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "flag",
     "frame": {
-      "x": 26,
+      "x": 0,
+      "y": 0,
       "width": 25,
-      "height": 50
+      "height": 50,
+      "offsetX": -30,
+      "offsetY": 27
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03094.png"
+    "src": "sprites/avatars/dragonbound/af03094.png"
   },
   {
     "id": 563,
@@ -7407,11 +8712,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "flag",
     "frame": {
-      "x": 75,
+      "x": 0,
+      "y": 0,
       "width": 74,
-      "height": 45
+      "height": 45,
+      "offsetX": 0,
+      "offsetY": 50
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03096.png"
+    "src": "sprites/avatars/dragonbound/af03096.png"
   },
   {
     "id": 565,
@@ -7424,11 +8732,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "flag",
     "frame": {
-      "x": 44,
-      "width": 44,
-      "height": 50
+      "x": 0,
+      "y": 0,
+      "width": 43,
+      "height": 50,
+      "offsetX": -27,
+      "offsetY": 21
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03098.png"
+    "src": "sprites/avatars/dragonbound/af03098.png"
   },
   {
     "id": 567,
@@ -7441,11 +8752,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "head",
     "frame": {
-      "x": 34,
-      "width": 34,
-      "height": 32
+      "x": 0,
+      "y": 0,
+      "width": 33,
+      "height": 32,
+      "offsetX": 6,
+      "offsetY": 33
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03100.png"
+    "src": "sprites/avatars/dragonbound/mh03100.png"
   },
   {
     "id": 568,
@@ -7458,11 +8772,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "body",
     "frame": {
-      "x": 27,
+      "x": 0,
+      "y": 0,
       "width": 26,
-      "height": 28
+      "height": 28,
+      "offsetX": 10,
+      "offsetY": 5
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03101.png"
+    "src": "sprites/avatars/dragonbound/mb03101.png"
   },
   {
     "id": 569,
@@ -7475,11 +8792,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8000,
     "category": "glasses",
     "frame": {
-      "x": 52,
-      "width": 47,
-      "height": 66
+      "x": 0,
+      "y": 0,
+      "width": 51,
+      "height": 66,
+      "offsetX": 16,
+      "offsetY": 37
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03102.png"
+    "src": "sprites/avatars/dragonbound/ag03102.png"
   },
   {
     "id": 570,
@@ -7492,11 +8812,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "flag",
     "frame": {
-      "x": 18,
-      "width": 19,
-      "height": 45
+      "x": 0,
+      "y": 0,
+      "width": 17,
+      "height": 45,
+      "offsetX": -12,
+      "offsetY": 28
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03103.png"
+    "src": "sprites/avatars/dragonbound/af03103.png"
   },
   {
     "id": 573,
@@ -7509,11 +8832,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "head",
     "frame": {
-      "x": 39,
-      "width": 35,
-      "height": 32
+      "x": 0,
+      "y": 0,
+      "width": 38,
+      "height": 32,
+      "offsetX": 4,
+      "offsetY": 31
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03106.png"
+    "src": "sprites/avatars/dragonbound/fh03106.png"
   },
   {
     "id": 574,
@@ -7526,11 +8852,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "body",
     "frame": {
-      "x": 27,
+      "x": 0,
+      "y": 0,
       "width": 26,
-      "height": 28
+      "height": 28,
+      "offsetX": 10,
+      "offsetY": 5
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03107.png"
+    "src": "sprites/avatars/dragonbound/fb03107.png"
   },
   {
     "id": 575,
@@ -7543,11 +8872,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "glasses",
     "frame": {
-      "x": 15,
-      "width": 15,
-      "height": 24
+      "x": 0,
+      "y": 0,
+      "width": 14,
+      "height": 24,
+      "offsetX": 10,
+      "offsetY": 17
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03108.png"
+    "src": "sprites/avatars/dragonbound/ag03108.png"
   },
   {
     "id": 576,
@@ -7560,11 +8892,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8000,
     "category": "flag",
     "frame": {
-      "x": 46,
-      "width": 44,
-      "height": 46
+      "x": 0,
+      "y": 0,
+      "width": 45,
+      "height": 46,
+      "offsetX": 0,
+      "offsetY": 26
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03109.png"
+    "src": "sprites/avatars/dragonbound/af03109.png"
   },
   {
     "id": 579,
@@ -7577,11 +8912,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "head",
     "frame": {
-      "x": 27,
+      "x": 0,
+      "y": 0,
       "width": 26,
-      "height": 30
+      "height": 30,
+      "offsetX": 3,
+      "offsetY": 28
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03112.png"
+    "src": "sprites/avatars/dragonbound/mh03112.png"
   },
   {
     "id": 580,
@@ -7594,11 +8932,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "body",
     "frame": {
-      "x": 29,
+      "x": 0,
+      "y": 0,
       "width": 28,
-      "height": 33
+      "height": 33,
+      "offsetX": 11,
+      "offsetY": 9
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03113.png"
+    "src": "sprites/avatars/dragonbound/mb03113.png"
   },
   {
     "id": 581,
@@ -7611,11 +8952,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "glasses",
     "frame": {
-      "x": 42,
+      "x": 0,
+      "y": 0,
       "width": 41,
-      "height": 68
+      "height": 68,
+      "offsetX": 42,
+      "offsetY": 53
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03114.png"
+    "src": "sprites/avatars/dragonbound/ag03114.png"
   },
   {
     "id": 582,
@@ -7628,11 +8972,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "flag",
     "frame": {
-      "x": 51,
+      "x": 0,
+      "y": 0,
       "width": 50,
-      "height": 41
+      "height": 41,
+      "offsetX": 8,
+      "offsetY": 21
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03115.png"
+    "src": "sprites/avatars/dragonbound/af03115.png"
   },
   {
     "id": 604,
@@ -7645,11 +8992,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "head",
     "frame": {
-      "x": 40,
+      "x": 0,
+      "y": 0,
       "width": 39,
-      "height": 39
+      "height": 39,
+      "offsetX": 1,
+      "offsetY": 39
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03137.png"
+    "src": "sprites/avatars/dragonbound/mh03137.png"
   },
   {
     "id": 605,
@@ -7662,11 +9012,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "body",
     "frame": {
-      "x": 40,
+      "x": 0,
+      "y": 0,
       "width": 39,
-      "height": 39
+      "height": 39,
+      "offsetX": 12,
+      "offsetY": 14
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03138.png"
+    "src": "sprites/avatars/dragonbound/mb03138.png"
   },
   {
     "id": 606,
@@ -7679,11 +9032,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "flag",
     "frame": {
-      "x": 60,
+      "x": 0,
+      "y": 0,
       "width": 59,
-      "height": 59
+      "height": 59,
+      "offsetX": 0,
+      "offsetY": 55
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03139.png"
+    "src": "sprites/avatars/dragonbound/af03139.png"
   },
   {
     "id": 607,
@@ -7696,11 +9052,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 16000,
     "category": "glasses",
     "frame": {
-      "x": 63,
+      "x": 0,
+      "y": 0,
       "width": 62,
-      "height": 70
+      "height": 70,
+      "offsetX": 6,
+      "offsetY": 54
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03140.png"
+    "src": "sprites/avatars/dragonbound/ag03140.png"
   },
   {
     "id": 608,
@@ -7713,11 +9072,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "head",
     "frame": {
-      "x": 50,
-      "width": 42,
-      "height": 45
+      "x": 0,
+      "y": 0,
+      "width": 49,
+      "height": 46,
+      "offsetX": 13,
+      "offsetY": 34
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03141.png"
+    "src": "sprites/avatars/dragonbound/fh03141.png"
   },
   {
     "id": 609,
@@ -7730,11 +9092,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "body",
     "frame": {
-      "x": 38,
+      "x": 0,
+      "y": 0,
       "width": 37,
-      "height": 35
+      "height": 35,
+      "offsetX": 9,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03142.png"
+    "src": "sprites/avatars/dragonbound/fb03142.png"
   },
   {
     "id": 610,
@@ -7747,11 +9112,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8000,
     "category": "glasses",
     "frame": {
-      "x": 32,
+      "x": 0,
+      "y": 0,
       "width": 31,
-      "height": 65
+      "height": 65,
+      "offsetX": 24,
+      "offsetY": 57
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03143.png"
+    "src": "sprites/avatars/dragonbound/ag03143.png"
   },
   {
     "id": 611,
@@ -7764,11 +9132,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "flag",
     "frame": {
-      "x": 45,
+      "x": 0,
+      "y": 0,
       "width": 44,
-      "height": 65
+      "height": 65,
+      "offsetX": -15,
+      "offsetY": 41
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03144.png"
+    "src": "sprites/avatars/dragonbound/af03144.png"
   },
   {
     "id": 612,
@@ -7781,11 +9152,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "glasses",
     "frame": {
-      "x": 68,
+      "x": 0,
+      "y": 0,
       "width": 67,
-      "height": 93
+      "height": 93,
+      "offsetX": 16,
+      "offsetY": 67
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03145.png"
+    "src": "sprites/avatars/dragonbound/ag03145.png"
   },
   {
     "id": 613,
@@ -7798,11 +9172,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "flag",
     "frame": {
-      "x": 48,
+      "x": 0,
+      "y": 0,
       "width": 47,
-      "height": 70
+      "height": 70,
+      "offsetX": -9,
+      "offsetY": 54
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03146.png"
+    "src": "sprites/avatars/dragonbound/af03146.png"
   },
   {
     "id": 618,
@@ -7815,11 +9192,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "head",
     "frame": {
-      "x": 58,
+      "x": 0,
+      "y": 0,
       "width": 57,
-      "height": 41
+      "height": 41,
+      "offsetX": 9,
+      "offsetY": 37
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03151.png"
+    "src": "sprites/avatars/dragonbound/fh03151.png"
   },
   {
     "id": 619,
@@ -7832,11 +9212,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "body",
     "frame": {
-      "x": 30,
+      "x": 0,
+      "y": 0,
       "width": 29,
-      "height": 30
+      "height": 30,
+      "offsetX": 8,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03152.png"
+    "src": "sprites/avatars/dragonbound/fb03152.png"
   },
   {
     "id": 620,
@@ -7849,11 +9232,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "glasses",
     "frame": {
-      "x": 34,
+      "x": 0,
+      "y": 0,
       "width": 33,
-      "height": 40
+      "height": 40,
+      "offsetX": 28,
+      "offsetY": 35
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03153.png"
+    "src": "sprites/avatars/dragonbound/ag03153.png"
   },
   {
     "id": 621,
@@ -7866,11 +9252,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8000,
     "category": "flag",
     "frame": {
-      "x": 30,
+      "x": 0,
+      "y": 0,
       "width": 29,
-      "height": 27
+      "height": 27,
+      "offsetX": -5,
+      "offsetY": 11
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03154.png"
+    "src": "sprites/avatars/dragonbound/af03154.png"
   },
   {
     "id": 623,
@@ -7883,11 +9272,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "head",
     "frame": {
-      "x": 35,
+      "x": 0,
+      "y": 0,
       "width": 34,
-      "height": 34
+      "height": 34,
+      "offsetX": 8,
+      "offsetY": 31
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03156.png"
+    "src": "sprites/avatars/dragonbound/mh03156.png"
   },
   {
     "id": 624,
@@ -7900,11 +9292,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "body",
     "frame": {
-      "x": 35,
+      "x": 0,
+      "y": 0,
       "width": 34,
-      "height": 35
+      "height": 35,
+      "offsetX": 10,
+      "offsetY": 12
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03157.png"
+    "src": "sprites/avatars/dragonbound/mb03157.png"
   },
   {
     "id": 625,
@@ -7917,11 +9312,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8000,
     "category": "flag",
     "frame": {
-      "x": 43,
+      "x": 0,
+      "y": 0,
       "width": 42,
-      "height": 55
+      "height": 55,
+      "offsetX": -7,
+      "offsetY": 36
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03158.png"
+    "src": "sprites/avatars/dragonbound/af03158.png"
   },
   {
     "id": 626,
@@ -7934,11 +9332,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "head",
     "frame": {
-      "x": 44,
+      "x": 0,
+      "y": 0,
       "width": 43,
-      "height": 35
+      "height": 35,
+      "offsetX": 8,
+      "offsetY": 33
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03159.png"
+    "src": "sprites/avatars/dragonbound/mh03159.png"
   },
   {
     "id": 627,
@@ -7951,11 +9352,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "body",
     "frame": {
-      "x": 51,
+      "x": 0,
+      "y": 0,
       "width": 50,
-      "height": 35
+      "height": 35,
+      "offsetX": 15,
+      "offsetY": 11
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03160.png"
+    "src": "sprites/avatars/dragonbound/mb03160.png"
   },
   {
     "id": 628,
@@ -7968,11 +9372,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "head",
     "frame": {
-      "x": 54,
+      "x": 0,
+      "y": 0,
       "width": 53,
-      "height": 54
+      "height": 54,
+      "offsetX": 17,
+      "offsetY": 42
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03161.png"
+    "src": "sprites/avatars/dragonbound/mh03161.png"
   },
   {
     "id": 629,
@@ -7985,11 +9392,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "body",
     "frame": {
-      "x": 30,
+      "x": 0,
+      "y": 0,
       "width": 29,
-      "height": 30
+      "height": 30,
+      "offsetX": 9,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03162.png"
+    "src": "sprites/avatars/dragonbound/mb03162.png"
   },
   {
     "id": 630,
@@ -8002,11 +9412,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6000,
     "category": "head",
     "frame": {
-      "x": 35,
+      "x": 0,
+      "y": 0,
       "width": 34,
-      "height": 34
+      "height": 34,
+      "offsetX": 9,
+      "offsetY": 29
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03163.png"
+    "src": "sprites/avatars/dragonbound/fh03163.png"
   },
   {
     "id": 631,
@@ -8019,11 +9432,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6000,
     "category": "body",
     "frame": {
-      "x": 35,
+      "x": 0,
+      "y": 0,
       "width": 34,
-      "height": 30
+      "height": 30,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03164.png"
+    "src": "sprites/avatars/dragonbound/fb03164.png"
   },
   {
     "id": 632,
@@ -8036,11 +9452,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8000,
     "category": "head",
     "frame": {
-      "x": 54,
+      "x": 0,
+      "y": 0,
       "width": 53,
-      "height": 40
+      "height": 40,
+      "offsetX": 15,
+      "offsetY": 35
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03165.png"
+    "src": "sprites/avatars/dragonbound/fh03165.png"
   },
   {
     "id": 633,
@@ -8053,11 +9472,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8000,
     "category": "body",
     "frame": {
-      "x": 41,
+      "x": 0,
+      "y": 0,
       "width": 40,
-      "height": 30
+      "height": 30,
+      "offsetX": 9,
+      "offsetY": 9
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03166.png"
+    "src": "sprites/avatars/dragonbound/fb03166.png"
   },
   {
     "id": 634,
@@ -8070,11 +9492,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6000,
     "category": "flag",
     "frame": {
-      "x": 44,
+      "x": 0,
+      "y": 0,
       "width": 43,
-      "height": 53
+      "height": 53,
+      "offsetX": 33,
+      "offsetY": 46
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03167.png"
+    "src": "sprites/avatars/dragonbound/af03167.png"
   },
   {
     "id": 635,
@@ -8087,11 +9512,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 5000,
     "category": "head",
     "frame": {
-      "x": 45,
+      "x": 0,
+      "y": 0,
       "width": 44,
-      "height": 45
+      "height": 45,
+      "offsetX": 10,
+      "offsetY": 39
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03168.png"
+    "src": "sprites/avatars/dragonbound/mh03168.png"
   },
   {
     "id": 636,
@@ -8104,11 +9532,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 5000,
     "category": "body",
     "frame": {
-      "x": 32,
+      "x": 0,
+      "y": 0,
       "width": 31,
-      "height": 32
+      "height": 32,
+      "offsetX": 9,
+      "offsetY": 8
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03169.png"
+    "src": "sprites/avatars/dragonbound/mb03169.png"
   },
   {
     "id": 637,
@@ -8121,11 +9552,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "glasses",
     "frame": {
-      "x": 36,
+      "x": 0,
+      "y": 0,
       "width": 35,
-      "height": 36
+      "height": 36,
+      "offsetX": 30,
+      "offsetY": 24
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03170.png"
+    "src": "sprites/avatars/dragonbound/ag03170.png"
   },
   {
     "id": 638,
@@ -8138,11 +9572,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "flag",
     "frame": {
-      "x": 71,
+      "x": 0,
+      "y": 0,
       "width": 70,
-      "height": 70
+      "height": 70,
+      "offsetX": -5,
+      "offsetY": 65
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03171.png"
+    "src": "sprites/avatars/dragonbound/af03171.png"
   },
   {
     "id": 639,
@@ -8155,11 +9592,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "head",
     "frame": {
-      "x": 35,
+      "x": 0,
+      "y": 0,
       "width": 34,
-      "height": 34
+      "height": 34,
+      "offsetX": 8,
+      "offsetY": 31
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03172.png"
+    "src": "sprites/avatars/dragonbound/mh03172.png"
   },
   {
     "id": 640,
@@ -8172,11 +9612,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "body",
     "frame": {
-      "x": 36,
+      "x": 0,
+      "y": 0,
       "width": 35,
-      "height": 28
+      "height": 28,
+      "offsetX": 8,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03173.png"
+    "src": "sprites/avatars/dragonbound/mb03173.png"
   },
   {
     "id": 641,
@@ -8189,11 +9632,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "glasses",
     "frame": {
-      "x": 60,
+      "x": 0,
+      "y": 0,
       "width": 59,
-      "height": 70
+      "height": 70,
+      "offsetX": 17,
+      "offsetY": 43
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03174.png"
+    "src": "sprites/avatars/dragonbound/ag03174.png"
   },
   {
     "id": 642,
@@ -8206,11 +9652,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "flag",
     "frame": {
-      "x": 43,
+      "x": 0,
+      "y": 0,
       "width": 42,
-      "height": 47
+      "height": 47,
+      "offsetX": -18,
+      "offsetY": 40
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03175.png"
+    "src": "sprites/avatars/dragonbound/af03175.png"
   },
   {
     "id": 644,
@@ -8223,11 +9672,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "head",
     "frame": {
-      "x": 42,
+      "x": 0,
+      "y": 0,
       "width": 41,
-      "height": 34
+      "height": 34,
+      "offsetX": 9,
+      "offsetY": 33
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03177.png"
+    "src": "sprites/avatars/dragonbound/mh03177.png"
   },
   {
     "id": 645,
@@ -8240,11 +9692,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "body",
     "frame": {
-      "x": 35,
+      "x": 0,
+      "y": 0,
       "width": 34,
-      "height": 35
+      "height": 35,
+      "offsetX": 12,
+      "offsetY": 9
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03178.png"
+    "src": "sprites/avatars/dragonbound/mb03178.png"
   },
   {
     "id": 646,
@@ -8257,11 +9712,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9999,
     "category": "glasses",
     "frame": {
-      "x": 42,
+      "x": 0,
+      "y": 0,
       "width": 41,
-      "height": 34
+      "height": 34,
+      "offsetX": 9,
+      "offsetY": 33
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03179.png"
+    "src": "sprites/avatars/dragonbound/ag03179.png"
   },
   {
     "id": 647,
@@ -8274,11 +9732,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "flag",
     "frame": {
-      "x": 56,
+      "x": 0,
+      "y": 0,
       "width": 55,
-      "height": 61
+      "height": 61,
+      "offsetX": 50,
+      "offsetY": 52
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03180.png"
+    "src": "sprites/avatars/dragonbound/af03180.png"
   },
   {
     "id": 650,
@@ -8291,11 +9752,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "head",
     "frame": {
-      "x": 35,
+      "x": 0,
+      "y": 0,
       "width": 34,
-      "height": 35
+      "height": 35,
+      "offsetX": 5,
+      "offsetY": 32
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03183.png"
+    "src": "sprites/avatars/dragonbound/mh03183.png"
   },
   {
     "id": 651,
@@ -8308,11 +9772,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "body",
     "frame": {
-      "x": 27,
+      "x": 0,
+      "y": 0,
       "width": 26,
-      "height": 27
+      "height": 27,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03184.png"
+    "src": "sprites/avatars/dragonbound/mb03184.png"
   },
   {
     "id": 652,
@@ -8325,11 +9792,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "glasses",
     "frame": {
-      "x": 36,
+      "x": 0,
+      "y": 0,
       "width": 35,
-      "height": 32
+      "height": 32,
+      "offsetX": -2,
+      "offsetY": 0
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03185.png"
+    "src": "sprites/avatars/dragonbound/ag03185.png"
   },
   {
     "id": 653,
@@ -8342,11 +9812,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "flag",
     "frame": {
-      "x": 99,
+      "x": 0,
+      "y": 0,
       "width": 98,
-      "height": 92
+      "height": 92,
+      "offsetX": 30,
+      "offsetY": 75
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03186.png"
+    "src": "sprites/avatars/dragonbound/af03186.png"
   },
   {
     "id": 654,
@@ -8359,11 +9832,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "head",
     "frame": {
-      "x": 53,
+      "x": 0,
+      "y": 0,
       "width": 52,
-      "height": 55
+      "height": 55,
+      "offsetX": 11,
+      "offsetY": 30
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03187.png"
+    "src": "sprites/avatars/dragonbound/fh03187.png"
   },
   {
     "id": 655,
@@ -8376,11 +9852,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "body",
     "frame": {
-      "x": 25,
+      "x": 0,
+      "y": 0,
       "width": 24,
-      "height": 25
+      "height": 25,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03188.png"
+    "src": "sprites/avatars/dragonbound/fb03188.png"
   },
   {
     "id": 656,
@@ -8393,11 +9872,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8000,
     "category": "glasses",
     "frame": {
-      "x": 43,
+      "x": 0,
+      "y": 0,
       "width": 42,
-      "height": 43
+      "height": 43,
+      "offsetX": 40,
+      "offsetY": 38
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03189.png"
+    "src": "sprites/avatars/dragonbound/ag03189.png"
   },
   {
     "id": 657,
@@ -8410,11 +9892,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8000,
     "category": "flag",
     "frame": {
-      "x": 55,
+      "x": 0,
+      "y": 0,
       "width": 54,
-      "height": 83
+      "height": 83,
+      "offsetX": -5,
+      "offsetY": 65
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03190.png"
+    "src": "sprites/avatars/dragonbound/af03190.png"
   },
   {
     "id": 658,
@@ -8427,11 +9912,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "head",
     "frame": {
-      "x": 42,
+      "x": 0,
+      "y": 0,
       "width": 41,
-      "height": 31
+      "height": 31,
+      "offsetX": 9,
+      "offsetY": 28
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03191.png"
+    "src": "sprites/avatars/dragonbound/mh03191.png"
   },
   {
     "id": 659,
@@ -8444,11 +9932,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "body",
     "frame": {
-      "x": 26,
+      "x": 0,
+      "y": 0,
       "width": 25,
-      "height": 30
+      "height": 30,
+      "offsetX": 9,
+      "offsetY": 8
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03192.png"
+    "src": "sprites/avatars/dragonbound/mb03192.png"
   },
   {
     "id": 660,
@@ -8461,11 +9952,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8000,
     "category": "glasses",
     "frame": {
-      "x": 47,
+      "x": 0,
+      "y": 0,
       "width": 46,
-      "height": 63
+      "height": 63,
+      "offsetX": 39,
+      "offsetY": 53
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03193.png"
+    "src": "sprites/avatars/dragonbound/ag03193.png"
   },
   {
     "id": 661,
@@ -8478,11 +9972,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8000,
     "category": "flag",
     "frame": {
-      "x": 67,
+      "x": 0,
+      "y": 0,
       "width": 66,
-      "height": 75
+      "height": 75,
+      "offsetX": 2,
+      "offsetY": 60
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03194.png"
+    "src": "sprites/avatars/dragonbound/af03194.png"
   },
   {
     "id": 664,
@@ -8495,11 +9992,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "head",
     "frame": {
-      "x": 50,
+      "x": 0,
+      "y": 0,
       "width": 49,
-      "height": 49
+      "height": 49,
+      "offsetX": 15,
+      "offsetY": 41
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03197.png"
+    "src": "sprites/avatars/dragonbound/mh03197.png"
   },
   {
     "id": 665,
@@ -8512,11 +10012,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "body",
     "frame": {
-      "x": 44,
+      "x": 0,
+      "y": 0,
       "width": 43,
-      "height": 44
+      "height": 44,
+      "offsetX": 20,
+      "offsetY": 19
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03198.png"
+    "src": "sprites/avatars/dragonbound/mb03198.png"
   },
   {
     "id": 666,
@@ -8529,11 +10032,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "head",
     "frame": {
-      "x": 47,
+      "x": 0,
+      "y": 0,
       "width": 46,
-      "height": 45
+      "height": 45,
+      "offsetX": 14,
+      "offsetY": 39
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03199.png"
+    "src": "sprites/avatars/dragonbound/mh03199.png"
   },
   {
     "id": 667,
@@ -8547,10 +10053,13 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "category": "body",
     "frame": {
       "x": 0,
+      "y": 0,
       "width": 27,
-      "height": 30
+      "height": 30,
+      "offsetX": 11,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03200.png"
+    "src": "sprites/avatars/dragonbound/mb03200.png"
   },
   {
     "id": 668,
@@ -8563,11 +10072,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8000,
     "category": "glasses",
     "frame": {
-      "x": 42,
+      "x": 0,
+      "y": 0,
       "width": 41,
-      "height": 50
+      "height": 50,
+      "offsetX": 39,
+      "offsetY": 40
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03201.png"
+    "src": "sprites/avatars/dragonbound/ag03201.png"
   },
   {
     "id": 669,
@@ -8580,11 +10092,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8000,
     "category": "flag",
     "frame": {
-      "x": 48,
+      "x": 0,
+      "y": 0,
       "width": 47,
-      "height": 38
+      "height": 38,
+      "offsetX": -30,
+      "offsetY": 30
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03202.png"
+    "src": "sprites/avatars/dragonbound/af03202.png"
   },
   {
     "id": 671,
@@ -8597,11 +10112,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "head",
     "frame": {
-      "x": 45,
+      "x": 0,
+      "y": 0,
       "width": 44,
-      "height": 44
+      "height": 44,
+      "offsetX": 9,
+      "offsetY": 37
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03204.png"
+    "src": "sprites/avatars/dragonbound/mh03204.png"
   },
   {
     "id": 672,
@@ -8614,11 +10132,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "body",
     "frame": {
-      "x": 30,
+      "x": 0,
+      "y": 0,
       "width": 29,
-      "height": 29
+      "height": 29,
+      "offsetX": 10,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03205.png"
+    "src": "sprites/avatars/dragonbound/mb03205.png"
   },
   {
     "id": 673,
@@ -8631,11 +10152,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "body",
     "frame": {
-      "x": 30,
+      "x": 0,
+      "y": 0,
       "width": 29,
-      "height": 29
+      "height": 29,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03206.png"
+    "src": "sprites/avatars/dragonbound/fb03206.png"
   },
   {
     "id": 674,
@@ -8648,11 +10172,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "head",
     "frame": {
-      "x": 60,
+      "x": 0,
+      "y": 0,
       "width": 59,
-      "height": 49
+      "height": 49,
+      "offsetX": 15,
+      "offsetY": 25
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03207.png"
+    "src": "sprites/avatars/dragonbound/fh03207.png"
   },
   {
     "id": 678,
@@ -8665,11 +10192,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "head",
     "frame": {
-      "x": 36,
+      "x": 0,
+      "y": 0,
       "width": 35,
-      "height": 35
+      "height": 35,
+      "offsetX": 4,
+      "offsetY": 28
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03211.png"
+    "src": "sprites/avatars/dragonbound/mh03211.png"
   },
   {
     "id": 679,
@@ -8682,11 +10212,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "body",
     "frame": {
-      "x": 26,
+      "x": 0,
+      "y": 0,
       "width": 25,
-      "height": 35
+      "height": 35,
+      "offsetX": 9,
+      "offsetY": 13
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03212.png"
+    "src": "sprites/avatars/dragonbound/mb03212.png"
   },
   {
     "id": 680,
@@ -8699,11 +10232,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "head",
     "frame": {
-      "x": 36,
+      "x": 0,
+      "y": 0,
       "width": 35,
-      "height": 35
+      "height": 35,
+      "offsetX": 4,
+      "offsetY": 36
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03213.png"
+    "src": "sprites/avatars/dragonbound/mh03213.png"
   },
   {
     "id": 681,
@@ -8716,11 +10252,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "body",
     "frame": {
-      "x": 26,
+      "x": 0,
+      "y": 0,
       "width": 25,
-      "height": 27
+      "height": 27,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03214.png"
+    "src": "sprites/avatars/dragonbound/mb03214.png"
   },
   {
     "id": 682,
@@ -8733,11 +10272,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "flag",
     "frame": {
-      "x": 98,
+      "x": 0,
+      "y": 0,
       "width": 97,
-      "height": 54
+      "height": 54,
+      "offsetX": 20,
+      "offsetY": 55
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03215.png"
+    "src": "sprites/avatars/dragonbound/af03215.png"
   },
   {
     "id": 685,
@@ -8750,11 +10292,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "head",
     "frame": {
-      "x": 36,
+      "x": 0,
+      "y": 0,
       "width": 35,
-      "height": 35
+      "height": 35,
+      "offsetX": 9,
+      "offsetY": 31
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03218.png"
+    "src": "sprites/avatars/dragonbound/mh03218.png"
   },
   {
     "id": 686,
@@ -8767,11 +10312,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "body",
     "frame": {
-      "x": 26,
+      "x": 0,
+      "y": 0,
       "width": 25,
-      "height": 27
+      "height": 27,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03219.png"
+    "src": "sprites/avatars/dragonbound/mb03219.png"
   },
   {
     "id": 687,
@@ -8784,11 +10332,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "head",
     "frame": {
-      "x": 36,
+      "x": 0,
+      "y": 0,
       "width": 35,
-      "height": 35
+      "height": 35,
+      "offsetX": 4,
+      "offsetY": 28
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03220.png"
+    "src": "sprites/avatars/dragonbound/mh03220.png"
   },
   {
     "id": 688,
@@ -8801,11 +10352,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "body",
     "frame": {
-      "x": 26,
+      "x": 0,
+      "y": 0,
       "width": 25,
-      "height": 27
+      "height": 27,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03221.png"
+    "src": "sprites/avatars/dragonbound/mb03221.png"
   },
   {
     "id": 690,
@@ -8818,11 +10372,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "head",
     "frame": {
-      "x": 36,
+      "x": 0,
+      "y": 0,
       "width": 35,
-      "height": 35
+      "height": 35,
+      "offsetX": 4,
+      "offsetY": 28
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03223.png"
+    "src": "sprites/avatars/dragonbound/fh03223.png"
   },
   {
     "id": 691,
@@ -8835,11 +10392,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "body",
     "frame": {
-      "x": 26,
+      "x": 0,
+      "y": 0,
       "width": 25,
-      "height": 27
+      "height": 27,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03224.png"
+    "src": "sprites/avatars/dragonbound/fb03224.png"
   },
   {
     "id": 692,
@@ -8852,11 +10412,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 5000,
     "category": "head",
     "frame": {
-      "x": 36,
+      "x": 0,
+      "y": 0,
       "width": 35,
-      "height": 35
+      "height": 35,
+      "offsetX": 6,
+      "offsetY": 34
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03225.png"
+    "src": "sprites/avatars/dragonbound/mh03225.png"
   },
   {
     "id": 693,
@@ -8869,11 +10432,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 5000,
     "category": "body",
     "frame": {
-      "x": 26,
+      "x": 0,
+      "y": 0,
       "width": 25,
-      "height": 27
+      "height": 27,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03226.png"
+    "src": "sprites/avatars/dragonbound/mb03226.png"
   },
   {
     "id": 695,
@@ -8886,11 +10452,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "head",
     "frame": {
-      "x": 36,
+      "x": 0,
+      "y": 0,
       "width": 35,
-      "height": 35
+      "height": 35,
+      "offsetX": 6,
+      "offsetY": 30
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03228.png"
+    "src": "sprites/avatars/dragonbound/mh03228.png"
   },
   {
     "id": 696,
@@ -8903,11 +10472,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "body",
     "frame": {
-      "x": 26,
+      "x": 0,
+      "y": 0,
       "width": 25,
-      "height": 27
+      "height": 27,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03229.png"
+    "src": "sprites/avatars/dragonbound/mb03229.png"
   },
   {
     "id": 697,
@@ -8920,11 +10492,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "head",
     "frame": {
-      "x": 36,
+      "x": 0,
+      "y": 0,
       "width": 35,
-      "height": 35
+      "height": 35,
+      "offsetX": 6,
+      "offsetY": 34
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03230.png"
+    "src": "sprites/avatars/dragonbound/mh03230.png"
   },
   {
     "id": 698,
@@ -8937,11 +10512,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "body",
     "frame": {
-      "x": 73,
+      "x": 0,
+      "y": 0,
       "width": 72,
-      "height": 51
+      "height": 51,
+      "offsetX": 7,
+      "offsetY": 22
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03231.png"
+    "src": "sprites/avatars/dragonbound/mb03231.png"
   },
   {
     "id": 705,
@@ -8954,11 +10532,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "head",
     "frame": {
-      "x": 50,
+      "x": 0,
+      "y": 0,
       "width": 49,
-      "height": 40
+      "height": 40,
+      "offsetX": 13,
+      "offsetY": 37
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03238.png"
+    "src": "sprites/avatars/dragonbound/mh03238.png"
   },
   {
     "id": 706,
@@ -8971,11 +10552,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "body",
     "frame": {
-      "x": 45,
+      "x": 0,
+      "y": 0,
       "width": 44,
-      "height": 30
+      "height": 30,
+      "offsetX": 12,
+      "offsetY": 8
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03239.png"
+    "src": "sprites/avatars/dragonbound/mb03239.png"
   },
   {
     "id": 707,
@@ -8988,11 +10572,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "glasses",
     "frame": {
-      "x": 55,
+      "x": 0,
+      "y": 0,
       "width": 54,
-      "height": 60
+      "height": 60,
+      "offsetX": 54,
+      "offsetY": 38
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03240.png"
+    "src": "sprites/avatars/dragonbound/ag03240.png"
   },
   {
     "id": 710,
@@ -9005,11 +10592,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "head",
     "frame": {
-      "x": 29,
-      "width": 30,
-      "height": 30
+      "x": 0,
+      "y": 0,
+      "width": 28,
+      "height": 29,
+      "offsetX": 2,
+      "offsetY": 30
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03243.png"
+    "src": "sprites/avatars/dragonbound/fh03243.png"
   },
   {
     "id": 711,
@@ -9022,11 +10612,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "body",
     "frame": {
-      "x": 25,
+      "x": 0,
+      "y": 0,
       "width": 24,
-      "height": 27
+      "height": 27,
+      "offsetX": 8,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03244.png"
+    "src": "sprites/avatars/dragonbound/fb03244.png"
   },
   {
     "id": 712,
@@ -9039,11 +10632,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4000,
     "category": "head",
     "frame": {
-      "x": 57,
-      "width": 61,
-      "height": 60
+      "x": 0,
+      "y": 0,
+      "width": 56,
+      "height": 60,
+      "offsetX": 22,
+      "offsetY": 54
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03245.png"
+    "src": "sprites/avatars/dragonbound/mh03245.png"
   },
   {
     "id": 713,
@@ -9056,11 +10652,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4000,
     "category": "body",
     "frame": {
-      "x": 30,
+      "x": 0,
+      "y": 0,
       "width": 29,
-      "height": 35
+      "height": 35,
+      "offsetX": 11,
+      "offsetY": 8
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03246.png"
+    "src": "sprites/avatars/dragonbound/mb03246.png"
   },
   {
     "id": 714,
@@ -9073,11 +10672,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9000,
     "category": "glasses",
     "frame": {
-      "x": 62,
+      "x": 0,
+      "y": 0,
       "width": 61,
-      "height": 68
+      "height": 68,
+      "offsetX": 53,
+      "offsetY": 58
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03247.png"
+    "src": "sprites/avatars/dragonbound/ag03247.png"
   },
   {
     "id": 715,
@@ -9090,11 +10692,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "flag",
     "frame": {
-      "x": 40,
+      "x": 0,
+      "y": 0,
       "width": 39,
-      "height": 93
+      "height": 93,
+      "offsetX": -19,
+      "offsetY": 60
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03248.png"
+    "src": "sprites/avatars/dragonbound/af03248.png"
   },
   {
     "id": 716,
@@ -9107,11 +10712,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "head",
     "frame": {
-      "x": 42,
+      "x": 0,
+      "y": 0,
       "width": 41,
-      "height": 40
+      "height": 40,
+      "offsetX": 5,
+      "offsetY": 39
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03249.png"
+    "src": "sprites/avatars/dragonbound/fh03249.png"
   },
   {
     "id": 717,
@@ -9124,11 +10732,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "body",
     "frame": {
-      "x": 29,
+      "x": 0,
+      "y": 0,
       "width": 28,
-      "height": 28
+      "height": 28,
+      "offsetX": 11,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03250.png"
+    "src": "sprites/avatars/dragonbound/fb03250.png"
   },
   {
     "id": 718,
@@ -9141,11 +10752,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "flag",
     "frame": {
-      "x": 49,
-      "width": 47,
-      "height": 55
+      "x": 0,
+      "y": 0,
+      "width": 48,
+      "height": 55,
+      "offsetX": -28,
+      "offsetY": 24
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03251.png"
+    "src": "sprites/avatars/dragonbound/af03251.png"
   },
   {
     "id": 719,
@@ -9158,11 +10772,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "head",
     "frame": {
-      "x": 25,
+      "x": 0,
+      "y": 0,
       "width": 24,
-      "height": 23
+      "height": 23,
+      "offsetX": 0,
+      "offsetY": 24
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03252.png"
+    "src": "sprites/avatars/dragonbound/mh03252.png"
   },
   {
     "id": 720,
@@ -9175,11 +10792,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "body",
     "frame": {
-      "x": 28,
+      "x": 0,
+      "y": 0,
       "width": 27,
-      "height": 27
+      "height": 27,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03253.png"
+    "src": "sprites/avatars/dragonbound/mb03253.png"
   },
   {
     "id": 721,
@@ -9192,11 +10812,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "glasses",
     "frame": {
-      "x": 17,
-      "width": 19,
-      "height": 8
+      "x": 0,
+      "y": 0,
+      "width": 16,
+      "height": 8,
+      "offsetX": 1,
+      "offsetY": 13
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03254.png"
+    "src": "sprites/avatars/dragonbound/ag03254.png"
   },
   {
     "id": 722,
@@ -9209,11 +10832,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "flag",
     "frame": {
-      "x": 25,
+      "x": 0,
+      "y": 0,
       "width": 24,
-      "height": 30
+      "height": 30,
+      "offsetX": -27,
+      "offsetY": 12
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03255.png"
+    "src": "sprites/avatars/dragonbound/af03255.png"
   },
   {
     "id": 724,
@@ -9226,11 +10852,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "head",
     "frame": {
-      "x": 40,
+      "x": 0,
+      "y": 0,
       "width": 39,
-      "height": 35
+      "height": 35,
+      "offsetX": 6,
+      "offsetY": 33
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03257.png"
+    "src": "sprites/avatars/dragonbound/mh03257.png"
   },
   {
     "id": 725,
@@ -9243,11 +10872,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "body",
     "frame": {
-      "x": 40,
+      "x": 0,
+      "y": 0,
       "width": 39,
-      "height": 37
+      "height": 37,
+      "offsetX": 9,
+      "offsetY": 15
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03258.png"
+    "src": "sprites/avatars/dragonbound/mb03258.png"
   },
   {
     "id": 726,
@@ -9260,11 +10892,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "glasses",
     "frame": {
-      "x": 105,
+      "x": 0,
+      "y": 0,
       "width": 104,
-      "height": 55
+      "height": 55,
+      "offsetX": 43,
+      "offsetY": 28
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03259.png"
+    "src": "sprites/avatars/dragonbound/ag03259.png"
   },
   {
     "id": 727,
@@ -9277,11 +10912,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "flag",
     "frame": {
-      "x": 57,
+      "x": 0,
+      "y": 0,
       "width": 56,
-      "height": 50
+      "height": 50,
+      "offsetX": -30,
+      "offsetY": 40
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03260.png"
+    "src": "sprites/avatars/dragonbound/af03260.png"
   },
   {
     "id": 729,
@@ -9294,11 +10932,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "head",
     "frame": {
-      "x": 43,
+      "x": 0,
+      "y": 0,
       "width": 42,
-      "height": 37
+      "height": 37,
+      "offsetX": 7,
+      "offsetY": 31
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03262.png"
+    "src": "sprites/avatars/dragonbound/fh03262.png"
   },
   {
     "id": 730,
@@ -9312,10 +10953,13 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "category": "body",
     "frame": {
       "x": 0,
+      "y": 0,
       "width": 43,
-      "height": 36
+      "height": 36,
+      "offsetX": 16,
+      "offsetY": 9
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03263.png"
+    "src": "sprites/avatars/dragonbound/fb03263.png"
   },
   {
     "id": 731,
@@ -9328,11 +10972,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "body",
     "frame": {
-      "x": 27,
+      "x": 0,
+      "y": 0,
       "width": 26,
-      "height": 24
+      "height": 24,
+      "offsetX": 8,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ab03264.png"
+    "src": "sprites/avatars/dragonbound/ab03264.png"
   },
   {
     "id": 732,
@@ -9345,11 +10992,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9500,
     "category": "head",
     "frame": {
-      "x": 28,
-      "width": 32,
-      "height": 47
+      "x": 0,
+      "y": 0,
+      "width": 27,
+      "height": 47,
+      "offsetX": 2,
+      "offsetY": 31
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ah03265.png"
+    "src": "sprites/avatars/dragonbound/ah03265.png"
   },
   {
     "id": 733,
@@ -9362,11 +11012,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "head",
     "frame": {
-      "x": 62,
-      "width": 54,
-      "height": 45
+      "x": 0,
+      "y": 0,
+      "width": 61,
+      "height": 45,
+      "offsetX": 2,
+      "offsetY": 36
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03266.png"
+    "src": "sprites/avatars/dragonbound/mh03266.png"
   },
   {
     "id": 734,
@@ -9379,11 +11032,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "body",
     "frame": {
-      "x": 27,
+      "x": 0,
+      "y": 0,
       "width": 26,
-      "height": 27
+      "height": 27,
+      "offsetX": 9,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03267.png"
+    "src": "sprites/avatars/dragonbound/mb03267.png"
   },
   {
     "id": 735,
@@ -9396,11 +11052,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "head",
     "frame": {
-      "x": 27,
-      "width": 38,
-      "height": 27
+      "x": 0,
+      "y": 0,
+      "width": 26,
+      "height": 27,
+      "offsetX": 1,
+      "offsetY": 28
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03268.png"
+    "src": "sprites/avatars/dragonbound/mh03268.png"
   },
   {
     "id": 736,
@@ -9413,11 +11072,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "body",
     "frame": {
-      "x": 33,
+      "x": 0,
+      "y": 0,
       "width": 32,
-      "height": 28
+      "height": 27,
+      "offsetX": 11,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03269.png"
+    "src": "sprites/avatars/dragonbound/mb03269.png"
   },
   {
     "id": 737,
@@ -9430,11 +11092,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "head",
     "frame": {
-      "x": 32,
+      "x": 0,
+      "y": 0,
       "width": 31,
-      "height": 30
+      "height": 30,
+      "offsetX": 6,
+      "offsetY": 29
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03270.png"
+    "src": "sprites/avatars/dragonbound/mh03270.png"
   },
   {
     "id": 738,
@@ -9447,11 +11112,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "body",
     "frame": {
-      "x": 37,
+      "x": 0,
+      "y": 0,
       "width": 36,
-      "height": 27
+      "height": 27,
+      "offsetX": 10,
+      "offsetY": 8
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03271.png"
+    "src": "sprites/avatars/dragonbound/mb03271.png"
   },
   {
     "id": 739,
@@ -9464,11 +11132,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 13000,
     "category": "body",
     "frame": {
-      "x": 67,
-      "width": 63,
-      "height": 61
+      "x": 0,
+      "y": 0,
+      "width": 66,
+      "height": 62,
+      "offsetX": 9,
+      "offsetY": 31
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03272.png"
+    "src": "sprites/avatars/dragonbound/mb03272.png"
   },
   {
     "id": 740,
@@ -9481,11 +11152,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 13000,
     "category": "head",
     "frame": {
-      "x": 49,
-      "width": 33,
-      "height": 35
+      "x": 0,
+      "y": 0,
+      "width": 48,
+      "height": 35,
+      "offsetX": 9,
+      "offsetY": 36
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03273.png"
+    "src": "sprites/avatars/dragonbound/mh03273.png"
   },
   {
     "id": 741,
@@ -9498,11 +11172,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6800,
     "category": "head",
     "frame": {
-      "x": 21,
+      "x": 0,
+      "y": 0,
       "width": 20,
-      "height": 20
+      "height": 20,
+      "offsetX": -1,
+      "offsetY": 21
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03274.png"
+    "src": "sprites/avatars/dragonbound/mh03274.png"
   },
   {
     "id": 742,
@@ -9515,11 +11192,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7100,
     "category": "body",
     "frame": {
-      "x": 31,
+      "x": 0,
+      "y": 0,
       "width": 30,
-      "height": 29
+      "height": 29,
+      "offsetX": 9,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03275.png"
+    "src": "sprites/avatars/dragonbound/mb03275.png"
   },
   {
     "id": 743,
@@ -9532,11 +11212,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "head",
     "frame": {
-      "x": 28,
-      "width": 25,
-      "height": 28
+      "x": 0,
+      "y": 0,
+      "width": 27,
+      "height": 28,
+      "offsetX": 1,
+      "offsetY": 28
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03276.png"
+    "src": "sprites/avatars/dragonbound/mh03276.png"
   },
   {
     "id": 744,
@@ -9549,11 +11232,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "body",
     "frame": {
-      "x": 66,
+      "x": 0,
+      "y": 0,
       "width": 65,
-      "height": 44
+      "height": 44,
+      "offsetX": 8,
+      "offsetY": 27
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03277.png"
+    "src": "sprites/avatars/dragonbound/mb03277.png"
   },
   {
     "id": 745,
@@ -9566,11 +11252,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7500,
     "category": "body",
     "frame": {
-      "x": 64,
+      "x": 0,
+      "y": 0,
       "width": 63,
-      "height": 37
+      "height": 37,
+      "offsetX": 10,
+      "offsetY": 16
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03278.png"
+    "src": "sprites/avatars/dragonbound/mb03278.png"
   },
   {
     "id": 746,
@@ -9583,11 +11272,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7500,
     "category": "head",
     "frame": {
-      "x": 39,
-      "width": 40,
-      "height": 31
+      "x": 0,
+      "y": 0,
+      "width": 38,
+      "height": 30,
+      "offsetX": 0,
+      "offsetY": 28
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03279.png"
+    "src": "sprites/avatars/dragonbound/mh03279.png"
   },
   {
     "id": 747,
@@ -9600,11 +11292,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "head",
     "frame": {
-      "x": 37,
-      "width": 40,
-      "height": 35
+      "x": 0,
+      "y": 0,
+      "width": 36,
+      "height": 34,
+      "offsetX": 6,
+      "offsetY": 33
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03280.png"
+    "src": "sprites/avatars/dragonbound/mh03280.png"
   },
   {
     "id": 748,
@@ -9617,11 +11312,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "body",
     "frame": {
-      "x": 34,
+      "x": 0,
+      "y": 0,
       "width": 33,
-      "height": 24
+      "height": 24,
+      "offsetX": 9,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03281.png"
+    "src": "sprites/avatars/dragonbound/mb03281.png"
   },
   {
     "id": 749,
@@ -9634,11 +11332,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "head",
     "frame": {
-      "x": 30,
-      "width": 30,
-      "height": 35
+      "x": 0,
+      "y": 0,
+      "width": 29,
+      "height": 35,
+      "offsetX": 3,
+      "offsetY": 36
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03282.png"
+    "src": "sprites/avatars/dragonbound/mh03282.png"
   },
   {
     "id": 750,
@@ -9651,11 +11352,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "body",
     "frame": {
-      "x": 42,
+      "x": 0,
+      "y": 0,
       "width": 41,
-      "height": 30
+      "height": 30,
+      "offsetX": 10,
+      "offsetY": 10
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03283.png"
+    "src": "sprites/avatars/dragonbound/mb03283.png"
   },
   {
     "id": 751,
@@ -9668,11 +11372,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7500,
     "category": "head",
     "frame": {
-      "x": 28,
+      "x": 0,
+      "y": 0,
       "width": 27,
-      "height": 25
+      "height": 25,
+      "offsetX": 2,
+      "offsetY": 27
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03284.png"
+    "src": "sprites/avatars/dragonbound/mh03284.png"
   },
   {
     "id": 752,
@@ -9685,11 +11392,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6800,
     "category": "body",
     "frame": {
-      "x": 26,
+      "x": 0,
+      "y": 0,
       "width": 25,
-      "height": 29
+      "height": 29,
+      "offsetX": 6,
+      "offsetY": 4
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03285.png"
+    "src": "sprites/avatars/dragonbound/mb03285.png"
   },
   {
     "id": 753,
@@ -9702,11 +11412,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "body",
     "frame": {
-      "x": 39,
+      "x": 0,
+      "y": 0,
       "width": 38,
-      "height": 30
+      "height": 30,
+      "offsetX": 13,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03286.png"
+    "src": "sprites/avatars/dragonbound/mb03286.png"
   },
   {
     "id": 754,
@@ -9719,11 +11432,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "head",
     "frame": {
-      "x": 39,
-      "width": 37,
-      "height": 32
+      "x": 0,
+      "y": 0,
+      "width": 38,
+      "height": 33,
+      "offsetX": 10,
+      "offsetY": 34
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03287.png"
+    "src": "sprites/avatars/dragonbound/mh03287.png"
   },
   {
     "id": 757,
@@ -9736,11 +11452,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "head",
     "frame": {
-      "x": 48,
-      "width": 46,
-      "height": 52
+      "x": 0,
+      "y": 0,
+      "width": 47,
+      "height": 52,
+      "offsetX": 3,
+      "offsetY": 52
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03290.png"
+    "src": "sprites/avatars/dragonbound/mh03290.png"
   },
   {
     "id": 758,
@@ -9753,11 +11472,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "body",
     "frame": {
-      "x": 32,
+      "x": 0,
+      "y": 0,
       "width": 31,
-      "height": 27
+      "height": 26,
+      "offsetX": 8,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03291.png"
+    "src": "sprites/avatars/dragonbound/mb03291.png"
   },
   {
     "id": 759,
@@ -9770,11 +11492,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "head",
     "frame": {
-      "x": 26,
-      "width": 29,
-      "height": 24
+      "x": 0,
+      "y": 0,
+      "width": 25,
+      "height": 23,
+      "offsetX": 0,
+      "offsetY": 24
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03292.png"
+    "src": "sprites/avatars/dragonbound/mh03292.png"
   },
   {
     "id": 760,
@@ -9787,11 +11512,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "body",
     "frame": {
-      "x": 30,
+      "x": 0,
+      "y": 0,
       "width": 29,
-      "height": 24
+      "height": 24,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03293.png"
+    "src": "sprites/avatars/dragonbound/mb03293.png"
   },
   {
     "id": 761,
@@ -9804,11 +11532,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 20000,
     "category": "flag",
     "frame": {
-      "x": 34,
+      "x": 0,
+      "y": 0,
       "width": 33,
-      "height": 58
+      "height": 59,
+      "offsetX": -24,
+      "offsetY": 59
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03294.png"
+    "src": "sprites/avatars/dragonbound/af03294.png"
   },
   {
     "id": 762,
@@ -9821,11 +11552,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4000,
     "category": "head",
     "frame": {
-      "x": 60,
+      "x": 0,
+      "y": 0,
       "width": 59,
-      "height": 32
+      "height": 29,
+      "offsetX": 17,
+      "offsetY": 29
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03295.png"
+    "src": "sprites/avatars/dragonbound/mh03295.png"
   },
   {
     "id": 763,
@@ -9838,11 +11572,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4000,
     "category": "body",
     "frame": {
-      "x": 40,
+      "x": 0,
+      "y": 0,
       "width": 39,
-      "height": 28
+      "height": 28,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03296.png"
+    "src": "sprites/avatars/dragonbound/mb03296.png"
   },
   {
     "id": 764,
@@ -9855,11 +11592,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "flag",
     "frame": {
-      "x": 77,
-      "width": 75,
-      "height": 98
+      "x": 0,
+      "y": 0,
+      "width": 76,
+      "height": 92,
+      "offsetX": 24,
+      "offsetY": 58
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03297.png"
+    "src": "sprites/avatars/dragonbound/af03297.png"
   },
   {
     "id": 765,
@@ -9872,11 +11612,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3800,
     "category": "flag",
     "frame": {
-      "x": 117,
-      "width": 75,
-      "height": 62
+      "x": 0,
+      "y": 0,
+      "width": 116,
+      "height": 68,
+      "offsetX": 54,
+      "offsetY": 61
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03298.png"
+    "src": "sprites/avatars/dragonbound/af03298.png"
   },
   {
     "id": 766,
@@ -9889,11 +11632,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9000,
     "category": "body",
     "frame": {
-      "x": 56,
-      "width": 56,
-      "height": 60
+      "x": 0,
+      "y": 0,
+      "width": 55,
+      "height": 61,
+      "offsetX": 26,
+      "offsetY": 43
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03299.png"
+    "src": "sprites/avatars/dragonbound/mb03299.png"
   },
   {
     "id": 767,
@@ -9906,11 +11652,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9800,
     "category": "head",
     "frame": {
-      "x": 30,
-      "width": 33,
-      "height": 32
+      "x": 0,
+      "y": 0,
+      "width": 29,
+      "height": 31,
+      "offsetX": 1,
+      "offsetY": 28
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03300.png"
+    "src": "sprites/avatars/dragonbound/mh03300.png"
   },
   {
     "id": 768,
@@ -9923,11 +11672,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3800,
     "category": "body",
     "frame": {
-      "x": 43,
+      "x": 0,
+      "y": 0,
       "width": 42,
-      "height": 37
+      "height": 37,
+      "offsetX": 10,
+      "offsetY": 15
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03301.png"
+    "src": "sprites/avatars/dragonbound/mb03301.png"
   },
   {
     "id": 769,
@@ -9940,11 +11692,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7500,
     "category": "head",
     "frame": {
-      "x": 28,
-      "width": 23,
-      "height": 28
+      "x": 0,
+      "y": 0,
+      "width": 27,
+      "height": 27,
+      "offsetX": -2,
+      "offsetY": 27
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03302.png"
+    "src": "sprites/avatars/dragonbound/mh03302.png"
   },
   {
     "id": 770,
@@ -9957,11 +11712,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6000,
     "category": "head",
     "frame": {
-      "x": 49,
+      "x": 0,
+      "y": 0,
       "width": 48,
-      "height": 49
+      "height": 45,
+      "offsetX": 5,
+      "offsetY": 24
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03303.png"
+    "src": "sprites/avatars/dragonbound/mh03303.png"
   },
   {
     "id": 771,
@@ -9974,11 +11732,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6800,
     "category": "body",
     "frame": {
-      "x": 34,
+      "x": 0,
+      "y": 0,
       "width": 33,
-      "height": 24
+      "height": 24,
+      "offsetX": 12,
+      "offsetY": 5
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03304.png"
+    "src": "sprites/avatars/dragonbound/mb03304.png"
   },
   {
     "id": 772,
@@ -9991,11 +11752,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7500,
     "category": "head",
     "frame": {
-      "x": 30,
+      "x": 0,
+      "y": 0,
       "width": 29,
-      "height": 30
+      "height": 30,
+      "offsetX": 3,
+      "offsetY": 28
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ah03305.png"
+    "src": "sprites/avatars/dragonbound/ah03305.png"
   },
   {
     "id": 773,
@@ -10008,11 +11772,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7500,
     "category": "body",
     "frame": {
-      "x": 33,
+      "x": 0,
+      "y": 0,
       "width": 32,
-      "height": 30
+      "height": 30,
+      "offsetX": 12,
+      "offsetY": 8
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ab03306.png"
+    "src": "sprites/avatars/dragonbound/ab03306.png"
   },
   {
     "id": 774,
@@ -10025,11 +11792,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 16000,
     "category": "glasses",
     "frame": {
-      "x": 10,
+      "x": 0,
+      "y": 0,
       "width": 9,
-      "height": 48
+      "height": 48,
+      "offsetX": 8,
+      "offsetY": 42
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03307.png"
+    "src": "sprites/avatars/dragonbound/ag03307.png"
   },
   {
     "id": 775,
@@ -10042,11 +11812,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "flag",
     "frame": {
-      "x": 81,
-      "width": 81,
-      "height": 75
+      "x": 0,
+      "y": 0,
+      "width": 80,
+      "height": 75,
+      "offsetX": 31,
+      "offsetY": 53
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03308.png"
+    "src": "sprites/avatars/dragonbound/af03308.png"
   },
   {
     "id": 776,
@@ -10059,11 +11832,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 5300,
     "category": "flag",
     "frame": {
-      "x": 52,
+      "x": 0,
+      "y": 0,
       "width": 51,
-      "height": 65
+      "height": 65,
+      "offsetX": 21,
+      "offsetY": 47
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03309.png"
+    "src": "sprites/avatars/dragonbound/af03309.png"
   },
   {
     "id": 777,
@@ -10076,11 +11852,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2300,
     "category": "flag",
     "frame": {
-      "x": 31,
-      "width": 29,
-      "height": 48
+      "x": 0,
+      "y": 0,
+      "width": 30,
+      "height": 48,
+      "offsetX": -15,
+      "offsetY": 23
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03310.png"
+    "src": "sprites/avatars/dragonbound/af03310.png"
   },
   {
     "id": 778,
@@ -10093,11 +11872,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 16000,
     "category": "glasses",
     "frame": {
-      "x": 39,
-      "width": 27,
-      "height": 64
+      "x": 0,
+      "y": 0,
+      "width": 38,
+      "height": 57,
+      "offsetX": 32,
+      "offsetY": 53
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03311.png"
+    "src": "sprites/avatars/dragonbound/ag03311.png"
   },
   {
     "id": 781,
@@ -10110,11 +11892,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 13000,
     "category": "head",
     "frame": {
-      "x": 41,
-      "width": 39,
-      "height": 48
+      "x": 0,
+      "y": 0,
+      "width": 40,
+      "height": 48,
+      "offsetX": 4,
+      "offsetY": 35
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03314.png"
+    "src": "sprites/avatars/dragonbound/fh03314.png"
   },
   {
     "id": 782,
@@ -10127,11 +11912,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 13000,
     "category": "body",
     "frame": {
-      "x": 68,
-      "width": 64,
-      "height": 52
+      "x": 0,
+      "y": 0,
+      "width": 67,
+      "height": 52,
+      "offsetX": 10,
+      "offsetY": 31
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03315.png"
+    "src": "sprites/avatars/dragonbound/fb03315.png"
   },
   {
     "id": 783,
@@ -10144,11 +11932,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9800,
     "category": "head",
     "frame": {
-      "x": 30,
-      "width": 33,
-      "height": 32
+      "x": 0,
+      "y": 0,
+      "width": 29,
+      "height": 31,
+      "offsetX": 1,
+      "offsetY": 28
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03316.png"
+    "src": "sprites/avatars/dragonbound/fh03316.png"
   },
   {
     "id": 784,
@@ -10161,11 +11952,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9800,
     "category": "body",
     "frame": {
-      "x": 56,
-      "width": 56,
-      "height": 60
+      "x": 0,
+      "y": 0,
+      "width": 55,
+      "height": 61,
+      "offsetX": 26,
+      "offsetY": 43
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03317.png"
+    "src": "sprites/avatars/dragonbound/fb03317.png"
   },
   {
     "id": 785,
@@ -10178,11 +11972,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "body",
     "frame": {
-      "x": 43,
+      "x": 0,
+      "y": 0,
       "width": 42,
-      "height": 24
+      "height": 24,
+      "offsetX": 10,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ab03318.png"
+    "src": "sprites/avatars/dragonbound/ab03318.png"
   },
   {
     "id": 786,
@@ -10195,11 +11992,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "head",
     "frame": {
-      "x": 29,
-      "width": 31,
-      "height": 44
+      "x": 0,
+      "y": 0,
+      "width": 28,
+      "height": 44,
+      "offsetX": 2,
+      "offsetY": 24
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ah03319.png"
+    "src": "sprites/avatars/dragonbound/ah03319.png"
   },
   {
     "id": 787,
@@ -10212,11 +12012,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7500,
     "category": "head",
     "frame": {
-      "x": 38,
+      "x": 0,
+      "y": 0,
       "width": 37,
-      "height": 36
+      "height": 36,
+      "offsetX": 2,
+      "offsetY": 33
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03320.png"
+    "src": "sprites/avatars/dragonbound/fh03320.png"
   },
   {
     "id": 788,
@@ -10229,11 +12032,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7500,
     "category": "body",
     "frame": {
-      "x": 64,
+      "x": 0,
+      "y": 0,
       "width": 63,
-      "height": 37
+      "height": 37,
+      "offsetX": 10,
+      "offsetY": 16
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03321.png"
+    "src": "sprites/avatars/dragonbound/fb03321.png"
   },
   {
     "id": 789,
@@ -10246,11 +12052,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "body",
     "frame": {
-      "x": 46,
+      "x": 0,
+      "y": 0,
       "width": 45,
-      "height": 31
+      "height": 31,
+      "offsetX": 10,
+      "offsetY": 12
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03322.png"
+    "src": "sprites/avatars/dragonbound/fb03322.png"
   },
   {
     "id": 790,
@@ -10263,11 +12072,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "head",
     "frame": {
-      "x": 44,
-      "width": 42,
-      "height": 29
+      "x": 0,
+      "y": 0,
+      "width": 43,
+      "height": 29,
+      "offsetX": 3,
+      "offsetY": 26
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03323.png"
+    "src": "sprites/avatars/dragonbound/fh03323.png"
   },
   {
     "id": 791,
@@ -10280,11 +12092,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 11300,
     "category": "glasses",
     "frame": {
-      "x": 22,
-      "width": 23,
-      "height": 15
+      "x": 0,
+      "y": 0,
+      "width": 21,
+      "height": 12,
+      "offsetX": -1,
+      "offsetY": 20
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03324.png"
+    "src": "sprites/avatars/dragonbound/ag03324.png"
   },
   {
     "id": 792,
@@ -10297,11 +12112,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7500,
     "category": "body",
     "frame": {
-      "x": 34,
+      "x": 0,
+      "y": 0,
       "width": 33,
-      "height": 24
+      "height": 24,
+      "offsetX": 8,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03325.png"
+    "src": "sprites/avatars/dragonbound/mb03325.png"
   },
   {
     "id": 793,
@@ -10314,11 +12132,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7500,
     "category": "head",
     "frame": {
-      "x": 27,
+      "x": 0,
+      "y": 0,
       "width": 26,
-      "height": 29
+      "height": 29,
+      "offsetX": 3,
+      "offsetY": 30
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03326.png"
+    "src": "sprites/avatars/dragonbound/mh03326.png"
   },
   {
     "id": 794,
@@ -10331,11 +12152,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10100,
     "category": "head",
     "frame": {
-      "x": 27,
-      "width": 25,
-      "height": 38
+      "x": 0,
+      "y": 0,
+      "width": 26,
+      "height": 38,
+      "offsetX": 0,
+      "offsetY": 38
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03327.png"
+    "src": "sprites/avatars/dragonbound/mh03327.png"
   },
   {
     "id": 795,
@@ -10348,11 +12172,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9400,
     "category": "body",
     "frame": {
-      "x": 28,
+      "x": 0,
+      "y": 0,
       "width": 27,
-      "height": 26
+      "height": 26,
+      "offsetX": 9,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03328.png"
+    "src": "sprites/avatars/dragonbound/mb03328.png"
   },
   {
     "id": 796,
@@ -10365,11 +12192,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "flag",
     "frame": {
-      "x": 52,
+      "x": 0,
+      "y": 0,
       "width": 51,
-      "height": 51
+      "height": 51,
+      "offsetX": 3,
+      "offsetY": 52
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03329.png"
+    "src": "sprites/avatars/dragonbound/af03329.png"
   },
   {
     "id": 797,
@@ -10382,11 +12212,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3000,
     "category": "head",
     "frame": {
-      "x": 32,
-      "width": 32,
-      "height": 35
+      "x": 0,
+      "y": 0,
+      "width": 31,
+      "height": 34,
+      "offsetX": 0,
+      "offsetY": 35
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03330.png"
+    "src": "sprites/avatars/dragonbound/mh03330.png"
   },
   {
     "id": 798,
@@ -10399,11 +12232,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3300,
     "category": "body",
     "frame": {
-      "x": 28,
+      "x": 0,
+      "y": 0,
       "width": 27,
-      "height": 27
+      "height": 27,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03331.png"
+    "src": "sprites/avatars/dragonbound/mb03331.png"
   },
   {
     "id": 799,
@@ -10416,11 +12252,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6800,
     "category": "body",
     "frame": {
-      "x": 27,
+      "x": 0,
+      "y": 0,
       "width": 26,
-      "height": 25
+      "height": 25,
+      "offsetX": 10,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03332.png"
+    "src": "sprites/avatars/dragonbound/mb03332.png"
   },
   {
     "id": 800,
@@ -10433,11 +12272,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6400,
     "category": "head",
     "frame": {
-      "x": 40,
-      "width": 36,
-      "height": 52
+      "x": 0,
+      "y": 0,
+      "width": 39,
+      "height": 53,
+      "offsetX": 3,
+      "offsetY": 24
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03333.png"
+    "src": "sprites/avatars/dragonbound/mh03333.png"
   },
   {
     "id": 801,
@@ -10450,11 +12292,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7500,
     "category": "glasses",
     "frame": {
-      "x": 50,
-      "width": 62,
-      "height": 47
+      "x": 0,
+      "y": 0,
+      "width": 49,
+      "height": 62,
+      "offsetX": 31,
+      "offsetY": 40
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03334.png"
+    "src": "sprites/avatars/dragonbound/ag03334.png"
   },
   {
     "id": 802,
@@ -10467,11 +12312,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4500,
     "category": "glasses",
     "frame": {
-      "x": 28,
-      "width": 24,
-      "height": 54
+      "x": 0,
+      "y": 0,
+      "width": 27,
+      "height": 54,
+      "offsetX": 25,
+      "offsetY": 50
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03335.png"
+    "src": "sprites/avatars/dragonbound/ag03335.png"
   },
   {
     "id": 803,
@@ -10484,11 +12332,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8300,
     "category": "glasses",
     "frame": {
-      "x": 54,
+      "x": 0,
+      "y": 0,
       "width": 53,
-      "height": 61
+      "height": 60,
+      "offsetX": 6,
+      "offsetY": 52
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03336.png"
+    "src": "sprites/avatars/dragonbound/ag03336.png"
   },
   {
     "id": 804,
@@ -10501,11 +12352,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7500,
     "category": "body",
     "frame": {
-      "x": 34,
+      "x": 0,
+      "y": 0,
       "width": 33,
-      "height": 24
+      "height": 24,
+      "offsetX": 8,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03337.png"
+    "src": "sprites/avatars/dragonbound/fb03337.png"
   },
   {
     "id": 805,
@@ -10518,11 +12372,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7500,
     "category": "head",
     "frame": {
-      "x": 28,
-      "width": 28,
-      "height": 43
+      "x": 0,
+      "y": 0,
+      "width": 27,
+      "height": 43,
+      "offsetX": 3,
+      "offsetY": 33
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03338.png"
+    "src": "sprites/avatars/dragonbound/fh03338.png"
   },
   {
     "id": 806,
@@ -10535,11 +12392,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6800,
     "category": "head",
     "frame": {
-      "x": 30,
-      "width": 36,
-      "height": 40
+      "x": 0,
+      "y": 0,
+      "width": 29,
+      "height": 39,
+      "offsetX": 3,
+      "offsetY": 25
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03339.png"
+    "src": "sprites/avatars/dragonbound/fh03339.png"
   },
   {
     "id": 807,
@@ -10552,11 +12412,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6400,
     "category": "body",
     "frame": {
-      "x": 26,
+      "x": 0,
+      "y": 0,
       "width": 25,
-      "height": 25
+      "height": 25,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03340.png"
+    "src": "sprites/avatars/dragonbound/fb03340.png"
   },
   {
     "id": 808,
@@ -10569,11 +12432,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 6000,
     "category": "glasses",
     "frame": {
-      "x": 65,
+      "x": 0,
+      "y": 0,
       "width": 64,
-      "height": 40
+      "height": 40,
+      "offsetX": 48,
+      "offsetY": 58
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03341.png"
+    "src": "sprites/avatars/dragonbound/ag03341.png"
   },
   {
     "id": 809,
@@ -10586,11 +12452,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 16000,
     "category": "glasses",
     "frame": {
-      "x": 57,
+      "x": 0,
+      "y": 0,
       "width": 56,
-      "height": 49
+      "height": 49,
+      "offsetX": 35,
+      "offsetY": 64
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03342.png"
+    "src": "sprites/avatars/dragonbound/ag03342.png"
   },
   {
     "id": 810,
@@ -10603,11 +12472,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "flag",
     "frame": {
-      "x": 40,
-      "width": 38,
-      "height": 44
+      "x": 0,
+      "y": 0,
+      "width": 39,
+      "height": 41,
+      "offsetX": -13,
+      "offsetY": 61
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03343.png"
+    "src": "sprites/avatars/dragonbound/af03343.png"
   },
   {
     "id": 811,
@@ -10620,11 +12492,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "flag",
     "frame": {
-      "x": 47,
+      "x": 0,
+      "y": 0,
       "width": 46,
-      "height": 46
+      "height": 46,
+      "offsetX": -4,
+      "offsetY": 52
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03344.png"
+    "src": "sprites/avatars/dragonbound/af03344.png"
   },
   {
     "id": 812,
@@ -10637,11 +12512,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "glasses",
     "frame": {
-      "x": 90,
+      "x": 0,
+      "y": 0,
       "width": 89,
-      "height": 109
+      "height": 109,
+      "offsetX": 35,
+      "offsetY": 90
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03345.png"
+    "src": "sprites/avatars/dragonbound/ag03345.png"
   },
   {
     "id": 813,
@@ -10654,11 +12532,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4100,
     "category": "flag",
     "frame": {
-      "x": 25,
+      "x": 0,
+      "y": 0,
       "width": 24,
-      "height": 50
+      "height": 50,
+      "offsetX": -17,
+      "offsetY": 62
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03346.png"
+    "src": "sprites/avatars/dragonbound/af03346.png"
   },
   {
     "id": 815,
@@ -10671,11 +12552,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 16000,
     "category": "glasses",
     "frame": {
-      "x": 61,
-      "width": 76,
-      "height": 85
+      "x": 0,
+      "y": 0,
+      "width": 60,
+      "height": 84,
+      "offsetX": -33,
+      "offsetY": 64
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03348.png"
+    "src": "sprites/avatars/dragonbound/ag03348.png"
   },
   {
     "id": 816,
@@ -10688,11 +12572,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4000,
     "category": "head",
     "frame": {
-      "x": 45,
+      "x": 0,
+      "y": 0,
       "width": 44,
-      "height": 35
+      "height": 35,
+      "offsetX": 5,
+      "offsetY": 36
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03349.png"
+    "src": "sprites/avatars/dragonbound/fh03349.png"
   },
   {
     "id": 817,
@@ -10705,11 +12592,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8000,
     "category": "body",
     "frame": {
-      "x": 39,
+      "x": 0,
+      "y": 0,
       "width": 38,
-      "height": 37
+      "height": 37,
+      "offsetX": 14,
+      "offsetY": 14
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03350.png"
+    "src": "sprites/avatars/dragonbound/fb03350.png"
   },
   {
     "id": 818,
@@ -10722,11 +12612,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 11000,
     "category": "head",
     "frame": {
-      "x": 40,
+      "x": 0,
+      "y": 0,
       "width": 39,
-      "height": 30
+      "height": 30,
+      "offsetX": 7,
+      "offsetY": 30
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03351.png"
+    "src": "sprites/avatars/dragonbound/mh03351.png"
   },
   {
     "id": 819,
@@ -10739,11 +12632,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8000,
     "category": "body",
     "frame": {
-      "x": 40,
+      "x": 0,
+      "y": 0,
       "width": 39,
-      "height": 30
+      "height": 30,
+      "offsetX": 16,
+      "offsetY": 8
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03352.png"
+    "src": "sprites/avatars/dragonbound/mb03352.png"
   },
   {
     "id": 820,
@@ -10756,11 +12652,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "glasses",
     "frame": {
-      "x": 50,
+      "x": 0,
+      "y": 0,
       "width": 49,
-      "height": 30
+      "height": 30,
+      "offsetX": 10,
+      "offsetY": 10
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03353.png"
+    "src": "sprites/avatars/dragonbound/ag03353.png"
   },
   {
     "id": 822,
@@ -10773,11 +12672,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8000,
     "category": "head",
     "frame": {
-      "x": 45,
+      "x": 0,
+      "y": 0,
       "width": 44,
-      "height": 39
+      "height": 39,
+      "offsetX": 4,
+      "offsetY": 38
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03355.png"
+    "src": "sprites/avatars/dragonbound/mh03355.png"
   },
   {
     "id": 823,
@@ -10791,10 +12693,13 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "category": "body",
     "frame": {
       "x": 0,
+      "y": 0,
       "width": 28,
-      "height": 28
+      "height": 28,
+      "offsetX": 13,
+      "offsetY": 5
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03356.png"
+    "src": "sprites/avatars/dragonbound/mb03356.png"
   },
   {
     "id": 824,
@@ -10807,11 +12712,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8000,
     "category": "glasses",
     "frame": {
-      "x": 30,
+      "x": 0,
+      "y": 0,
       "width": 29,
-      "height": 11
+      "height": 11,
+      "offsetX": 2,
+      "offsetY": 15
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03357.png"
+    "src": "sprites/avatars/dragonbound/ag03357.png"
   },
   {
     "id": 825,
@@ -10824,11 +12732,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8000,
     "category": "flag",
     "frame": {
-      "x": 80,
+      "x": 0,
+      "y": 0,
       "width": 79,
-      "height": 55
+      "height": 55,
+      "offsetX": -16,
+      "offsetY": 50
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03358.png"
+    "src": "sprites/avatars/dragonbound/af03358.png"
   },
   {
     "id": 828,
@@ -10841,11 +12752,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2000,
     "category": "head",
     "frame": {
-      "x": 47,
+      "x": 0,
+      "y": 0,
       "width": 46,
-      "height": 70
+      "height": 70,
+      "offsetX": 6,
+      "offsetY": 40
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03361.png"
+    "src": "sprites/avatars/dragonbound/fh03361.png"
   },
   {
     "id": 829,
@@ -10859,10 +12773,13 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "category": "body",
     "frame": {
       "x": 0,
+      "y": 0,
       "width": 43,
-      "height": 35
+      "height": 35,
+      "offsetX": 23,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03362.png"
+    "src": "sprites/avatars/dragonbound/fb03362.png"
   },
   {
     "id": 830,
@@ -10875,11 +12792,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2000,
     "category": "glasses",
     "frame": {
-      "x": 47,
+      "x": 0,
+      "y": 0,
       "width": 46,
-      "height": 43
+      "height": 43,
+      "offsetX": -9,
+      "offsetY": 40
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03363.png"
+    "src": "sprites/avatars/dragonbound/ag03363.png"
   },
   {
     "id": 831,
@@ -10892,11 +12812,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2000,
     "category": "flag",
     "frame": {
-      "x": 44,
+      "x": 0,
+      "y": 0,
       "width": 43,
-      "height": 55
+      "height": 55,
+      "offsetX": -13,
+      "offsetY": 27
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03364.png"
+    "src": "sprites/avatars/dragonbound/af03364.png"
   },
   {
     "id": 832,
@@ -10909,11 +12832,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "head",
     "frame": {
-      "x": 40,
+      "x": 0,
+      "y": 0,
       "width": 39,
-      "height": 30
+      "height": 30,
+      "offsetX": 8,
+      "offsetY": 31
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03365.png"
+    "src": "sprites/avatars/dragonbound/mh03365.png"
   },
   {
     "id": 833,
@@ -10926,11 +12852,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "body",
     "frame": {
-      "x": 40,
+      "x": 0,
+      "y": 0,
       "width": 39,
-      "height": 36
+      "height": 36,
+      "offsetX": 17,
+      "offsetY": 12
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03366.png"
+    "src": "sprites/avatars/dragonbound/mb03366.png"
   },
   {
     "id": 834,
@@ -10943,11 +12872,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7500,
     "category": "head",
     "frame": {
-      "x": 40,
+      "x": 0,
+      "y": 0,
       "width": 39,
-      "height": 50
+      "height": 50,
+      "offsetX": 7,
+      "offsetY": 39
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03367.png"
+    "src": "sprites/avatars/dragonbound/fh03367.png"
   },
   {
     "id": 835,
@@ -10961,10 +12893,13 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "category": "body",
     "frame": {
       "x": 0,
+      "y": 0,
       "width": 40,
-      "height": 30
+      "height": 30,
+      "offsetX": 16,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03368.png"
+    "src": "sprites/avatars/dragonbound/fb03368.png"
   },
   {
     "id": 836,
@@ -10977,11 +12912,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9000,
     "category": "head",
     "frame": {
-      "x": 40,
+      "x": 0,
+      "y": 0,
       "width": 39,
-      "height": 40
+      "height": 40,
+      "offsetX": 8,
+      "offsetY": 33
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03369.png"
+    "src": "sprites/avatars/dragonbound/mh03369.png"
   },
   {
     "id": 837,
@@ -10994,11 +12932,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9000,
     "category": "body",
     "frame": {
-      "x": 40,
+      "x": 0,
+      "y": 0,
       "width": 39,
-      "height": 40
+      "height": 40,
+      "offsetX": 15,
+      "offsetY": 11
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03370.png"
+    "src": "sprites/avatars/dragonbound/mb03370.png"
   },
   {
     "id": 838,
@@ -11011,11 +12952,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9000,
     "category": "glasses",
     "frame": {
-      "x": 40,
+      "x": 0,
+      "y": 0,
       "width": 39,
-      "height": 40
+      "height": 40,
+      "offsetX": 8,
+      "offsetY": 33
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03371.png"
+    "src": "sprites/avatars/dragonbound/ag03371.png"
   },
   {
     "id": 839,
@@ -11028,11 +12972,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9000,
     "category": "flag",
     "frame": {
-      "x": 30,
+      "x": 0,
+      "y": 0,
       "width": 29,
-      "height": 137
+      "height": 137,
+      "offsetX": 26,
+      "offsetY": 105
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03372.png"
+    "src": "sprites/avatars/dragonbound/af03372.png"
   },
   {
     "id": 840,
@@ -11045,11 +12992,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "glasses",
     "frame": {
-      "x": 68,
+      "x": 0,
+      "y": 0,
       "width": 67,
-      "height": 78
+      "height": 78,
+      "offsetX": 5,
+      "offsetY": 53
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mg03373.png"
+    "src": "sprites/avatars/dragonbound/mg03373.png"
   },
   {
     "id": 841,
@@ -11062,11 +13012,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "body",
     "frame": {
-      "x": 67,
-      "width": 65,
-      "height": 70
+      "x": 0,
+      "y": 0,
+      "width": 66,
+      "height": 70,
+      "offsetX": 8,
+      "offsetY": 49
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03374.png"
+    "src": "sprites/avatars/dragonbound/mb03374.png"
   },
   {
     "id": 842,
@@ -11079,11 +13032,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "head",
     "frame": {
-      "x": 35,
-      "width": 33,
-      "height": 36
+      "x": 0,
+      "y": 0,
+      "width": 34,
+      "height": 36,
+      "offsetX": 3,
+      "offsetY": 33
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03375.png"
+    "src": "sprites/avatars/dragonbound/mh03375.png"
   },
   {
     "id": 843,
@@ -11096,11 +13052,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "glasses",
     "frame": {
-      "x": 59,
+      "x": 0,
+      "y": 0,
       "width": 58,
-      "height": 61
+      "height": 61,
+      "offsetX": 20,
+      "offsetY": 38
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fg03376.png"
+    "src": "sprites/avatars/dragonbound/fg03376.png"
   },
   {
     "id": 844,
@@ -11113,11 +13072,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "body",
     "frame": {
-      "x": 66,
+      "x": 0,
+      "y": 0,
       "width": 65,
-      "height": 47
+      "height": 47,
+      "offsetX": 8,
+      "offsetY": 27
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03377.png"
+    "src": "sprites/avatars/dragonbound/fb03377.png"
   },
   {
     "id": 845,
@@ -11130,11 +13092,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "head",
     "frame": {
-      "x": 64,
+      "x": 0,
+      "y": 0,
       "width": 63,
-      "height": 45
+      "height": 45,
+      "offsetX": 1,
+      "offsetY": 43
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03378.png"
+    "src": "sprites/avatars/dragonbound/fh03378.png"
   },
   {
     "id": 846,
@@ -11147,11 +13112,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 5000,
     "category": "head",
     "frame": {
-      "x": 40,
+      "x": 0,
+      "y": 0,
       "width": 39,
-      "height": 40
+      "height": 40,
+      "offsetX": 5,
+      "offsetY": 33
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03379.png"
+    "src": "sprites/avatars/dragonbound/mh03379.png"
   },
   {
     "id": 847,
@@ -11164,11 +13132,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 5000,
     "category": "body",
     "frame": {
-      "x": 40,
+      "x": 0,
+      "y": 0,
       "width": 39,
-      "height": 40
+      "height": 40,
+      "offsetX": 17,
+      "offsetY": 11
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03380.png"
+    "src": "sprites/avatars/dragonbound/mb03380.png"
   },
   {
     "id": 848,
@@ -11181,11 +13152,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 5000,
     "category": "glasses",
     "frame": {
-      "x": 40,
-      "width": 49,
-      "height": 72
+      "x": 0,
+      "y": 0,
+      "width": 39,
+      "height": 72,
+      "offsetX": 25,
+      "offsetY": 40
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03381.png"
+    "src": "sprites/avatars/dragonbound/ag03381.png"
   },
   {
     "id": 849,
@@ -11198,11 +13172,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "head",
     "frame": {
-      "x": 50,
+      "x": 0,
+      "y": 0,
       "width": 49,
-      "height": 59
+      "height": 59,
+      "offsetX": 8,
+      "offsetY": 35
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03382.png"
+    "src": "sprites/avatars/dragonbound/fh03382.png"
   },
   {
     "id": 850,
@@ -11215,11 +13192,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "body",
     "frame": {
-      "x": 46,
+      "x": 0,
+      "y": 0,
       "width": 45,
-      "height": 35
+      "height": 35,
+      "offsetX": 9,
+      "offsetY": 11
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03383.png"
+    "src": "sprites/avatars/dragonbound/fb03383.png"
   },
   {
     "id": 853,
@@ -11232,11 +13212,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "glasses",
     "frame": {
-      "x": 149,
+      "x": 0,
+      "y": 0,
       "width": 148,
-      "height": 101
+      "height": 101,
+      "offsetX": 30,
+      "offsetY": 80
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03386.png"
+    "src": "sprites/avatars/dragonbound/ag03386.png"
   },
   {
     "id": 854,
@@ -11249,11 +13232,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7500,
     "category": "head",
     "frame": {
-      "x": 45,
+      "x": 0,
+      "y": 0,
       "width": 44,
-      "height": 35
+      "height": 35,
+      "offsetX": 10,
+      "offsetY": 36
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03387.png"
+    "src": "sprites/avatars/dragonbound/mh03387.png"
   },
   {
     "id": 855,
@@ -11266,11 +13252,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7500,
     "category": "body",
     "frame": {
-      "x": 39,
+      "x": 0,
+      "y": 0,
       "width": 38,
-      "height": 37
+      "height": 37,
+      "offsetX": 14,
+      "offsetY": 14
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03388.png"
+    "src": "sprites/avatars/dragonbound/mb03388.png"
   },
   {
     "id": 856,
@@ -11283,11 +13272,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7500,
     "category": "head",
     "frame": {
-      "x": 45,
+      "x": 0,
+      "y": 0,
       "width": 44,
-      "height": 45
+      "height": 45,
+      "offsetX": 12,
+      "offsetY": 36
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03389.png"
+    "src": "sprites/avatars/dragonbound/fh03389.png"
   },
   {
     "id": 857,
@@ -11300,11 +13292,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7500,
     "category": "body",
     "frame": {
-      "x": 39,
+      "x": 0,
+      "y": 0,
       "width": 38,
-      "height": 37
+      "height": 37,
+      "offsetX": 14,
+      "offsetY": 14
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03390.png"
+    "src": "sprites/avatars/dragonbound/fb03390.png"
   },
   {
     "id": 858,
@@ -11317,11 +13312,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "head",
     "frame": {
-      "x": 47,
+      "x": 0,
+      "y": 0,
       "width": 46,
-      "height": 45
+      "height": 45,
+      "offsetX": 13,
+      "offsetY": 39
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03391.png"
+    "src": "sprites/avatars/dragonbound/mh03391.png"
   },
   {
     "id": 859,
@@ -11334,11 +13332,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "body",
     "frame": {
-      "x": 56,
+      "x": 0,
+      "y": 0,
       "width": 55,
-      "height": 40
+      "height": 40,
+      "offsetX": 25,
+      "offsetY": 15
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03392.png"
+    "src": "sprites/avatars/dragonbound/mb03392.png"
   },
   {
     "id": 860,
@@ -11351,11 +13352,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "glasses",
     "frame": {
-      "x": 77,
+      "x": 0,
+      "y": 0,
       "width": 76,
-      "height": 70
+      "height": 70,
+      "offsetX": 6,
+      "offsetY": 68
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03393.png"
+    "src": "sprites/avatars/dragonbound/ag03393.png"
   },
   {
     "id": 861,
@@ -11368,11 +13372,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9500,
     "category": "glasses",
     "frame": {
-      "x": 77,
+      "x": 0,
+      "y": 0,
       "width": 76,
-      "height": 70
+      "height": 70,
+      "offsetX": 6,
+      "offsetY": 68
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03394.png"
+    "src": "sprites/avatars/dragonbound/ag03394.png"
   },
   {
     "id": 862,
@@ -11385,11 +13392,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 16000,
     "category": "glasses",
     "frame": {
-      "x": 77,
+      "x": 0,
+      "y": 0,
       "width": 76,
-      "height": 70
+      "height": 70,
+      "offsetX": 6,
+      "offsetY": 68
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03395.png"
+    "src": "sprites/avatars/dragonbound/ag03395.png"
   },
   {
     "id": 863,
@@ -11402,11 +13412,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 16000,
     "category": "glasses",
     "frame": {
-      "x": 77,
+      "x": 0,
+      "y": 0,
       "width": 76,
-      "height": 70
+      "height": 70,
+      "offsetX": 6,
+      "offsetY": 68
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mg03396.png"
+    "src": "sprites/avatars/dragonbound/mg03396.png"
   },
   {
     "id": 864,
@@ -11419,11 +13432,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 16000,
     "category": "glasses",
     "frame": {
-      "x": 77,
+      "x": 0,
+      "y": 0,
       "width": 76,
-      "height": 70
+      "height": 70,
+      "offsetX": 6,
+      "offsetY": 68
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fg03397.png"
+    "src": "sprites/avatars/dragonbound/fg03397.png"
   },
   {
     "id": 865,
@@ -11436,11 +13452,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 16000,
     "category": "glasses",
     "frame": {
-      "x": 77,
+      "x": 0,
+      "y": 0,
       "width": 76,
-      "height": 70
+      "height": 70,
+      "offsetX": 6,
+      "offsetY": 68
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03398.png"
+    "src": "sprites/avatars/dragonbound/ag03398.png"
   },
   {
     "id": 866,
@@ -11453,11 +13472,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "flag",
     "frame": {
-      "x": 64,
-      "width": 84,
-      "height": 93
+      "x": 0,
+      "y": 0,
+      "width": 63,
+      "height": 44,
+      "offsetX": 31,
+      "offsetY": 22
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03399.png"
+    "src": "sprites/avatars/dragonbound/af03399.png"
   },
   {
     "id": 867,
@@ -11470,11 +13492,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 13000,
     "category": "body",
     "frame": {
-      "x": 74,
+      "x": 0,
+      "y": 0,
       "width": 73,
-      "height": 70
+      "height": 70,
+      "offsetX": 11,
+      "offsetY": 46
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03400.png"
+    "src": "sprites/avatars/dragonbound/mb03400.png"
   },
   {
     "id": 868,
@@ -11487,11 +13512,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "head",
     "frame": {
-      "x": 29,
-      "width": 31,
-      "height": 37
+      "x": 0,
+      "y": 0,
+      "width": 28,
+      "height": 37,
+      "offsetX": 3,
+      "offsetY": 38
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03401.png"
+    "src": "sprites/avatars/dragonbound/mh03401.png"
   },
   {
     "id": 869,
@@ -11504,11 +13532,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7000,
     "category": "flag",
     "frame": {
-      "x": 80,
+      "x": 0,
+      "y": 0,
       "width": 79,
-      "height": 67
+      "height": 67,
+      "offsetX": 31,
+      "offsetY": 57
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03402.png"
+    "src": "sprites/avatars/dragonbound/af03402.png"
   },
   {
     "id": 870,
@@ -11521,11 +13552,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "head",
     "frame": {
-      "x": 26,
+      "x": 0,
+      "y": 0,
       "width": 25,
-      "height": 39
+      "height": 39,
+      "offsetX": -1,
+      "offsetY": 23
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03403.png"
+    "src": "sprites/avatars/dragonbound/fh03403.png"
   },
   {
     "id": 871,
@@ -11538,11 +13572,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 13000,
     "category": "body",
     "frame": {
-      "x": 58,
-      "width": 56,
-      "height": 40
+      "x": 0,
+      "y": 0,
+      "width": 57,
+      "height": 39,
+      "offsetX": 8,
+      "offsetY": 20
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03404.png"
+    "src": "sprites/avatars/dragonbound/fb03404.png"
   },
   {
     "id": 872,
@@ -11555,11 +13592,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "flag",
     "frame": {
-      "x": 111,
+      "x": 0,
+      "y": 0,
       "width": 110,
-      "height": 77
+      "height": 78,
+      "offsetX": 10,
+      "offsetY": 60
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03405.png"
+    "src": "sprites/avatars/dragonbound/af03405.png"
   },
   {
     "id": 873,
@@ -11572,11 +13612,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "flag",
     "frame": {
-      "x": 111,
+      "x": 0,
+      "y": 0,
       "width": 110,
-      "height": 98
+      "height": 98,
+      "offsetX": 27,
+      "offsetY": 65
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03406.png"
+    "src": "sprites/avatars/dragonbound/af03406.png"
   },
   {
     "id": 874,
@@ -11589,11 +13632,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "flag",
     "frame": {
-      "x": 111,
+      "x": 0,
+      "y": 0,
       "width": 110,
-      "height": 98
+      "height": 98,
+      "offsetX": 27,
+      "offsetY": 65
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03407.png"
+    "src": "sprites/avatars/dragonbound/af03407.png"
   },
   {
     "id": 876,
@@ -11606,11 +13652,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "head",
     "frame": {
-      "x": 35,
+      "x": 0,
+      "y": 0,
       "width": 34,
-      "height": 35
+      "height": 35,
+      "offsetX": 6,
+      "offsetY": 34
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03409.png"
+    "src": "sprites/avatars/dragonbound/mh03409.png"
   },
   {
     "id": 877,
@@ -11623,11 +13672,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "head",
     "frame": {
-      "x": 35,
+      "x": 0,
+      "y": 0,
       "width": 34,
-      "height": 35
+      "height": 35,
+      "offsetX": 6,
+      "offsetY": 34
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03410.png"
+    "src": "sprites/avatars/dragonbound/fh03410.png"
   },
   {
     "id": 878,
@@ -11640,11 +13692,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "body",
     "frame": {
-      "x": 33,
+      "x": 0,
+      "y": 0,
       "width": 32,
-      "height": 33
+      "height": 33,
+      "offsetX": 11,
+      "offsetY": 9
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ab03411.png"
+    "src": "sprites/avatars/dragonbound/ab03411.png"
   },
   {
     "id": 879,
@@ -11657,11 +13712,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "glasses",
     "frame": {
-      "x": 90,
+      "x": 0,
+      "y": 0,
       "width": 89,
-      "height": 90
+      "height": 90,
+      "offsetX": 40,
+      "offsetY": 53
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03412.png"
+    "src": "sprites/avatars/dragonbound/ag03412.png"
   },
   {
     "id": 880,
@@ -11674,11 +13732,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "flag",
     "frame": {
-      "x": 42,
+      "x": 0,
+      "y": 0,
       "width": 41,
-      "height": 42
+      "height": 42,
+      "offsetX": -15,
+      "offsetY": 37
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03413.png"
+    "src": "sprites/avatars/dragonbound/af03413.png"
   },
   {
     "id": 881,
@@ -11691,11 +13752,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "flag",
     "frame": {
-      "x": 42,
+      "x": 0,
+      "y": 0,
       "width": 41,
-      "height": 42
+      "height": 42,
+      "offsetX": -15,
+      "offsetY": 37
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03414.png"
+    "src": "sprites/avatars/dragonbound/af03414.png"
   },
   {
     "id": 882,
@@ -11708,11 +13772,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "head",
     "frame": {
-      "x": 37,
+      "x": 0,
+      "y": 0,
       "width": 36,
-      "height": 35
+      "height": 35,
+      "offsetX": 8,
+      "offsetY": 33
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03415.png"
+    "src": "sprites/avatars/dragonbound/mh03415.png"
   },
   {
     "id": 883,
@@ -11725,11 +13792,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "body",
     "frame": {
-      "x": 42,
+      "x": 0,
+      "y": 0,
       "width": 41,
-      "height": 32
+      "height": 32,
+      "offsetX": 10,
+      "offsetY": 10
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03416.png"
+    "src": "sprites/avatars/dragonbound/mb03416.png"
   },
   {
     "id": 884,
@@ -11742,11 +13812,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "flag",
     "frame": {
-      "x": 65,
+      "x": 0,
+      "y": 0,
       "width": 64,
-      "height": 70
+      "height": 70,
+      "offsetX": 14,
+      "offsetY": 35
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03417.png"
+    "src": "sprites/avatars/dragonbound/af03417.png"
   },
   {
     "id": 888,
@@ -11759,11 +13832,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "head",
     "frame": {
-      "x": 50,
+      "x": 0,
+      "y": 0,
       "width": 49,
-      "height": 46
+      "height": 46,
+      "offsetX": 22,
+      "offsetY": 46
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03421.png"
+    "src": "sprites/avatars/dragonbound/mh03421.png"
   },
   {
     "id": 889,
@@ -11776,11 +13852,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "body",
     "frame": {
-      "x": 44,
+      "x": 0,
+      "y": 0,
       "width": 43,
-      "height": 47
+      "height": 47,
+      "offsetX": 12,
+      "offsetY": 13
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03422.png"
+    "src": "sprites/avatars/dragonbound/mb03422.png"
   },
   {
     "id": 890,
@@ -11793,11 +13872,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "glasses",
     "frame": {
-      "x": 65,
+      "x": 0,
+      "y": 0,
       "width": 64,
-      "height": 81
+      "height": 81,
+      "offsetX": 24,
+      "offsetY": 46
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03423.png"
+    "src": "sprites/avatars/dragonbound/ag03423.png"
   },
   {
     "id": 891,
@@ -11810,11 +13892,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 10000,
     "category": "flag",
     "frame": {
-      "x": 85,
+      "x": 0,
+      "y": 0,
       "width": 84,
-      "height": 80
+      "height": 80,
+      "offsetX": 3,
+      "offsetY": 63
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03424.png"
+    "src": "sprites/avatars/dragonbound/af03424.png"
   },
   {
     "id": 896,
@@ -11827,11 +13912,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "head",
     "frame": {
-      "x": 47,
+      "x": 0,
+      "y": 0,
       "width": 46,
-      "height": 48
+      "height": 48,
+      "offsetX": 11,
+      "offsetY": 46
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03426.png"
+    "src": "sprites/avatars/dragonbound/mh03426.png"
   },
   {
     "id": 897,
@@ -11844,11 +13932,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "body",
     "frame": {
-      "x": 26,
+      "x": 0,
+      "y": 0,
       "width": 25,
-      "height": 29
+      "height": 29,
+      "offsetX": 9,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03427.png"
+    "src": "sprites/avatars/dragonbound/mb03427.png"
   },
   {
     "id": 898,
@@ -11861,11 +13952,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "head",
     "frame": {
-      "x": 45,
+      "x": 0,
+      "y": 0,
       "width": 44,
-      "height": 49
+      "height": 49,
+      "offsetX": 8,
+      "offsetY": 47
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03428.png"
+    "src": "sprites/avatars/dragonbound/mh03428.png"
   },
   {
     "id": 899,
@@ -11878,11 +13972,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "body",
     "frame": {
-      "x": 26,
+      "x": 0,
+      "y": 0,
       "width": 25,
-      "height": 28
+      "height": 28,
+      "offsetX": 9,
+      "offsetY": 8
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03429.png"
+    "src": "sprites/avatars/dragonbound/mb03429.png"
   },
   {
     "id": 900,
@@ -11895,11 +13992,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9000,
     "category": "glasses",
     "frame": {
-      "x": 80,
+      "x": 0,
+      "y": 0,
       "width": 79,
-      "height": 94
+      "height": 94,
+      "offsetX": 27,
+      "offsetY": 68
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag02430.png"
+    "src": "sprites/avatars/dragonbound/ag02430.png"
   },
   {
     "id": 901,
@@ -11912,11 +14012,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9000,
     "category": "flag",
     "frame": {
-      "x": 80,
+      "x": 0,
+      "y": 0,
       "width": 79,
-      "height": 94
+      "height": 94,
+      "offsetX": 27,
+      "offsetY": 68
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af02431.png"
+    "src": "sprites/avatars/dragonbound/af02431.png"
   },
   {
     "id": 902,
@@ -11929,11 +14032,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "head",
     "frame": {
-      "x": 34,
+      "x": 0,
+      "y": 0,
       "width": 33,
-      "height": 42
+      "height": 42,
+      "offsetX": 6,
+      "offsetY": 35
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03432.png"
+    "src": "sprites/avatars/dragonbound/fh03432.png"
   },
   {
     "id": 903,
@@ -11946,11 +14052,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "body",
     "frame": {
-      "x": 28,
+      "x": 0,
+      "y": 0,
       "width": 27,
-      "height": 28
+      "height": 28,
+      "offsetX": 10,
+      "offsetY": 8
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03433.png"
+    "src": "sprites/avatars/dragonbound/fb03433.png"
   },
   {
     "id": 904,
@@ -11963,11 +14072,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "head",
     "frame": {
-      "x": 32,
+      "x": 0,
+      "y": 0,
       "width": 31,
-      "height": 35
+      "height": 35,
+      "offsetX": 5,
+      "offsetY": 29
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03434.png"
+    "src": "sprites/avatars/dragonbound/fh03434.png"
   },
   {
     "id": 905,
@@ -11980,11 +14092,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "body",
     "frame": {
-      "x": 24,
+      "x": 0,
+      "y": 0,
       "width": 23,
-      "height": 29
+      "height": 29,
+      "offsetX": 9,
+      "offsetY": 8
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03435.png"
+    "src": "sprites/avatars/dragonbound/fb03435.png"
   },
   {
     "id": 906,
@@ -11997,11 +14112,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "head",
     "frame": {
-      "x": 63,
+      "x": 0,
+      "y": 0,
       "width": 62,
-      "height": 59
+      "height": 59,
+      "offsetX": 12,
+      "offsetY": 46
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03436.png"
+    "src": "sprites/avatars/dragonbound/mh03436.png"
   },
   {
     "id": 907,
@@ -12014,11 +14132,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "body",
     "frame": {
-      "x": 29,
+      "x": 0,
+      "y": 0,
       "width": 28,
-      "height": 30
+      "height": 30,
+      "offsetX": 8,
+      "offsetY": 9
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03437.png"
+    "src": "sprites/avatars/dragonbound/mb03437.png"
   },
   {
     "id": 908,
@@ -12031,11 +14152,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "head",
     "frame": {
-      "x": 54,
+      "x": 0,
+      "y": 0,
       "width": 53,
-      "height": 53
+      "height": 53,
+      "offsetX": 13,
+      "offsetY": 36
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03438.png"
+    "src": "sprites/avatars/dragonbound/fh03438.png"
   },
   {
     "id": 909,
@@ -12048,11 +14172,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "body",
     "frame": {
-      "x": 34,
+      "x": 0,
+      "y": 0,
       "width": 33,
-      "height": 32
+      "height": 32,
+      "offsetX": 10,
+      "offsetY": 8
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03439.png"
+    "src": "sprites/avatars/dragonbound/fb03439.png"
   },
   {
     "id": 911,
@@ -12065,11 +14192,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8000,
     "category": "head",
     "frame": {
-      "x": 29,
+      "x": 0,
+      "y": 0,
       "width": 28,
-      "height": 41
+      "height": 41,
+      "offsetX": 5,
+      "offsetY": 39
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03441.png"
+    "src": "sprites/avatars/dragonbound/mh03441.png"
   },
   {
     "id": 912,
@@ -12082,11 +14212,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8000,
     "category": "body",
     "frame": {
-      "x": 34,
+      "x": 0,
+      "y": 0,
       "width": 33,
-      "height": 30
+      "height": 30,
+      "offsetX": 14,
+      "offsetY": 8
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03442.png"
+    "src": "sprites/avatars/dragonbound/mb03442.png"
   },
   {
     "id": 913,
@@ -12099,11 +14232,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8000,
     "category": "glasses",
     "frame": {
-      "x": 40,
+      "x": 0,
+      "y": 0,
       "width": 39,
-      "height": 40
+      "height": 40,
+      "offsetX": 35,
+      "offsetY": 31
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03443.png"
+    "src": "sprites/avatars/dragonbound/ag03443.png"
   },
   {
     "id": 914,
@@ -12116,11 +14252,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 12000,
     "category": "flag",
     "frame": {
-      "x": 41,
+      "x": 0,
+      "y": 0,
       "width": 40,
-      "height": 41
+      "height": 41,
+      "offsetX": -8,
+      "offsetY": 30
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03444.png"
+    "src": "sprites/avatars/dragonbound/af03444.png"
   },
   {
     "id": 916,
@@ -12133,11 +14272,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3000,
     "category": "head",
     "frame": {
-      "x": 40,
+      "x": 0,
+      "y": 0,
       "width": 39,
-      "height": 50
+      "height": 50,
+      "offsetX": 7,
+      "offsetY": 39
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03446.png"
+    "src": "sprites/avatars/dragonbound/fh03446.png"
   },
   {
     "id": 917,
@@ -12151,10 +14293,13 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "category": "body",
     "frame": {
       "x": 0,
+      "y": 0,
       "width": 40,
-      "height": 30
+      "height": 30,
+      "offsetX": 17,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03447.png"
+    "src": "sprites/avatars/dragonbound/fb03447.png"
   },
   {
     "id": 918,
@@ -12167,11 +14312,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 7000,
     "category": "flag",
     "frame": {
-      "x": 100,
+      "x": 0,
+      "y": 0,
       "width": 99,
-      "height": 80
+      "height": 80,
+      "offsetX": 10,
+      "offsetY": 40
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03448.png"
+    "src": "sprites/avatars/dragonbound/af03448.png"
   },
   {
     "id": 923,
@@ -12184,11 +14332,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 13000,
     "category": "head",
     "frame": {
-      "x": 63,
-      "width": 52,
-      "height": 44
+      "x": 0,
+      "y": 0,
+      "width": 62,
+      "height": 43,
+      "offsetX": 9,
+      "offsetY": 37
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ah03453.png"
+    "src": "sprites/avatars/dragonbound/ah03453.png"
   },
   {
     "id": 924,
@@ -12201,11 +14352,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 13000,
     "category": "body",
     "frame": {
-      "x": 49,
-      "width": 47,
-      "height": 44
+      "x": 0,
+      "y": 0,
+      "width": 48,
+      "height": 44,
+      "offsetX": 12,
+      "offsetY": 12
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ab03454.png"
+    "src": "sprites/avatars/dragonbound/ab03454.png"
   },
   {
     "id": 925,
@@ -12218,11 +14372,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "flag",
     "frame": {
-      "x": 83,
+      "x": 0,
+      "y": 0,
       "width": 82,
-      "height": 83
+      "height": 83,
+      "offsetX": 36,
+      "offsetY": 51
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03455.png"
+    "src": "sprites/avatars/dragonbound/af03455.png"
   },
   {
     "id": 926,
@@ -12235,11 +14392,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 5000,
     "category": "head",
     "frame": {
-      "x": 43,
-      "width": 37,
-      "height": 30
+      "x": 0,
+      "y": 0,
+      "width": 42,
+      "height": 30,
+      "offsetX": 9,
+      "offsetY": 30
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03456.png"
+    "src": "sprites/avatars/dragonbound/mh03456.png"
   },
   {
     "id": 927,
@@ -12252,11 +14412,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 5000,
     "category": "body",
     "frame": {
-      "x": 36,
+      "x": 0,
+      "y": 0,
       "width": 35,
-      "height": 32
+      "height": 32,
+      "offsetX": 18,
+      "offsetY": 11
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03457.png"
+    "src": "sprites/avatars/dragonbound/mb03457.png"
   },
   {
     "id": 928,
@@ -12269,11 +14432,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 5000,
     "category": "head",
     "frame": {
-      "x": 31,
+      "x": 0,
+      "y": 0,
       "width": 30,
-      "height": 30
+      "height": 30,
+      "offsetX": -3,
+      "offsetY": 31
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03458.png"
+    "src": "sprites/avatars/dragonbound/mh03458.png"
   },
   {
     "id": 929,
@@ -12286,11 +14452,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 5000,
     "category": "body",
     "frame": {
-      "x": 37,
+      "x": 0,
+      "y": 0,
       "width": 36,
-      "height": 32
+      "height": 34,
+      "offsetX": 12,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03459.png"
+    "src": "sprites/avatars/dragonbound/mb03459.png"
   },
   {
     "id": 930,
@@ -12303,11 +14472,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3000,
     "category": "head",
     "frame": {
-      "x": 43,
-      "width": 43,
-      "height": 43
+      "x": 0,
+      "y": 0,
+      "width": 42,
+      "height": 43,
+      "offsetX": 6,
+      "offsetY": 41
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03460.png"
+    "src": "sprites/avatars/dragonbound/mh03460.png"
   },
   {
     "id": 931,
@@ -12320,11 +14492,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3000,
     "category": "body",
     "frame": {
-      "x": 52,
+      "x": 0,
+      "y": 0,
       "width": 51,
-      "height": 34
+      "height": 34,
+      "offsetX": 14,
+      "offsetY": 9
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03461.png"
+    "src": "sprites/avatars/dragonbound/mb03461.png"
   },
   {
     "id": 932,
@@ -12337,11 +14512,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4000,
     "category": "body",
     "frame": {
-      "x": 75,
+      "x": 0,
+      "y": 0,
       "width": 74,
-      "height": 39
+      "height": 39,
+      "offsetX": 36,
+      "offsetY": 13
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03462.png"
+    "src": "sprites/avatars/dragonbound/mb03462.png"
   },
   {
     "id": 933,
@@ -12354,11 +14532,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4000,
     "category": "head",
     "frame": {
-      "x": 43,
-      "width": 34,
-      "height": 31
+      "x": 0,
+      "y": 0,
+      "width": 42,
+      "height": 30,
+      "offsetX": 2,
+      "offsetY": 27
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03463.png"
+    "src": "sprites/avatars/dragonbound/mh03463.png"
   },
   {
     "id": 934,
@@ -12371,11 +14552,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 4000,
     "category": "flag",
     "frame": {
-      "x": 45,
+      "x": 0,
+      "y": 0,
       "width": 44,
-      "height": 36
+      "height": 27,
+      "offsetX": -10,
+      "offsetY": 13
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03464.png"
+    "src": "sprites/avatars/dragonbound/af03464.png"
   },
   {
     "id": 935,
@@ -12388,11 +14572,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "flag",
     "frame": {
-      "x": 65,
+      "x": 0,
+      "y": 0,
       "width": 64,
-      "height": 58
+      "height": 58,
+      "offsetX": 12,
+      "offsetY": 64
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03465.png"
+    "src": "sprites/avatars/dragonbound/af03465.png"
   },
   {
     "id": 936,
@@ -12405,11 +14592,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3000,
     "category": "head",
     "frame": {
-      "x": 27,
-      "width": 29,
-      "height": 31
+      "x": 0,
+      "y": 0,
+      "width": 26,
+      "height": 31,
+      "offsetX": 1,
+      "offsetY": 29
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03466.png"
+    "src": "sprites/avatars/dragonbound/fh03466.png"
   },
   {
     "id": 937,
@@ -12422,11 +14612,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3000,
     "category": "body",
     "frame": {
-      "x": 30,
+      "x": 0,
+      "y": 0,
       "width": 29,
-      "height": 24
+      "height": 24,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03467.png"
+    "src": "sprites/avatars/dragonbound/fb03467.png"
   },
   {
     "id": 938,
@@ -12439,11 +14632,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "flag",
     "frame": {
-      "x": 103,
-      "width": 101,
-      "height": 61
+      "x": 0,
+      "y": 0,
+      "width": 102,
+      "height": 61,
+      "offsetX": 54,
+      "offsetY": 53
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03468.png"
+    "src": "sprites/avatars/dragonbound/af03468.png"
   },
   {
     "id": 940,
@@ -12456,11 +14652,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3000,
     "category": "head",
     "frame": {
-      "x": 27,
+      "x": 0,
+      "y": 0,
       "width": 26,
-      "height": 40
+      "height": 40,
+      "offsetX": 2,
+      "offsetY": 31
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03470.png"
+    "src": "sprites/avatars/dragonbound/fh03470.png"
   },
   {
     "id": 941,
@@ -12473,11 +14672,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 3000,
     "category": "body",
     "frame": {
-      "x": 40,
+      "x": 0,
+      "y": 0,
       "width": 39,
-      "height": 30
+      "height": 30,
+      "offsetX": 9,
+      "offsetY": 7
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03471.png"
+    "src": "sprites/avatars/dragonbound/fb03471.png"
   },
   {
     "id": 942,
@@ -12490,11 +14692,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 9000,
     "category": "flag",
     "frame": {
-      "x": 65,
-      "width": 63,
-      "height": 64
+      "x": 0,
+      "y": 0,
+      "width": 64,
+      "height": 62,
+      "offsetX": 5,
+      "offsetY": 57
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03472.png"
+    "src": "sprites/avatars/dragonbound/af03472.png"
   },
   {
     "id": 943,
@@ -12507,11 +14712,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 2500,
     "category": "glasses",
     "frame": {
-      "x": 57,
-      "width": 55,
-      "height": 57
+      "x": 0,
+      "y": 0,
+      "width": 56,
+      "height": 56,
+      "offsetX": 31,
+      "offsetY": 33
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03473.png"
+    "src": "sprites/avatars/dragonbound/ag03473.png"
   },
   {
     "id": 946,
@@ -12524,11 +14732,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 8000,
     "category": "flag",
     "frame": {
-      "x": 81,
-      "width": 82,
-      "height": 43
+      "x": 0,
+      "y": 0,
+      "width": 80,
+      "height": 41,
+      "offsetX": 38,
+      "offsetY": 54
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af02476.png"
+    "src": "sprites/avatars/dragonbound/af02476.png"
   },
   {
     "id": 947,
@@ -12541,11 +14752,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 5000,
     "category": "glasses",
     "frame": {
-      "x": 28,
-      "width": 29,
-      "height": 38
+      "x": 0,
+      "y": 0,
+      "width": 27,
+      "height": 35,
+      "offsetX": 37,
+      "offsetY": 34
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03477.png"
+    "src": "sprites/avatars/dragonbound/ag03477.png"
   },
   {
     "id": 948,
@@ -12558,11 +14772,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "head",
     "frame": {
-      "x": 37,
-      "width": 37,
-      "height": 28
+      "x": 0,
+      "y": 0,
+      "width": 36,
+      "height": 28,
+      "offsetX": 6,
+      "offsetY": 29
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03478.png"
+    "src": "sprites/avatars/dragonbound/mh03478.png"
   },
   {
     "id": 949,
@@ -12575,11 +14792,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "body",
     "frame": {
-      "x": 48,
-      "width": 35,
-      "height": 26
+      "x": 0,
+      "y": 0,
+      "width": 47,
+      "height": 31,
+      "offsetX": 15,
+      "offsetY": 12
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03479.png"
+    "src": "sprites/avatars/dragonbound/mb03479.png"
   },
   {
     "id": 950,
@@ -12592,11 +14812,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 5000,
     "category": "glasses",
     "frame": {
-      "x": 50,
+      "x": 0,
+      "y": 0,
       "width": 49,
-      "height": 50
+      "height": 50,
+      "offsetX": 40,
+      "offsetY": 59
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03480.png"
+    "src": "sprites/avatars/dragonbound/ag03480.png"
   },
   {
     "id": 951,
@@ -12609,11 +14832,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 5000,
     "category": "glasses",
     "frame": {
-      "x": 53,
+      "x": 0,
+      "y": 0,
       "width": 52,
-      "height": 38
+      "height": 37,
+      "offsetX": 18,
+      "offsetY": 44
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03481.png"
+    "src": "sprites/avatars/dragonbound/ag03481.png"
   },
   {
     "id": 952,
@@ -12626,11 +14852,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 5000,
     "category": "glasses",
     "frame": {
-      "x": 63,
-      "width": 70,
-      "height": 42
+      "x": 0,
+      "y": 0,
+      "width": 62,
+      "height": 45,
+      "offsetX": 48,
+      "offsetY": 64
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03482.png"
+    "src": "sprites/avatars/dragonbound/ag03482.png"
   },
   {
     "id": 953,
@@ -12643,11 +14872,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "head",
     "frame": {
-      "x": 43,
+      "x": 0,
+      "y": 0,
       "width": 42,
-      "height": 56
+      "height": 58,
+      "offsetX": 4,
+      "offsetY": 38
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03483.png"
+    "src": "sprites/avatars/dragonbound/fh03483.png"
   },
   {
     "id": 954,
@@ -12660,11 +14892,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "body",
     "frame": {
-      "x": 37,
-      "width": 37,
-      "height": 30
+      "x": 0,
+      "y": 0,
+      "width": 36,
+      "height": 28,
+      "offsetX": 9,
+      "offsetY": 10
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03484.png"
+    "src": "sprites/avatars/dragonbound/fb03484.png"
   },
   {
     "id": 955,
@@ -12677,11 +14912,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 13000,
     "category": "head",
     "frame": {
-      "x": 27,
+      "x": 0,
+      "y": 0,
       "width": 26,
-      "height": 33
+      "height": 33,
+      "offsetX": -1,
+      "offsetY": 24
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03485.png"
+    "src": "sprites/avatars/dragonbound/fh03485.png"
   },
   {
     "id": 956,
@@ -12694,11 +14932,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 13000,
     "category": "body",
     "frame": {
-      "x": 63,
+      "x": 0,
+      "y": 0,
       "width": 62,
-      "height": 39
+      "height": 39,
+      "offsetX": 9,
+      "offsetY": 21
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03486.png"
+    "src": "sprites/avatars/dragonbound/fb03486.png"
   },
   {
     "id": 957,
@@ -12711,11 +14952,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 15000,
     "category": "flag",
     "frame": {
-      "x": 65,
+      "x": 0,
+      "y": 0,
       "width": 64,
-      "height": 54
+      "height": 54,
+      "offsetX": 4,
+      "offsetY": 64
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03487.png"
+    "src": "sprites/avatars/dragonbound/af03487.png"
   },
   {
     "id": 962,
@@ -12728,11 +14972,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "glasses",
     "frame": {
-      "x": 113,
+      "x": 0,
+      "y": 0,
       "width": 112,
-      "height": 116
+      "height": 114,
+      "offsetX": 50,
+      "offsetY": 64
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03492.png"
+    "src": "sprites/avatars/dragonbound/ag03492.png"
   },
   {
     "id": 1014,
@@ -12745,11 +14992,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "head",
     "frame": {
-      "x": 41,
-      "width": 37,
-      "height": 33
+      "x": 0,
+      "y": 0,
+      "width": 40,
+      "height": 33,
+      "offsetX": 4,
+      "offsetY": 31
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mh03544.png"
+    "src": "sprites/avatars/dragonbound/mh03544.png"
   },
   {
     "id": 1015,
@@ -12762,11 +15012,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "body",
     "frame": {
-      "x": 29,
+      "x": 0,
+      "y": 0,
       "width": 28,
-      "height": 23
+      "height": 23,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/mb03545.png"
+    "src": "sprites/avatars/dragonbound/mb03545.png"
   },
   {
     "id": 1016,
@@ -12779,11 +15032,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "head",
     "frame": {
-      "x": 37,
-      "width": 35,
-      "height": 33
+      "x": 0,
+      "y": 0,
+      "width": 36,
+      "height": 33,
+      "offsetX": -1,
+      "offsetY": 33
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fh03546.png"
+    "src": "sprites/avatars/dragonbound/fh03546.png"
   },
   {
     "id": 1017,
@@ -12796,11 +15052,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "body",
     "frame": {
-      "x": 29,
+      "x": 0,
+      "y": 0,
       "width": 28,
-      "height": 23
+      "height": 23,
+      "offsetX": 9,
+      "offsetY": 6
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/fb03547.png"
+    "src": "sprites/avatars/dragonbound/fb03547.png"
   },
   {
     "id": 1018,
@@ -12813,11 +15072,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "glasses",
     "frame": {
-      "x": 47,
+      "x": 0,
+      "y": 0,
       "width": 46,
-      "height": 56
+      "height": 56,
+      "offsetX": 48,
+      "offsetY": 59
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/ag03548.png"
+    "src": "sprites/avatars/dragonbound/ag03548.png"
   },
   {
     "id": 1019,
@@ -12830,11 +15092,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "flag",
     "frame": {
-      "x": 102,
+      "x": 0,
+      "y": 0,
       "width": 101,
-      "height": 86
+      "height": 88,
+      "offsetX": 50,
+      "offsetY": 64
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03549.png"
+    "src": "sprites/avatars/dragonbound/af03549.png"
   },
   {
     "id": 1028,
@@ -12847,11 +15112,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "flag",
     "frame": {
-      "x": 41,
+      "x": 0,
+      "y": 0,
       "width": 40,
-      "height": 40
+      "height": 40,
+      "offsetX": -17,
+      "offsetY": 59
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03558.png"
+    "src": "sprites/avatars/dragonbound/af03558.png"
   },
   {
     "id": 1029,
@@ -12864,11 +15132,14 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "flag",
     "frame": {
-      "x": 30,
+      "x": 0,
+      "y": 0,
       "width": 29,
-      "height": 27
+      "height": 27,
+      "offsetX": -29,
+      "offsetY": 58
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03559.png"
+    "src": "sprites/avatars/dragonbound/af03559.png"
   },
   {
     "id": 1030,
@@ -12881,13 +15152,17 @@ export const DRAGONBOUND_AVATARS: DragonboundAvatarItem[] = [
     "cashPerm": 0,
     "category": "flag",
     "frame": {
-      "x": 58,
+      "x": 0,
+      "y": 0,
       "width": 57,
-      "height": 57
+      "height": 57,
+      "offsetX": 1,
+      "offsetY": 59
     },
-    "src": "https://cdn.jsdelivr.net/gh/sdykae/Dragonbound-Clone@master/client/static/images/avatars/af03560.png"
+    "src": "sprites/avatars/dragonbound/af03560.png"
   }
 ];
 export const DRAGONBOUND_AVATAR_CATEGORIES = [
  { id:"all", label:"TODOS" }, { id:"head", label:"CABEÇA" }, { id:"body", label:"CORPO" }, { id:"glasses", label:"ÓCULOS" }, { id:"flag", label:"BANDEIRAS" }
 ] as const;
+export const dragonboundAvatarSrc = (item: DragonboundAvatarItem) => import.meta.env.BASE_URL + item.src;
