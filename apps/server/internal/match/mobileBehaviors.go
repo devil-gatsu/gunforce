@@ -35,6 +35,9 @@ func (m *Match) applyJDMovex(shooter *MatchPlayer, result *physics.ProjectileRes
 // projectileCountFor returns the canonical DragonBound projectile count for a
 // mobile+shot pair. Shared by HandleFireShot and the parity test.
 func projectileCountFor(mobileID, shotType int) int {
+	if mobileID == MobilePhoenix && shotType == 1 {
+		return 3
+	}
 	switch {
 	case mobileID == MobileBigFoot:
 		switch shotType {
