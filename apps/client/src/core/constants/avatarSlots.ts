@@ -116,24 +116,25 @@ export const PET_REGISTRY: Record<string, PetConfig> = {
 };
 
 // Default avatar equipment configurations
-// Flag and Pet are temporarily disabled (null) per user request to keep only Head + Body active
+// Default visual uses the modular assets already present in the repository.
+// Each part remains independently replaceable from the player's equipment.
 export const DEFAULT_AVATAR_EQUIPMENT: Record<"male" | "female", AvatarEquipment> = {
   male: {
-    flag: null, // Temporarily disabled
-    hairBack: null,
+    flag: "flag_default",
+    hairBack: "hairback_default",
     body: "body_default",
     face: "face_default",
     eyes: "eyes_open",
     helmet: null,
-    pet: null, // Temporarily disabled
+    pet: "pet_default",
   },
   female: {
-    flag: null, // Temporarily disabled
-    hairBack: null,
+    flag: "flag_default",
+    hairBack: "hairback_default",
     body: "body_female",
     face: "face_female",
     eyes: "eyes_open_female",
     helmet: null,
-    pet: null, // Temporarily disabled
+    pet: "pet_default",
   },
 };
