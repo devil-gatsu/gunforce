@@ -232,10 +232,10 @@ var Mobiles = map[int]MobileStats{
 	},
 	MobilePhoenix: {
 		ID: 24, Name: "Phoenix", MaxHP: 1000,
-		BaseDelay: 500, Shot1Delay: 760, Shot2Delay: 920, SSDelay: 1340,
-		Shot1Damage: 120, Shot2Damage: 220, SSDamage: 440, BlastRadius: 38,
-		Shot1BlastRadius: 40, Shot2BlastRadius: 42, SSBlastRadius: 52,
-		By: 375, Bx: 0, Ax: 66.0, Ay: 0.70, MinAngle: 20, MaxAngle: 65,
+		BaseDelay: 500, Shot1Delay: 250, Shot2Delay: 300, SSDelay: 850,
+		Shot1Damage: 160, Shot2Damage: 105, SSDamage: 500, BlastRadius: 38,
+		Shot1BlastRadius: 24, Shot2BlastRadius: 22, SSBlastRadius: 58,
+		By: 375, Bx: 0, Ax: 66.0, Ay: 0.70, MinAngle: 10, MaxAngle: 80,
 	},
 }
 
