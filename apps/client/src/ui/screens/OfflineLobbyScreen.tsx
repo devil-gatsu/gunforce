@@ -59,7 +59,7 @@ export const OfflineLobbyScreen: React.FC<OfflineLobbyScreenProps> = ({ nickname
           <div style={{ textAlign: "right", fontSize: "12px", color: "#cbd5e1" }}>👤 {nickname}<div style={{ color: "#4ade80", marginTop: "4px" }}>● Modo offline</div></div>
         </header>
 
-        <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1.7fr) minmax(230px,1fr)", gap: "14px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "14px" }}>
           <section style={{ ...panel, padding: "14px", minWidth: 0 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", flexWrap: "wrap", marginBottom: "12px" }}>
               <h2 style={{ margin: 0, fontSize: "17px", color: "#f8fafc" }}>Salas disponíveis neste navegador</h2>
@@ -97,10 +97,23 @@ export const OfflineLobbyScreen: React.FC<OfflineLobbyScreenProps> = ({ nickname
               <div><div style={{ color: "#7dd3fc", fontSize: "10px", letterSpacing: "2px" }}>SALA LOCAL • METAMINE</div><h2 style={{ margin: "4px 0", color: "#f8fafc" }}>{activeRoom.name}</h2></div>
               <button onClick={() => setActiveRoom(null)} style={{ background: "transparent", border: "1px solid #475569", color: "#cbd5e1", padding: "7px 10px", cursor: "pointer" }}>Fechar sala</button>
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))", gap: "8px", margin: "14px 0" }}>
-              <div style={{ background: "#08111f", padding: "12px", borderRadius: "4px" }}><div style={{ color: "#94a3b8", fontSize: "10px" }}>HOST</div><strong>{nickname}</strong></div>
-              <div style={{ background: "#08111f", padding: "12px", borderRadius: "4px" }}><div style={{ color: "#94a3b8", fontSize: "10px" }}>MODO</div><strong>Solo vs Bots</strong></div>
-              <div style={{ background: "#08111f", padding: "12px", borderRadius: "4px" }}><div style={{ color: "#94a3b8", fontSize: "10px" }}>OPONENTES</div><strong>{activeRoom.bots} bot(s)</strong></div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(130px,1fr))", gap: "8px", margin: "14px 0" }}>
+              <div style={{ background: "#08111f", padding: "10px", borderRadius: "4px" }}><div style={{ color: "#94a3b8", fontSize: "10px" }}>MODO</div><strong>Solo vs Bots</strong></div>
+              <div style={{ background: "#08111f", padding: "10px", borderRadius: "4px" }}><div style={{ color: "#94a3b8", fontSize: "10px" }}>MAPA</div><strong>Metamine</strong></div>
+              <div style={{ background: "#08111f", padding: "10px", borderRadius: "4px" }}><div style={{ color: "#94a3b8", fontSize: "10px" }}>JOGADORES</div><strong>1 / 4</strong></div>
+            </div>
+            <div style={{ color: "#7dd3fc", fontSize: "10px", letterSpacing: "2px", marginBottom: "8px" }}>VAGAS DA SALA</div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(125px,1fr))", gap: "8px", marginBottom: "14px" }}>
+              <div style={{ background: "rgba(8,47,73,.55)", border: "1px solid #0ea5e9", borderRadius: "4px", padding: "12px", minHeight: "76px" }}>
+                <div style={{ fontSize: "22px" }}>🧑‍🚀</div><strong style={{ display: "block", color: "#f8fafc", fontSize: "12px", overflowWrap: "anywhere" }}>{nickname}</strong><span style={{ color: "#38bdf8", fontSize: "9px" }}>HOST • VOCÊ</span>
+              </div>
+              {Array.from({ length: 3 }, (_, index) => (
+                <div key={index} style={{ background: index < activeRoom.bots ? "rgba(30,41,59,.9)" : "rgba(2,6,23,.55)", border: "1px solid #334155", borderRadius: "4px", padding: "12px", minHeight: "76px" }}>
+                  <div style={{ fontSize: "22px" }}>{index < activeRoom.bots ? "🤖" : "＋"}</div>
+                  <strong style={{ display: "block", color: index < activeRoom.bots ? "#e2e8f0" : "#64748b", fontSize: "12px" }}>{index < activeRoom.bots ? `Bot ${index + 1}` : "Vaga livre"}</strong>
+                  <span style={{ color: "#94a3b8", fontSize: "9px" }}>{index < activeRoom.bots ? "OPONENTE CPU" : "NÃO UTILIZADA"}</span>
+                </div>
+              ))}
             </div>
             <button className="pixel-btn pixel-btn-primary" onClick={() => onStartMatch(activeRoom.bots)} style={{ width: "100%", maxWidth: "340px", padding: "12px", color: "#fff", cursor: "pointer" }}>⚔️ Iniciar partida</button>
           </section>
