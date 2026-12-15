@@ -130,6 +130,11 @@ export class BallisticsEngine {
       }
     }
 
+    // Phoenix Shot 2: its projectile climbs, then turns into a vertical dive.
+    if (params.mobileId === 24 && params.shotType === 1) {
+      return [this.simulateSingleTrajectory(muzzle, effectiveAngle, v0, ax, ay, 0, mobile, params)];
+    }
+
     // Multi-shot and special mechanics routing
     if (params.mobileId === 13 && params.shotType === 1) {
       // Mage Shot 2: Braided Sinusoidal Twin Stream
@@ -236,6 +241,7 @@ export class BallisticsEngine {
     let tornadoPhase: 0 | 1 | 2 = 0; // 0 = outside, 1 = bouncing inside vortex, 2 = exited vortex
     let tornadoEntryDir = 1;
     let tornadoBounces = 0;
+    let phoenixDiveStarted = false;
 
     for (let tMs = 0; tMs <= maxMs; tMs += stepMs) {
       let x = origin.x;
@@ -249,6 +255,14 @@ export class BallisticsEngine {
         velX = curVx;
         velY = curVy;
       } else {
+        // Phoenix Shot 2: after 1200ms, remove horizontal momentum and redirect down.
+        if (mobile.id === 24 && params.shotType === 1 && !phoenixDiveStarted && tMs >= 1200) {
+          phoenixDiveStarted = true;
+          curVx = 0;
+          curVy = Math.max(Math.abs(curVy), v0 * 0.75);
+          curX = prevX;
+        }
+
         // In-world weather column physics interactions
         if (col) {
           const distFromCenter = curX - col.x;
@@ -325,12 +339,18 @@ export class BallisticsEngine {
           }
         }
 
-        // Standard aerodynamic integration (only if not handled by internal tornado loop step)
+        // Phoenix's dive is strictly vertical: wind no longer changes X, gravity still acts on Y.
         if (tornadoPhase !== 1) {
-          curVx += ax * dt;
-          curVy += ay * dt;
-          curX += curVx * dt;
-          curY += curVy * dt;
+          if (phoenixDiveStarted) {
+            curVx = 0;
+            curVy += ay * dt;
+            curY += curVy * dt;
+          } else {
+            curVx += ax * dt;
+            curVy += ay * dt;
+            curX += curVx * dt;
+            curY += curVy * dt;
+          }
         }
 
         x = curX;
