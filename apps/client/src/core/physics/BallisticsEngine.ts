@@ -130,9 +130,20 @@ export class BallisticsEngine {
       }
     }
 
-    // Phoenix Shot 2: its projectile climbs, then turns into a vertical dive.
-    if (params.mobileId === 24 && params.shotType === 1) {
-      return [this.simulateSingleTrajectory(muzzle, effectiveAngle, v0, ax, ay, 0, mobile, params)];
+    // Phoenix has three distinct native shot behaviors.
+    if (params.mobileId === 24) {
+      if (params.shotType === 0) {
+        return [this.simulateSingleTrajectory(muzzle, effectiveAngle, v0, ax * 1.25, ay, 0, mobile, params, 160, 24)];
+      }
+      if (params.shotType === 1) {
+        const spread = 3.0;
+        return [-spread, 0, spread].map((offset) =>
+          this.simulateSingleTrajectory(muzzle, effectiveAngle + offset, v0, ax * 1.25, ay, 0, mobile, params, 105, 22)
+        );
+      }
+      if (params.shotType === 2) {
+        return [this.simulatePhoenixSS(muzzle, effectiveAngle, v0, ax * 1.25, ay, mobile, params)];
+      }
     }
 
     // Multi-shot and special mechanics routing
@@ -197,6 +208,87 @@ export class BallisticsEngine {
 
     // Default Single Shot Simulation
     return [this.simulateSingleTrajectory(muzzle, effectiveAngle, v0, ax, ay, 0, mobile, params)];
+  }
+
+
+  private static simulatePhoenixSS(
+    origin: Point2D,
+    angleDeg: number,
+    v0: number,
+    ax: number,
+    ay: number,
+    mobile: MobileDef,
+    params: FireParams
+  ): ShotTrajectory {
+    const rad = (angleDeg * Math.PI) / 180;
+    let x = origin.x;
+    let y = origin.y;
+    let vx = Math.cos(rad) * v0;
+    let vy = -Math.sin(rad) * v0;
+    const points: TrajectoryPoint[] = [];
+    const tunnel: Point2D[] = [];
+    const directHits: string[] = [];
+    const dt = 0.008;
+    const maxSteps = Math.ceil(16000 / 8);
+    let apexReached = false;
+    let diveVx = 0;
+    let diveVy = 0;
+    let hitType: "ground" | "player" | "oob" = "ground";
+    const facing = Math.sign(vx) || 1;
+
+    for (let step = 0; step < maxSteps; step++) {
+      const timeMs = step * 8;
+      if (!apexReached) {
+        vx += ax * dt;
+        vy += ay * dt;
+        x += vx * dt;
+        y += vy * dt;
+        if (vy >= 0) {
+          apexReached = true;
+          const diveAngle = (52 * Math.PI) / 180;
+          diveVx = -facing * Math.cos(diveAngle) * v0 * 1.35;
+          diveVy = Math.sin(diveAngle) * v0 * 1.35;
+        }
+      } else {
+        x += diveVx * dt;
+        y += diveVy * dt;
+      }
+
+      points.push({ x, y, timeMs, tangentAngle: Math.atan2(apexReached ? diveVy : vy, apexReached ? diveVx : vx) * 180 / Math.PI, isSpecialPhase: apexReached });
+      tunnel.push({ x, y });
+
+      // The giant Phoenix pierces terrain and keeps flying. Direct hits are
+      // collected once per target; the projectile ends only at map bottom.
+      if (apexReached) {
+        for (const target of params.targets || []) {
+          if (!directHits.includes(target.id) && Math.hypot(x - target.x, y - target.y) <= target.radius) {
+            directHits.push(target.id);
+          }
+        }
+      }
+      if (x < -100 || x > params.mapWidth + 100 || y >= params.mapHeight - 2) {
+        hitType = "ground";
+        break;
+      }
+    }
+
+    const finalPos = points.length ? { x: points[points.length - 1].x, y: points[points.length - 1].y } : { ...origin };
+    return {
+      id: `phoenix_ss_${Date.now()}`,
+      subType: "phoenix-piercing",
+      points,
+      finalPos,
+      hitType,
+      flightDurationMs: points[points.length - 1]?.timeMs || 0,
+      bungeRadius: 58,
+      damage: 500,
+      weaponFile: mobile.file,
+      explodeFile: "phoenixss.png",
+      soundFire: "10fire",
+      soundExplode: "10blast",
+      launchDelayMs: 0,
+      extraMeta: { phoenixTunnel: tunnel, phoenixDirectHits: directHits },
+    };
   }
 
   public static simulateSingleTrajectory(
