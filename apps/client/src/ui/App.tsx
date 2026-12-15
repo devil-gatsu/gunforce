@@ -273,6 +273,7 @@ export const App: React.FC = () => {
         <OfflineLobbyScreen
           nickname={localNickname}
           selectedMobileId={selectedMobileId}
+          onSelectMobile={handleSelectGarageMobile}
           onBack={() => setScreen("home")}
           onStartMatch={handleStartSolo}
         />
