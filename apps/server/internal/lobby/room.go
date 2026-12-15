@@ -21,11 +21,13 @@ const (
 )
 
 type Player struct {
-	ID       string `json:"id"`
-	Nickname string `json:"nickname"`
-	Mobile   int    `json:"mobile"`
-	Team     Team   `json:"team"`
-	Ready    bool   `json:"ready"`
+	ID              string             `json:"id"`
+	Nickname        string             `json:"nickname"`
+	Mobile          int                `json:"mobile"`
+	Team            Team               `json:"team"`
+	Ready           bool               `json:"ready"`
+	Gender          string             `json:"gender,omitempty"`
+	AvatarEquipment map[string]*string `json:"avatar_equipment,omitempty"`
 }
 
 type Room struct {
@@ -114,6 +116,34 @@ func (r *Room) SetMobile(playerID string, mobileID int) error {
 		return ErrPlayerNotFound
 	}
 	p.Mobile = mobileID
+	return nil
+}
+
+func (r *Room) SetAvatar(playerID, gender string, equipment map[string]*string) error {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+
+	p, exists := r.Players[playerID]
+	if !exists {
+		return ErrPlayerNotFound
+	}
+	if gender != "male" && gender != "female" {
+		gender = "male"
+	}
+	clean := make(map[string]*string)
+	allowed := map[string]bool{"flag": true, "hairBack": true, "body": true, "face": true, "eyes": true, "helmet": true, "pet": true}
+	for slot, itemID := range equipment {
+		if allowed[slot] {
+			if itemID == nil {
+				clean[slot] = nil
+			} else {
+				value := *itemID
+				clean[slot] = &value
+			}
+		}
+	}
+	p.Gender = gender
+	p.AvatarEquipment = clean
 	return nil
 }
 
