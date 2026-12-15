@@ -3,6 +3,7 @@ import type { AvatarEquipment, AvatarSlotKey } from "../../core/constants/avatar
 import { DEFAULT_AVATAR_EQUIPMENT } from "../../core/constants/avatarSlots.js";
 import { ProgressionManager } from "../../core/progression/ProgressionManager.js";
 import { COSMETIC_CATALOG, InventoryManager } from "../../core/progression/InventoryManager.js";
+import { DRAGONBOUND_AVATARS } from "../../core/constants/dragonboundAvatarCatalog.js";
 
 interface ShopScreenProps {
   onBack: () => void;
@@ -11,7 +12,7 @@ interface ShopScreenProps {
 type ShopCategory = "all" | "head" | "body" | "eyes" | "flag" | "pet";
 const categories: { id: ShopCategory; label: string; icon: string }[] = [
   { id: "all", label: "TODOS", icon: "✦" }, { id: "head", label: "CABEÇA", icon: "♟" },
-  { id: "body", label: "CORPO", icon: "▣" }, { id: "eyes", label: "OLHOS", icon: "◉" },
+  { id: "body", label: "CORPO", icon: "▣" }, { id: "eyes", label: "ÓCULOS", icon: "◉" },
   { id: "flag", label: "BANDEIRAS", icon: "⚑" }, { id: "pet", label: "MASCOTES", icon: "♧" },
 ];
 const assetId = (id: string) => id.replace(/_(blue|red|violet|gold|green)$/, "");
@@ -82,7 +83,7 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ onBack, onEquipmentChang
               return <article key={item.id} style={{minWidth:0,display:"flex",flexDirection:"column",gap:5,padding:6,background:"linear-gradient(180deg,#0798c6,#006087)",border:"2px solid #003c58",borderRadius:8,boxShadow:"inset 0 0 0 1px #55dbed,0 2px 0 #00364e"}}>
                 <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:3,background:"linear-gradient(90deg,#8cf0fa,#12a8d1)",borderRadius:5,padding:"4px 5px",color:"#00374d",fontSize:10,fontWeight:900}}><span style={{overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{item.name}</span><span style={{flex:"0 0 auto",background:"#075b9b",color:"#fff",borderRadius:4,padding:"2px 4px",fontSize:8}}>GOLD</span></div>
                 <div style={{display:"grid",gridTemplateColumns:"minmax(55px,1fr) minmax(42px,.55fr)",gap:4,alignItems:"center",minHeight:82}}>
-                  <div style={{height:82,display:"grid",placeItems:"center",background:"#dceef0",border:"2px solid #00516e",borderRadius:3,overflow:"hidden"}}><img alt={item.name} src={import.meta.env.BASE_URL+"sprites/avatars/default/"+item.baseItemId+".png"} onError={e=>{e.currentTarget.style.display="none"}} style={{width:"100%",height:"100%",objectFit:"contain",imageRendering:"pixelated",filter:tintFilter(item.id)}}/></div>
+                  <div style={{height:82,display:"grid",placeItems:"center",background:"#dceef0",border:"2px solid #00516e",borderRadius:3,overflow:"hidden"}}>{(() => { const original = item.id.startsWith("db-avatar-") ? DRAGONBOUND_AVATARS.find(entry => entry.id === Number(item.id.slice(10))) : undefined; return original ? <div role="img" aria-label={item.name} style={{width:original.frame.width,height:original.frame.height,maxWidth:76,maxHeight:76,backgroundImage:"url("+original.src+")",backgroundRepeat:"no-repeat",backgroundPosition:"-"+original.frame.x+"px 0",imageRendering:"pixelated",transform:"scale(1.25)",transformOrigin:"center"}}/> : <img alt={item.name} src={import.meta.env.BASE_URL+"sprites/avatars/default/"+item.baseItemId+".png"} onError={e=>{e.currentTarget.style.display="none"}} style={{width:"100%",height:"100%",objectFit:"contain",imageRendering:"pixelated",filter:tintFilter(item.id)}}; })()}</div>
                   <div style={{display:"grid",gap:4,fontSize:9,color:"#e2fbff",fontWeight:900}}><span>✦ {item.rarity.toUpperCase()}</span><span>♟ {slotLabel[item.slot]}</span><span>{isEquipped?"✓ EQUIPADO":isOwned?"✓ POSSUI":"＋ DISPONÍVEL"}</span></div>
                 </div>
                 <div style={{textAlign:"center",fontWeight:900,lineHeight:1.12,color:"#ffef52",textShadow:"1px 2px #704900",fontSize:14}}>{isOwned?"ADQUIRIDO":item.priceGold.toLocaleString("pt-BR")+" GOLD"}</div>
@@ -111,7 +112,7 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ onBack, onEquipmentChang
             <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:7}}><strong style={{fontSize:14,textShadow:"1px 2px #00415b"}}>INVENTÁRIO</strong><span style={{fontSize:9,color:"#c8f7ff"}}>{ownedCatalog.length} ITENS</span></div>
             <div style={{display:"grid",gap:4,maxHeight:290,overflowY:"auto",paddingRight:3}}>
               {ownedCatalog.map(item=><div key={item.id} style={{display:"flex",alignItems:"center",gap:7,padding:5,background:"#00658d",border:"1px solid #39b9d8",borderRadius:4}}>
-                <div style={{width:30,height:30,flex:"0 0 30px",background:"#dceef0",borderRadius:3,display:"grid",placeItems:"center"}}><img alt="" src={import.meta.env.BASE_URL+"sprites/avatars/default/"+item.baseItemId+".png"} style={{width:28,height:28,objectFit:"contain",imageRendering:"pixelated",filter:tintFilter(item.id)}}/></div>
+                <div style={{width:30,height:30,flex:"0 0 30px",background:"#dceef0",borderRadius:3,display:"grid",placeItems:"center",overflow:"hidden"}}>{(() => { const original = item.id.startsWith("db-avatar-") ? DRAGONBOUND_AVATARS.find(entry => entry.id === Number(item.id.slice(10))) : undefined; return original ? <div style={{width:original.frame.width,height:original.frame.height,backgroundImage:"url("+original.src+")",backgroundRepeat:"no-repeat",backgroundPosition:"-"+original.frame.x+"px 0",imageRendering:"pixelated",transform:"scale(.38)",transformOrigin:"center"}}/> : <img alt="" src={import.meta.env.BASE_URL+"sprites/avatars/default/"+item.baseItemId+".png"} style={{width:28,height:28,objectFit:"contain",imageRendering:"pixelated",filter:tintFilter(item.id)}}/>; })()}</div>
                 <span style={{fontSize:9,flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{item.name}</span><button onClick={()=>equip(item.id)} disabled={equipment[item.slot]===item.id} style={{fontSize:8,padding:"4px 6px",border:0,borderRadius:3,background:equipment[item.slot]===item.id?"#287b62":"#d4f8ff",color:equipment[item.slot]===item.id?"#fff":"#00435c",fontWeight:900,cursor:"pointer"}}>{equipment[item.slot]===item.id?"OK":"USAR"}</button>
               </div>)}
               {!ownedCatalog.length&&<div style={{fontSize:10,color:"#c8f7ff",padding:12,textAlign:"center"}}>Seu inventário está vazio.</div>}
