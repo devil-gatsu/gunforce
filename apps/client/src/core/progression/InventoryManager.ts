@@ -14,6 +14,7 @@ export interface CosmeticShopItem {
 }
 
 const STORAGE_KEY = "gunforce.inventory.v1";
+const STARTER_ITEMS = ["helmet_default", "hairback_default", "face_default", "face_female", "body_default", "body_female", "eyes_open", "eyes_open_female", "flag_default", "pet_default"];
 
 // Every entry below maps to an actual PNG already present in public/sprites/avatars/default.
 export const COSMETIC_CATALOG: CosmeticShopItem[] = [
@@ -43,7 +44,7 @@ export class InventoryManager {
   private static read(): InventoryData {
     try {
       const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") as Partial<InventoryData>;
-      return { owned: Array.isArray(parsed.owned) ? parsed.owned.filter((id): id is string => typeof id === "string") : [] };
+      return { owned: [...new Set([...STARTER_ITEMS, ...(Array.isArray(parsed.owned) ? parsed.owned.filter((id): id is string => typeof id === "string") : [])])] };
     } catch { return { owned: [] }; }
   }
 
