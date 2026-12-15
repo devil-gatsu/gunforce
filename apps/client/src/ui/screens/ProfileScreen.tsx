@@ -110,7 +110,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onBack, onSaved })
             <div aria-label="Prévia do avatar equipado" style={{ position: "relative", width: "160px", height: "160px", imageRendering: "pixelated" }}>
               {[
                 { id: flag, z: 1, x: 0, y: 0, anchorY: 53.125 },
-                { id: hairBack, z: 2, x: 0, y: 0, anchorY: 53.125 },
+                { id: hairBack, z: 2, x: 17.5, y: 0, anchorY: 53.125 },
                 { id: gender === "female" ? "body_female" : "body_default", z: 3, x: 0, y: 0, anchorY: 53.125 },
                 { id: gender === "female" ? "face_female" : "face_default", z: 4, x: 17.5, y: -15, anchorY: 43.75 },
                 { id: gender === "female" ? "eyes_open_female" : "eyes_open", z: 5, x: 17.5, y: -15, anchorY: 43.75 },
