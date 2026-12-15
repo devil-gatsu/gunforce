@@ -18,7 +18,7 @@ export class AvatarAssetManager {
 
   public static getItemTint(itemId: string | null | undefined): number {
     if (!itemId) return 0xffffff;
-    const variant = itemId.match(/_(blue|red|violet)$/)?.[1];
+    const variant = itemId.match(/_(blue|red|violet|gold|green)$/)?.[1];
     if (variant === "blue") return 0x55c9ff;
     if (variant === "red") return 0xff6464;
     if (variant === "violet") return 0xc084fc;
