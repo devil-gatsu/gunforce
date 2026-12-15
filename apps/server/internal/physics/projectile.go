@@ -20,8 +20,8 @@ type ProjectileConfig struct {
 	BaseDamage   int
 	BlastRadius  float64
 	Facing       int
-	// PhoenixDive enables the Phoenix Shot 2 vertical dive after 1200ms.
-	PhoenixDive bool
+	// PhoenixSS enables the apex-triggered rearward piercing dive.
+	PhoenixSS bool
 	// WeatherAt reports per-step acceleration modifiers at world coordinate x.
 	// Nil disables positional weather effects.
 	WeatherAt func(x float64) AccelModifier
@@ -133,6 +133,11 @@ func SimulateProjectileAdv(
 
 	var ax, ay float64
 	ax, ay = ComputeAccelerations(by, bx, windPower, windAngle)
+	if cfg.WindFactor > 0 && cfg.WindFactor != 1 {
+		ax *= cfg.WindFactor
+		gravityY := by / 1000.0
+		ay = gravityY + (ay-gravityY)*cfg.WindFactor
+	}
 
 	// GunBound analytical speed: 0-100 power -> 0-400 power units -> v0 up to 936 px/sec
 	scaledPower := (cfg.Power / 100.0) * 400.0
@@ -150,8 +155,11 @@ func SimulateProjectileAdv(
 
 	// When positional weather is active, integrate acceleration step-by-step
 	// instead of the closed-form path so the projectile can enter/leave columns.
-	weathered := cfg.WeatherAt != nil || cfg.PhoenixDive
+	weathered := cfg.WeatherAt != nil || cfg.PhoenixSS
 	phoenixDiveStarted := false
+	phoenixDiveVX, phoenixDiveVY := 0.0, 0.0
+	piercedDamages := make(map[string]int)
+	var tunnelDeltas []TerrainDelta
 	vel := Vec2{X: vx, Y: vy}
 	integratedPos := currentPos
 
@@ -169,10 +177,14 @@ func SimulateProjectileAdv(
 		p := float64(tMs) / 1000.0
 		prevPos := currentPos
 		if weathered {
-			if cfg.PhoenixDive && !phoenixDiveStarted && tMs >= 1200 {
+			if cfg.PhoenixSS && !phoenixDiveStarted && vel.Y >= 0 {
 				phoenixDiveStarted = true
-				vel.X = 0
-				vel.Y = math.Max(math.Abs(vel.Y), v0*0.75)
+				direction := math.Copysign(1, vx)
+				phoenixDiveVX = -direction * math.Cos(52*math.Pi/180) * v0 * 1.35
+				phoenixDiveVY = math.Sin(52*math.Pi/180) * v0 * 1.35
+			}
+			if phoenixDiveStarted {
+				vel.X, vel.Y = phoenixDiveVX, phoenixDiveVY
 			}
 			mod := DefaultAccelModifier()
 			if cfg.WeatherAt != nil {
@@ -182,10 +194,11 @@ func SimulateProjectileAdv(
 				}
 			}
 			effAx := ax*mod.AxMult + mod.AxAdd
-			if phoenixDiveStarted {
-				effAx = 0
-			}
 			effAy := ay*mod.AyMult + mod.AyAdd
+			if phoenixDiveStarted {
+				effAx, effAy = 0, 0
+				vel.X, vel.Y = phoenixDiveVX, phoenixDiveVY
+			}
 			vel.X += effAx * dt
 			vel.Y += effAy * dt
 			integratedPos = Vec2{
@@ -239,17 +252,26 @@ func SimulateProjectileAdv(
 			// 1. Check Mobile collision (skip initial ms to clear immediate muzzle release)
 			if tMs >= 60 {
 				if mobID, hit := CheckMobileCollision(checkPos, mobiles); hit {
-					hitType = HitMobile
-					impactPos = checkPos
-					hitMobileID = mobID
-					collided = true
-					break
+					if cfg.PhoenixSS {
+						if _, alreadyHit := piercedDamages[mobID]; !alreadyHit { piercedDamages[mobID] = cfg.BaseDamage }
+					} else {
+						hitType = HitMobile
+						impactPos = checkPos
+						hitMobileID = mobID
+						collided = true
+						break
+					}
 				}
 			}
 
 			// 2. Check Terrain collision (skip initial ms to clear muzzle elevation)
 			px, py := int(checkPos.X), int(checkPos.Y)
 			if tMs >= 40 && terrain.IsGround(px, py) {
+				if cfg.PhoenixSS && phoenixDiveStarted {
+					terrain.ClearEllipse(px, py, 7, 7)
+					tunnelDeltas = append(tunnelDeltas, TerrainDelta{X: px, Y: py, Radius: 7, RadiusY: 7})
+					continue
+				}
 				lowT := float64(s-1) / float64(steps)
 				highT := t
 				for iter := 0; iter < 8; iter++ {
@@ -281,7 +303,7 @@ func SimulateProjectileAdv(
 			}
 
 			// 3. Out of bounds check: wide margins allow full high arcs and off-screen exits
-			if checkPos.X < -1000 || checkPos.X > float64(terrain.Width)+1000 || checkPos.Y > float64(terrain.Height)+400 {
+			if checkPos.X < -1000 || checkPos.X > float64(terrain.Width)+1000 || (cfg.PhoenixSS && phoenixDiveStarted && checkPos.Y >= float64(terrain.Height)-2) || checkPos.Y > float64(terrain.Height)+400 {
 				hitType = HitOOB
 				impactPos = checkPos
 				collided = true
@@ -296,6 +318,7 @@ func SimulateProjectileAdv(
 	}
 
 	damages := make(map[string]int)
+	for id, dmg := range piercedDamages { damages[id] = dmg }
 	var terrainDelta *TerrainDelta
 
 	// Mirror the client's weather multipliers exactly (BallisticsEngine.ts:514-532).
@@ -357,6 +380,7 @@ func SimulateProjectileAdv(
 
 	return ProjectileResult{
 		Trajectory:   trajectory,
+		TunnelDeltas: tunnelDeltas,
 		HitType:      hitType,
 		ImpactPos:    impactPos,
 		Damages:      damages,
