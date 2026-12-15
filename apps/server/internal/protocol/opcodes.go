@@ -12,6 +12,7 @@ const (
 	OpcodeRoomState        uint16 = 0x2003
 	OpcodeSelectMobile     uint16 = 0x2004
 	OpcodeToggleReady      uint16 = 0x2005
+	OpcodeSetAvatar        uint16 = 0x2008
 	OpcodeChatMessage      uint16 = 0x2006
 	OpcodeChatBroadcast    uint16 = 0x2007
 	OpcodeMatchStart       uint16 = 0x3000
