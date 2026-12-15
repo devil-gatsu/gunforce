@@ -12,6 +12,19 @@ export class AvatarAssetManager {
    * Default items live in /sprites/avatars/default/<id>.png.
    * Full URLs or paths starting with "/" are preserved.
    */
+  public static getBaseItemId(itemId: string): string {
+    return itemId.replace(/_(blue|red|violet)$/, "");
+  }
+
+  public static getItemTint(itemId: string | null | undefined): number {
+    if (!itemId) return 0xffffff;
+    const variant = itemId.match(/_(blue|red|violet)$/)?.[1];
+    if (variant === "blue") return 0x55c9ff;
+    if (variant === "red") return 0xff6464;
+    if (variant === "violet") return 0xc084fc;
+    return 0xffffff;
+  }
+
   public static resolveItemPath(itemId: string): string {
     if (itemId.startsWith("http://") || itemId.startsWith("https://")) {
       return itemId;
@@ -96,7 +109,7 @@ export class AvatarAssetManager {
       slots.map(async (slot) => {
         const itemId = equipment[slot];
         if (itemId) {
-          const tex = await this.loadItemTexture(itemId);
+          const tex = await this.loadItemTexture(this.getBaseItemId(itemId));
           if (tex) result[slot] = tex;
         }
       })
