@@ -136,7 +136,7 @@ export class MobileSpriteManager {
     }
 
     const filename = (def.file as string) || "Armor2D";
-    const imagePath = `/sprites/mobiles/${filename}.png`;
+    const imagePath = `${import.meta.env.BASE_URL}sprites/mobiles/${filename}.png`;
 
     const baseTexture = await Assets.load<Texture>(imagePath);
 
