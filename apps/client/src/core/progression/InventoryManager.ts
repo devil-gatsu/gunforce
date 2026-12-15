@@ -1,5 +1,6 @@
 import type { AvatarEquipment, AvatarSlotKey } from "../constants/avatarSlots.js";
 import { ProgressionManager } from "./ProgressionManager.js";
+import { DRAGONBOUND_AVATARS } from "../constants/dragonboundAvatarCatalog.js";
 
 export interface CosmeticShopItem {
   id: string;
@@ -17,7 +18,7 @@ const STORAGE_KEY = "gunforce.inventory.v1";
 const STARTER_ITEMS = ["helmet_default", "hairback_default", "face_default", "face_female", "body_default", "body_female", "eyes_open", "eyes_open_female", "flag_default", "pet_default"];
 
 // Every entry below maps to an actual PNG already present in public/sprites/avatars/default.
-export const COSMETIC_CATALOG: CosmeticShopItem[] = [
+const BASE_COSMETIC_CATALOG: CosmeticShopItem[] = [
   { id: "helmet_default", name: "Capacete de Combate", description: "Capacete padrão do piloto.", slot: "helmet", baseItemId: "helmet_default", tint: 0xffffff, priceGold: 60, rarity: "common", category: "head" },
   { id: "helmet_blue", name: "Capacete Ártico", description: "Acabamento azul-gelo.", slot: "helmet", baseItemId: "helmet_default", tint: 0x55c9ff, priceGold: 80, rarity: "common", category: "head" },
   { id: "helmet_red", name: "Capacete Carmesim", description: "Visual vermelho para pilotos agressivos.", slot: "helmet", baseItemId: "helmet_default", tint: 0xff6464, priceGold: 100, rarity: "rare", category: "head" },
@@ -37,6 +38,20 @@ export const COSMETIC_CATALOG: CosmeticShopItem[] = [
   { id: "flag_default", name: "Bandeira Gunforce", description: "Bandeira original do esquadrão.", slot: "flag", baseItemId: "flag_default", tint: 0xffffff, priceGold: 40, rarity: "common", category: "flag" },
   { id: "pet_default", name: "Pollito Guardião", description: "Mascote companheiro do piloto.", slot: "pet", baseItemId: "pet_default", tint: 0xffffff, priceGold: 120, rarity: "rare", category: "pet" },
 ];
+
+const DRAGONBOUND_SHOP_ITEMS: CosmeticShopItem[] = DRAGONBOUND_AVATARS.filter(item => item.shop).map(item => ({
+  id: `db-avatar-${item.id}`,
+  name: item.name,
+  description: `Peça original Dragonbound • ${item.category}`,
+  slot: item.type === "h" ? "helmet" : item.type === "b" ? "body" : item.type === "g" ? "eyes" : "flag",
+  baseItemId: `db-avatar-${item.id}`,
+  tint: 0xffffff,
+  priceGold: item.goldPerm || item.cashPerm || 1000,
+  rarity: (item.goldPerm >= 100000 || item.cashPerm >= 10000 ? "epic" : item.goldPerm >= 20000 || item.cashPerm >= 3000 ? "rare" : "common") as "common" | "rare" | "epic",
+  category: item.category === "glasses" ? "eyes" : item.category,
+}));
+
+export const COSMETIC_CATALOG: CosmeticShopItem[] = [...BASE_COSMETIC_CATALOG, ...DRAGONBOUND_SHOP_ITEMS];
 
 interface InventoryData { owned: string[]; }
 
