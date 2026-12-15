@@ -152,24 +152,31 @@ export class AvatarRiderEntity extends Container {
       this.eyesClosedTexture = eyesClosed;
 
       this.flagSprite.texture = textures.flag ?? Texture.EMPTY;
+      this.flagSprite.tint = AvatarAssetManager.getItemTint(equipmentSnapshot.flag);
       this.flagSprite.visible = !!textures.flag;
 
       this.hairBackSprite.texture = textures.hairBack ?? Texture.EMPTY;
+      this.hairBackSprite.tint = AvatarAssetManager.getItemTint(equipmentSnapshot.hairBack);
       this.hairBackSprite.visible = !!textures.hairBack;
 
       this.bodySprite.texture = textures.body ?? Texture.EMPTY;
+      this.bodySprite.tint = AvatarAssetManager.getItemTint(equipmentSnapshot.body);
       this.bodySprite.visible = !!textures.body;
 
       this.faceSprite.texture = textures.face ?? Texture.EMPTY;
+      this.faceSprite.tint = AvatarAssetManager.getItemTint(equipmentSnapshot.face);
       this.faceSprite.visible = !!textures.face;
 
       this.eyesSprite.texture = textures.eyes ?? Texture.EMPTY;
+      this.eyesSprite.tint = AvatarAssetManager.getItemTint(equipmentSnapshot.eyes);
       this.eyesSprite.visible = !!textures.eyes;
 
       this.helmetSprite.texture = textures.helmet ?? Texture.EMPTY;
+      this.helmetSprite.tint = AvatarAssetManager.getItemTint(equipmentSnapshot.helmet);
       this.helmetSprite.visible = !!textures.helmet;
 
       this.petSprite.texture = textures.pet ?? Texture.EMPTY;
+      this.petSprite.tint = AvatarAssetManager.getItemTint(equipmentSnapshot.pet);
       this.petSprite.visible = !!textures.pet;
 
       if (this.equipment.pet) {
@@ -199,7 +206,7 @@ export class AvatarRiderEntity extends Container {
    * Equips or un-equips an item in a specific avatar slot.
    */
   public async equip(slot: AvatarSlotKey, itemId: string | null) {
-    this.loadVersion += 1;
+    const loadVersion = ++this.loadVersion;
     this.equipment[slot] = itemId;
     const spriteMap: Record<AvatarSlotKey, Sprite> = {
       flag: this.flagSprite,
@@ -224,9 +231,11 @@ export class AvatarRiderEntity extends Container {
     }
 
     targetSprite.visible = true;
-    const tex = await AvatarAssetManager.loadItemTexture(itemId);
+    const tex = await AvatarAssetManager.loadItemTexture(AvatarAssetManager.getBaseItemId(itemId));
+    if (loadVersion !== this.loadVersion) return;
     if (tex) {
       targetSprite.texture = tex;
+      targetSprite.tint = AvatarAssetManager.getItemTint(itemId);
       if (slot === "face") {
         this.faceDefaultTexture = tex;
       } else if (slot === "eyes") {
