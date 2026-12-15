@@ -10,6 +10,7 @@ import { GarageScreen } from "./screens/GarageScreen.js";
 import { ProfileScreen } from "./screens/ProfileScreen.js";
 import { OfflineLobbyScreen } from "./screens/OfflineLobbyScreen.js";
 import { CombatArena } from "../core/combat/CombatArena.js";
+import type { AvatarEquipment } from "../core/constants/avatarSlots.js";
 import { Opcode, ChannelState, RoomState, ProjectileResultState } from "@gumbound/shared";
 
 export const App: React.FC = () => {
@@ -28,6 +29,9 @@ export const App: React.FC = () => {
   });
   const [selectedGender, setSelectedGender] = useState<"male" | "female">(() => {
     try { return localStorage.getItem("gunforce.gender") === "female" ? "female" : "male"; } catch { return "male"; }
+  });
+  const [selectedAvatarEquipment, setSelectedAvatarEquipment] = useState<AvatarEquipment>(() => {
+    try { return JSON.parse(localStorage.getItem("gunforce.avatarEquipment") || "{}") as AvatarEquipment; } catch { return {}; }
   });
   const [localNickname, setLocalNickname] = useState(() => {
     try { return localStorage.getItem("gunforce.nickname") || "Piloto"; } catch { return "Piloto"; }
@@ -53,6 +57,8 @@ export const App: React.FC = () => {
       // Apply selections after resetMap has finished reloading the terrain.
       arena.setPlayerMobile(selectedMobileId);
       arena.setPlayerGender(selectedGender);
+      arena.setPlayerNickname(localNickname);
+      arena.setPlayerAvatarEquipment(selectedAvatarEquipment);
       arena.setBotCount(requestedBotCount);
       setArenaInstance(arena);
       setScreen("arena");
@@ -258,7 +264,7 @@ export const App: React.FC = () => {
           onBack={() => setScreen("home")}
         />
       )}
-      {screen === "profile" && <ProfileScreen onBack={() => setScreen("home")} onSaved={(nickname, gender) => { setLocalNickname(nickname); setSelectedGender(gender); }} />}
+      {screen === "profile" && <ProfileScreen onBack={() => setScreen("home")} onSaved={(nickname, gender, equipment) => { setLocalNickname(nickname); setSelectedGender(gender); setSelectedAvatarEquipment(equipment); if (arenaInstance) { arenaInstance.setPlayerGender(gender); arenaInstance.setPlayerNickname(nickname); arenaInstance.setPlayerAvatarEquipment(equipment); } }} />}
       {screen === "offlineLobby" && (
         <OfflineLobbyScreen
           nickname={localNickname}
