@@ -14,11 +14,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onBack, onSaved })
   const [gender, setGender] = useState<"male" | "female">(() => {
     try { return localStorage.getItem("gunforce.gender") === "female" ? "female" : "male"; } catch { return "male"; }
   });
-  const [helmet, setHelmet] = useState(() => {
-    try { return JSON.parse(localStorage.getItem("gunforce.avatarEquipment") || "{}").helmet === "helmet_default"; } catch { return false; }
+  const [helmet, setHelmet] = useState<string | null>(() => {
+    try { return JSON.parse(localStorage.getItem("gunforce.avatarEquipment") || "{}").helmet || null; } catch { return null; }
   });
-  const [hairBack, setHairBack] = useState(() => {
-    try { return JSON.parse(localStorage.getItem("gunforce.avatarEquipment") || "{}").hairBack === "hairback_default"; } catch { return false; }
+  const [hairBack, setHairBack] = useState<string | null>(() => {
+    try { return JSON.parse(localStorage.getItem("gunforce.avatarEquipment") || "{}").hairBack || null; } catch { return null; }
   });
   const [saved, setSaved] = useState(false);
   const [progress, setProgress] = useState(() => ProgressionManager.getProfile());
@@ -32,8 +32,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onBack, onSaved })
   const save = () => {
     const clean = nickname.trim().slice(0, 16) || "Piloto";
     const equipment: AvatarEquipment = {
-      helmet: helmet ? "helmet_default" : null,
-      hairBack: hairBack ? "hairback_default" : null,
+      helmet,
+      hairBack,
       flag: null,
       pet: null,
     };
@@ -98,11 +98,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onBack, onSaved })
         <div style={{ display: "grid", gap: "10px" }}>
           <div style={{ color: "#facc15", fontSize: "13px", fontWeight: 800 }}>ACESSÓRIOS DISPONÍVEIS</div>
           <label style={{ display: "flex", alignItems: "center", gap: "10px", padding: "11px", background: "#0f172a", border: "1px solid #334155", borderRadius: "4px", color: "#e2e8f0", fontSize: "13px" }}>
-            <input type="checkbox" checked={hairBack} onChange={e => { setHairBack(e.target.checked); setSaved(false); }} />
+            <input type="checkbox" checked={!!hairBack} onChange={e => { setHairBack(e.target.checked ? (hairBack || "hairback_default") : null); setSaved(false); }} />
             Cabelo traseiro padrão
           </label>
           <label style={{ display: "flex", alignItems: "center", gap: "10px", padding: "11px", background: "#0f172a", border: "1px solid #334155", borderRadius: "4px", color: "#e2e8f0", fontSize: "13px" }}>
-            <input type="checkbox" checked={helmet} onChange={e => { setHelmet(e.target.checked); setSaved(false); }} />
+            <input type="checkbox" checked={!!helmet} onChange={e => { setHelmet(e.target.checked ? (helmet || "helmet_default") : null); setSaved(false); }} />
             Capacete padrão
           </label>
         </div>
