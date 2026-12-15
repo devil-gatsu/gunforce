@@ -39,5 +39,6 @@ type ProjectileResult struct {
 	Damages      map[string]int     `json:"damages"`
 	TerrainDelta *TerrainDelta      `json:"terrain_delta,omitempty"`
 	SubShots     []ProjectileResult `json:"sub_shots,omitempty"`
+	TunnelDeltas []TerrainDelta      `json:"tunnel_deltas,omitempty"`
 }
 
