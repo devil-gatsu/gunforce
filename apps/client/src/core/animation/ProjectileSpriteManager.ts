@@ -51,8 +51,8 @@ export const CANONICAL_EXPLODE_MAP: Record<number, string[]> = {
   15: ["boomer12", "boomer12", "boomerss"],
   17: ["grub1", "grub2", "grubss"],
   19: ["raon1", "raon2", "raonss"],
-  21: ["mage1", "grub2", "grubss"],
-  22: ["bigfoot2", "bigfoot2", "bigfoot1ss"],
+  21: ["frog12", "frog12", "frogss"],
+  22: ["kalsiddon", "kalsiddon", "kalsiddon"],
   23: ["maya1", "maya2", "mayass"],
   24: ["phoenix1", "phoenix2", "phoenixss"],
 };
