@@ -99,7 +99,7 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ onBack, onEquipmentChang
   ];
 
   return (
-    <main onWheel={e => e.stopPropagation()} onTouchMove={e => e.stopPropagation()} style={{ position: "fixed", inset: 0, zIndex: 9999, boxSizing: "border-box", overflowY: "auto", overflowX: "hidden", WebkitOverflowScrolling: "touch", touchAction: "pan-y", padding: "clamp(12px,3vw,26px) clamp(12px,3vw,26px) 40px", background: "radial-gradient(ellipse at 50% 0%,rgba(14,116,144,.2),transparent 55%),#050a14", color: "#e2e8f0", fontFamily: "var(--font-game)" }}>
+    <main onWheel={e => e.stopPropagation()} onTouchMove={e => e.stopPropagation()} style={{ position: "absolute", inset: 0, zIndex: 30, pointerEvents: "auto", boxSizing: "border-box", overflowY: "auto", overflowX: "hidden", WebkitOverflowScrolling: "touch", overscrollBehaviorY: "contain", touchAction: "pan-y", padding: "clamp(12px,3vw,26px) clamp(12px,3vw,26px) 40px", background: "radial-gradient(ellipse at 50% 0%,rgba(14,116,144,.2),transparent 55%),#050a14", color: "#e2e8f0", fontFamily: "var(--font-game)" }}>
       <div style={{ width: "min(100%,1040px)", margin: "0 auto", display: "grid", gap: "14px", paddingBottom: "24px" }}>
         <header style={{ ...panel, padding: "16px 18px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
           <div><div style={{ color: "#7dd3fc", fontSize: "10px", letterSpacing: "3px" }}>GUNFORCE • CUSTOMIZAÇÃO</div><h1 style={{ margin: "4px 0 0", color: "#facc15", fontSize: "clamp(22px,5vw,32px)" }}>LOJA DE AVATARES</h1><div style={{ color: "#94a3b8", fontSize: "11px", marginTop: "5px" }}>Personalize cada parte do piloto usando somente Gold do jogo.</div></div>
