@@ -6,18 +6,19 @@ interface OfflineRoom {
   mode: string;
   maxPlayers: number;
   bots: number;
+  difficulty: "easy" | "normal" | "hard";
   status: "Aguardando" | "Treino";
 }
 
 interface OfflineLobbyScreenProps {
   nickname: string;
   onBack: () => void;
-  onStartMatch: (botCount: number) => void;
+  onStartMatch: (botCount: number, difficulty: "easy" | "normal" | "hard") => void;
 }
 
 const initialRooms: OfflineRoom[] = [
-  { id: "training-1", name: "Treinamento Metamine", mode: "Solo vs Bots", maxPlayers: 4, bots: 1, status: "Treino" },
-  { id: "training-2", name: "Desafio 1 contra 3", mode: "Solo vs Bots", maxPlayers: 4, bots: 3, status: "Treino" },
+  { id: "training-1", name: "Treinamento Metamine", mode: "Solo vs Bots", maxPlayers: 4, bots: 1, difficulty: "easy", status: "Treino" },
+  { id: "training-2", name: "Desafio 1 contra 3", mode: "Solo vs Bots", maxPlayers: 4, bots: 3, difficulty: "hard", status: "Treino" },
 ];
 
 export const OfflineLobbyScreen: React.FC<OfflineLobbyScreenProps> = ({ nickname, onBack, onStartMatch }) => {
@@ -26,6 +27,7 @@ export const OfflineLobbyScreen: React.FC<OfflineLobbyScreenProps> = ({ nickname
   const [showCreate, setShowCreate] = useState(false);
   const [roomName, setRoomName] = useState("Minha sala");
   const [botCount, setBotCount] = useState(1);
+  const [difficulty, setDifficulty] = useState<"easy" | "normal" | "hard">("normal");
   const [filter, setFilter] = useState<"Todas" | "Treino">("Todas");
 
   const visibleRooms = useMemo(() => rooms.filter(room => filter === "Todas" || room.status === filter), [rooms, filter]);
@@ -37,6 +39,7 @@ export const OfflineLobbyScreen: React.FC<OfflineLobbyScreenProps> = ({ nickname
       mode: "Solo vs Bots",
       maxPlayers: 4,
       bots: botCount,
+      difficulty,
       status: "Treino",
     };
     setRooms(current => [room, ...current]);
@@ -71,7 +74,7 @@ export const OfflineLobbyScreen: React.FC<OfflineLobbyScreenProps> = ({ nickname
             <div style={{ display: "grid", gap: "8px" }}>
               {visibleRooms.map(room => (
                 <div key={room.id} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", alignItems: "center", gap: "10px", padding: "12px", background: "rgba(2,6,23,.72)", border: "1px solid #26364d", borderRadius: "4px" }}>
-                  <div style={{ minWidth: 0 }}><div style={{ color: "#f8fafc", fontWeight: 800, overflow: "hidden", textOverflow: "ellipsis" }}>{room.name}</div><div style={{ color: "#94a3b8", fontSize: "11px", marginTop: "5px" }}>{room.mode} • Metamine • {room.bots} bot(s)</div></div>
+                  <div style={{ minWidth: 0 }}><div style={{ color: "#f8fafc", fontWeight: 800, overflow: "hidden", textOverflow: "ellipsis" }}>{room.name}</div><div style={{ color: "#94a3b8", fontSize: "11px", marginTop: "5px" }}>{room.mode} • Metamine • {room.bots} bot(s) • {room.difficulty === "easy" ? "Fácil" : room.difficulty === "hard" ? "Difícil" : "Normal"}</div></div>
                   <button className="pixel-btn pixel-btn-slate" onClick={() => setActiveRoom(room)} style={{ padding: "8px 12px", color: "#fff", cursor: "pointer" }}>Entrar</button>
                 </div>
               ))}
@@ -101,6 +104,7 @@ export const OfflineLobbyScreen: React.FC<OfflineLobbyScreenProps> = ({ nickname
               <div style={{ background: "#08111f", padding: "10px", borderRadius: "4px" }}><div style={{ color: "#94a3b8", fontSize: "10px" }}>MODO</div><strong>Solo vs Bots</strong></div>
               <div style={{ background: "#08111f", padding: "10px", borderRadius: "4px" }}><div style={{ color: "#94a3b8", fontSize: "10px" }}>MAPA</div><strong>Metamine</strong></div>
               <div style={{ background: "#08111f", padding: "10px", borderRadius: "4px" }}><div style={{ color: "#94a3b8", fontSize: "10px" }}>JOGADORES</div><strong>1 / 4</strong></div>
+              <div style={{ background: "#08111f", padding: "10px", borderRadius: "4px" }}><div style={{ color: "#94a3b8", fontSize: "10px" }}>DIFICULDADE</div><strong>{activeRoom.difficulty === "easy" ? "Fácil" : activeRoom.difficulty === "hard" ? "Difícil" : "Normal"}</strong></div>
             </div>
             <div style={{ color: "#7dd3fc", fontSize: "10px", letterSpacing: "2px", marginBottom: "8px" }}>VAGAS DA SALA</div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(125px,1fr))", gap: "8px", marginBottom: "14px" }}>
@@ -115,7 +119,7 @@ export const OfflineLobbyScreen: React.FC<OfflineLobbyScreenProps> = ({ nickname
                 </div>
               ))}
             </div>
-            <button className="pixel-btn pixel-btn-primary" onClick={() => onStartMatch(activeRoom.bots)} style={{ width: "100%", maxWidth: "340px", padding: "12px", color: "#fff", cursor: "pointer" }}>⚔️ Iniciar partida</button>
+            <button className="pixel-btn pixel-btn-primary" onClick={() => onStartMatch(activeRoom.bots, activeRoom.difficulty)} style={{ width: "100%", maxWidth: "340px", padding: "12px", color: "#fff", cursor: "pointer" }}>⚔️ Iniciar partida</button>
           </section>
         )}
 
@@ -125,6 +129,7 @@ export const OfflineLobbyScreen: React.FC<OfflineLobbyScreenProps> = ({ nickname
               <h2 style={{ margin: 0, color: "#facc15" }}>Criar sala local</h2>
               <label style={{ display: "grid", gap: "6px", fontSize: "12px", color: "#cbd5e1" }}>Nome da sala<input value={roomName} maxLength={28} onChange={e => setRoomName(e.target.value)} style={{ padding: "10px", background: "#020617", border: "1px solid #334155", color: "#fff" }} /></label>
               <label style={{ display: "grid", gap: "6px", fontSize: "12px", color: "#cbd5e1" }}>Quantidade de bots<select value={botCount} onChange={e => setBotCount(Number(e.target.value))} style={{ padding: "10px", background: "#020617", border: "1px solid #334155", color: "#fff" }}><option value={1}>1 bot</option><option value={2}>2 bots</option><option value={3}>3 bots</option></select></label>
+              <label style={{ display: "grid", gap: "6px", fontSize: "12px", color: "#cbd5e1" }}>Dificuldade dos bots<select value={difficulty} onChange={e => setDifficulty(e.target.value as "easy" | "normal" | "hard")} style={{ padding: "10px", background: "#020617", border: "1px solid #334155", color: "#fff" }}><option value="easy">Fácil</option><option value="normal">Normal</option><option value="hard">Difícil</option></select></label>
               <div style={{ display: "flex", gap: "8px" }}><button className="pixel-btn pixel-btn-primary" onClick={createRoom} style={{ flex: 1, padding: "10px", color: "#fff", cursor: "pointer" }}>Criar</button><button onClick={() => setShowCreate(false)} style={{ padding: "10px", background: "#1e293b", color: "#fff", border: "1px solid #475569", cursor: "pointer" }}>Cancelar</button></div>
             </section>
           </div>
