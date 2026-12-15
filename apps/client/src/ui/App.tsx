@@ -91,6 +91,12 @@ export const App: React.FC = () => {
     connection.handler.on(Opcode.ROOM_STATE, (msg) => {
       const room = msg.json<RoomState>();
       setCurrentRoom(room);
+      let avatarEquipment: AvatarEquipment = {};
+      try { avatarEquipment = JSON.parse(localStorage.getItem("gunforce.avatarEquipment") || "{}") as AvatarEquipment; } catch {}
+      connection.send(Opcode.SET_AVATAR, {
+        gender: localStorage.getItem("gunforce.gender") === "female" ? "female" : "male",
+        avatar_equipment: avatarEquipment,
+      });
       setScreen("room");
     });
 
