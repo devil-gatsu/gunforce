@@ -273,8 +273,8 @@ export const App: React.FC = () => {
           onBack={() => setScreen("home")}
         />
       )}
-      {screen === "profile" && <ProfileScreen onBack={() => setScreen("home")} onSaved={(nickname, gender, equipment) => { setLocalNickname(nickname); setSelectedGender(gender); setSelectedAvatarEquipment(equipment); if (arenaInstance) { arenaInstance.setPlayerGender(gender); arenaInstance.setPlayerNickname(nickname); arenaInstance.setPlayerAvatarEquipment(equipment); } }} />}
-      {screen === "shop" && <ShopScreen onBack={() => setScreen("home")} onEquipmentChanged={(equipment) => { setSelectedAvatarEquipment(equipment); if (arenaInstance) arenaInstance.setPlayerAvatarEquipment(equipment); }} />}
+      {screen === "profile" && <ProfileScreen onBack={() => setScreen("home")} onSaved={(nickname, gender, equipment) => { setLocalNickname(nickname); setSelectedGender(gender); setSelectedAvatarEquipment(equipment); connection.send(Opcode.SET_AVATAR, { gender, avatar_equipment: equipment }); if (arenaInstance) { arenaInstance.setPlayerGender(gender); arenaInstance.setPlayerNickname(nickname); arenaInstance.setPlayerAvatarEquipment(equipment); } }} />}
+      {screen === "shop" && <ShopScreen onBack={() => setScreen("home")} onEquipmentChanged={(equipment) => { setSelectedAvatarEquipment(equipment); connection.send(Opcode.SET_AVATAR, { gender: selectedGender, avatar_equipment: equipment }); if (arenaInstance) arenaInstance.setPlayerAvatarEquipment(equipment); }} />}
       {screen === "offlineLobby" && (
         <OfflineLobbyScreen
           nickname={localNickname}
