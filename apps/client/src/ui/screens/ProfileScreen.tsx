@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 
-interface ProfileScreenProps { onBack: () => void; }
-export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onBack }) => {
+interface ProfileScreenProps { onBack: () => void; onSaved?: (nickname: string, gender: "male" | "female") => void; }
+export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onBack, onSaved }) => {
   const [nickname, setNickname] = useState(() => {
     try { return localStorage.getItem("gunforce.nickname") || "Piloto"; } catch { return "Piloto"; }
   });
@@ -16,6 +16,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onBack }) => {
       localStorage.setItem("gunforce.nickname", clean);
       localStorage.setItem("gunforce.gender", gender);
     } catch {}
+    onSaved?.(clean, gender);
     setSaved(true);
   };
   return (
