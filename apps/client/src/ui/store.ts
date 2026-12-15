@@ -18,7 +18,7 @@ export interface UIState {
   currentRoom?: RoomState;
   chatMessages: ChatEntry[];
 
-  setScreen: (screen: "home" | "garage" | "profile" | "offlineLobby" | "arena" | "login" | "lobby" | "room" | "match") => void;
+  setScreen: (screen: "home" | "garage" | "profile" | "shop" | "offlineLobby" | "arena" | "login" | "lobby" | "room" | "match") => void;
   setAuth: (token: string, user: UserInfo) => void;
   setRooms: (rooms: RoomState[]) => void;
   setCurrentRoom: (room?: RoomState) => void;
