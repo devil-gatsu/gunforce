@@ -102,6 +102,8 @@ export class CombatArena {
   public onItemUsedThisTurnChange?: (used: boolean) => void;
   public onPlayerItemsChange?: (items: ("dual" | "dual_plus" | "teleport" | null)[]) => void;
   public onMatchReset?: () => void;
+  public onMatchResult?: (result: { outcome: "victory"; defeatedBots: number }) => void;
+  private matchResultReported = false;
   public onChatMessage?: (msg: { sender: string; text: string; isSystem?: boolean }) => void;
   /** Emitted whenever authoritative-style damage is applied to a player or bot. */
   public onCombatLog?: (entry: { target: string; amount: number; source: "player" | "bot" | "self" }) => void;
@@ -1448,8 +1450,12 @@ export class CombatArena {
       const isPlayerAlive = this.player.hp > 0 && !this.isPlayerBunged;
       const aliveBots = this.bots.filter((b) => !b.isDead && b.mobile.hp > 0);
 
-      // A. If no bots are alive, player takes the turn
+      // A. All opponents defeated: report one local victory reward for this match.
       if (aliveBots.length === 0) {
+        if (!this.matchResultReported) {
+          this.matchResultReported = true;
+          this.onMatchResult?.({ outcome: "victory", defeatedBots: this.bots.length });
+        }
         this.switchToPlayerTurn();
         return;
       }
@@ -1916,6 +1922,7 @@ export class CombatArena {
     this.aimController.stopCharging();
 
     this.turnNumber = 1;
+    this.matchResultReported = false;
     this.playerDelay = 0;
     this.botDelay = 10;
     this.isTurnTimerFrozen = true;
