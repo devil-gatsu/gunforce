@@ -3,7 +3,8 @@ import type { AvatarEquipment, AvatarSlotKey } from "../../core/constants/avatar
 import { DEFAULT_AVATAR_EQUIPMENT } from "../../core/constants/avatarSlots.js";
 import { ProgressionManager } from "../../core/progression/ProgressionManager.js";
 import { COSMETIC_CATALOG, InventoryManager } from "../../core/progression/InventoryManager.js";
-import { DRAGONBOUND_AVATARS } from "../../core/constants/dragonboundAvatarCatalog.js";
+import { DRAGONBOUND_AVATARS, dragonboundAvatarSrc } from "../../core/constants/dragonboundAvatarCatalog.js";
+import { AvatarPreview } from "../components/AvatarPreview.js";
 
 interface ShopScreenProps {
   onBack: () => void;
@@ -15,7 +16,6 @@ const categories: { id: ShopCategory; label: string; icon: string }[] = [
   { id: "body", label: "CORPO", icon: "▣" }, { id: "eyes", label: "ÓCULOS", icon: "◉" },
   { id: "flag", label: "BANDEIRAS", icon: "⚑" }, { id: "pet", label: "MASCOTES", icon: "♧" },
 ];
-const assetId = (id: string) => id.replace(/_(blue|red|violet|gold|green)$/, "");
 const tintFilter = (id: string) => id.endsWith("_blue") ? "hue-rotate(165deg) saturate(1.35)"
   : id.endsWith("_red") ? "hue-rotate(125deg) saturate(1.6)"
   : id.endsWith("_violet") ? "hue-rotate(245deg) saturate(1.5)"
@@ -58,12 +58,6 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ onBack, onEquipmentChang
     onEquipmentChanged(next); setNotice("ACESSÓRIO REMOVIDO.");
   };
   const panel: React.CSSProperties = { background:"linear-gradient(180deg,#087da9 0%,#005278 100%)", border:"3px solid #00354d", boxShadow:"inset 0 0 0 2px #42d9ed, 0 4px 0 #002b42", borderRadius:12 };
-  const layers = [
-    { id:previewEquipment.flag,z:1,x:0,y:0,anchor:53.125 }, { id:previewEquipment.hairBack,z:2,x:10.5,y:0,anchor:53.125 },
-    { id:previewEquipment.body,z:3,x:0,y:0,anchor:53.125 }, { id:previewEquipment.face,z:4,x:10.5,y:-9,anchor:43.75 },
-    { id:previewEquipment.eyes,z:5,x:10.5,y:-9,anchor:43.75 }, { id:previewEquipment.helmet,z:6,x:10.5,y:-9,anchor:43.75 },
-    { id:previewEquipment.pet,z:7,x:13.5,y:-13.5,anchor:53.125 },
-  ];
   const ownedCatalog = COSMETIC_CATALOG.filter(item => owned.includes(item.id));
   return (
     <main onWheel={e=>e.stopPropagation()} onTouchMove={e=>e.stopPropagation()} style={{position:"absolute",inset:0,zIndex:30,pointerEvents:"auto",overflowY:"auto",overflowX:"hidden",WebkitOverflowScrolling:"touch",overscrollBehaviorY:"contain",touchAction:"pan-y",padding:"clamp(8px,2vw,20px)",background:"radial-gradient(ellipse at 50% 0%,#65d9ed 0%,#0a82b5 48%,#03476e 100%)",color:"#eaffff",fontFamily:"var(--font-game)"}}>
@@ -83,7 +77,7 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ onBack, onEquipmentChang
               return <article key={item.id} style={{minWidth:0,display:"flex",flexDirection:"column",gap:5,padding:6,background:"linear-gradient(180deg,#0798c6,#006087)",border:"2px solid #003c58",borderRadius:8,boxShadow:"inset 0 0 0 1px #55dbed,0 2px 0 #00364e"}}>
                 <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:3,background:"linear-gradient(90deg,#8cf0fa,#12a8d1)",borderRadius:5,padding:"4px 5px",color:"#00374d",fontSize:10,fontWeight:900}}><span style={{overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{item.name}</span><span style={{flex:"0 0 auto",background:"#075b9b",color:"#fff",borderRadius:4,padding:"2px 4px",fontSize:8}}>GOLD</span></div>
                 <div style={{display:"grid",gridTemplateColumns:"minmax(55px,1fr) minmax(42px,.55fr)",gap:4,alignItems:"center",minHeight:82}}>
-                  <div style={{height:82,display:"grid",placeItems:"center",background:"#dceef0",border:"2px solid #00516e",borderRadius:3,overflow:"hidden"}}>{(() => { const original = item.id.startsWith("db-avatar-") ? DRAGONBOUND_AVATARS.find(entry => entry.id === Number(item.id.slice(10))) : undefined; return original ? <div role="img" aria-label={item.name} style={{width:original.frame.width,height:original.frame.height,maxWidth:76,maxHeight:76,backgroundImage:"url("+original.src+")",backgroundRepeat:"no-repeat",backgroundPosition:"-"+original.frame.x+"px 0",imageRendering:"pixelated",transform:"scale(1.25)",transformOrigin:"center"}}/> : <img alt={item.name} src={import.meta.env.BASE_URL+"sprites/avatars/default/"+item.baseItemId+".png"} onError={e=>{e.currentTarget.style.display="none"}} style={{width:"100%",height:"100%",objectFit:"contain",imageRendering:"pixelated",filter:tintFilter(item.id)}} />; })()}</div>
+                  <div style={{height:82,display:"grid",placeItems:"center",background:"#dceef0",border:"2px solid #00516e",borderRadius:3,overflow:"hidden"}}>{(() => { const original = item.id.startsWith("db-avatar-") ? DRAGONBOUND_AVATARS.find(entry => entry.id === Number(item.id.slice(10))) : undefined; return original ? <div role="img" aria-label={item.name} style={{width:original.frame.width,height:original.frame.height,maxWidth:76,maxHeight:76,backgroundImage:"url("+dragonboundAvatarSrc(original)+")",backgroundRepeat:"no-repeat",backgroundPosition:"-"+original.frame.x+"px 0",imageRendering:"pixelated",transform:"scale(1.25)",transformOrigin:"center"}}/> : <img alt={item.name} src={import.meta.env.BASE_URL+"sprites/avatars/default/"+item.baseItemId+".png"} onError={e=>{e.currentTarget.style.display="none"}} style={{width:"100%",height:"100%",objectFit:"contain",imageRendering:"pixelated",filter:tintFilter(item.id)}} />; })()}</div>
                   <div style={{display:"grid",gap:4,fontSize:9,color:"#e2fbff",fontWeight:900}}><span>✦ {item.rarity.toUpperCase()}</span><span>♟ {slotLabel[item.slot]}</span><span>{isEquipped?"✓ EQUIPADO":isOwned?"✓ POSSUI":"＋ DISPONÍVEL"}</span></div>
                 </div>
                 <div style={{textAlign:"center",fontWeight:900,lineHeight:1.12,color:"#ffef52",textShadow:"1px 2px #704900",fontSize:14}}>{isOwned?"ADQUIRIDO":item.priceGold.toLocaleString("pt-BR")+" GOLD"}</div>
@@ -102,8 +96,8 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({ onBack, onEquipmentChang
             <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",background:"linear-gradient(90deg,#8df2fa,#0b9ec9)",border:"2px solid #00445f",borderRadius:6,padding:"7px 9px",color:"#00374d"}}><strong style={{fontSize:14,textShadow:"1px 1px #fff"}}>MY AVATAR</strong><strong style={{fontSize:11}}>LV. 01</strong></div>
             <div style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) 92px",gap:8,alignItems:"center",background:"#003d5a",border:"2px solid #002d43",borderRadius:6,padding:8}}>
               <div style={{fontSize:10,color:"#b9f6ff",lineHeight:1.8}}><div>✦ Ataque <b style={{float:"right",color:"#fff"}}>00</b></div><div>✦ Defesa <b style={{float:"right",color:"#fff"}}>00</b></div><div>✦ Precisão <b style={{float:"right",color:"#fff"}}>00</b></div><div>✦ Energia <b style={{float:"right",color:"#fff"}}>00</b></div></div>
-              <div style={{width:92,height:105,position:"relative",background:"radial-gradient(circle,#b9f6ff,#167ca6 70%)",border:"2px solid #00334d",borderRadius:5,overflow:"hidden"}}>
-                <div style={{position:"absolute",inset:0,transform:"scale(1.12)",transformOrigin:"center 65%"}}>{layers.filter(l=>!!l.id).map((l,i)=><img key={String(l.id)+i} alt="" draggable={false} src={import.meta.env.BASE_URL+"sprites/avatars/default/"+assetId(l.id!)+".png"} onError={e=>{e.currentTarget.style.display="none"}} style={{position:"absolute",width:100,height:100,objectFit:"fill",left:`calc(50% + ${l.x/2}px)`,top:`calc(50% + ${l.y/2}px)`,transform:`translate(-50%,-${l.anchor}%)`,zIndex:l.z,imageRendering:"pixelated",filter:tintFilter(l.id!),pointerEvents:"none"}}/>)}</div>
+              <div style={{width:92,height:105,position:"relative",display:"grid",placeItems:"center",background:"radial-gradient(circle,#b9f6ff,#167ca6 70%)",border:"2px solid #00334d",borderRadius:5,overflow:"hidden"}}>
+                <AvatarPreview gender={localStorage.getItem("gunforce.gender")==="female"?"female":"male"} equipment={previewEquipment} size={96} label="Prévia do avatar na loja"/>
               </div>
             </div>
             <div style={{background:"#005477",border:"2px solid #00364e",borderRadius:5,padding:7}}><strong style={{fontSize:11,color:"#eaffff"}}>EQUIPAMENTOS ATIVOS</strong><div style={{display:"grid",gap:3,marginTop:5}}>{(["hairBack","helmet","face","eyes","body","flag","pet"] as AvatarSlotKey[]).map(slot=>{const item=COSMETIC_CATALOG.find(entry=>entry.id===equipment[slot]);return <div key={slot} style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:4,padding:"5px 6px",background:"#087da8",border:"1px solid #36b9d7",borderRadius:3,fontSize:9}}><span style={{overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{slotLabel[slot]} • {item?.name||"PADRÃO"}</span>{item&&<button onClick={()=>unequip(slot)} style={{border:0,borderRadius:3,padding:"3px 5px",background:"#034a68",color:"#fff",fontSize:8,cursor:"pointer"}}>×</button>}</div>})}</div></div>
