@@ -1,6 +1,7 @@
 import React from "react";
 import { MOBILES_DATA } from "../../core/constants/mobiles.js";
 import { AudioManager } from "../../core/audio/AudioManager.js";
+import { MobileSpritePreview } from "./MobileSpritePreview.js";
 
 interface MobileSelectorProps {
   selectedMobileId: number;
@@ -63,7 +64,6 @@ export const MobileSelector: React.FC<MobileSelectorProps> = ({
       display: "flex",
       flexDirection: "column",
       gap: "12px",
-      imageRendering: "pixelated",
       boxSizing: "border-box",
     }}>
       <div style={{
@@ -108,7 +108,7 @@ export const MobileSelector: React.FC<MobileSelectorProps> = ({
               onClick={() => handleSelect(m.id)}
               style={{
                 minWidth: 0,
-                minHeight: "76px",
+                minHeight: "142px",
                 background: isSelected ? "linear-gradient(180deg, #075985 0%, #0369a1 100%)" : "linear-gradient(180deg, #1e293b 0%, #0f172a 100%)",
                 border: isSelected ? "2px solid #7dd3fc" : "2px solid #020617",
                 borderRadius: "4px",
@@ -123,6 +123,7 @@ export const MobileSelector: React.FC<MobileSelectorProps> = ({
                 boxShadow: isSelected ? "0 0 10px rgba(56,189,248,.55), inset 1px 1px 0 #fff" : "inset 1px 1px 0 rgba(255,255,255,.16), 0 2px 0 #000",
               }}
             >
+              <div style={{ width: "100%", height: "72px", display: "grid", placeItems: "center", background: "radial-gradient(ellipse,rgba(56,189,248,.16),rgba(2,6,23,.35) 70%)", borderRadius: "3px" }}><MobileSpritePreview mobileId={m.id} size={68} label={m.name} /></div>
               <span style={{ background: `${color}25`, border: `1px solid ${color}80`, color, borderRadius: "3px", fontSize: "10px", fontWeight: 800, padding: "2px 6px", letterSpacing: ".5px" }}>
                 {m.name.slice(0, 3).toUpperCase()}
               </span>
