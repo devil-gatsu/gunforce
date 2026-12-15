@@ -59,8 +59,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onBack, onSaved })
   });
 
   return (
-    <main style={{ position: "absolute", inset: 0, zIndex: 30, pointerEvents: "auto", display: "flex", alignItems: "center", justifyContent: "center", overflowY: "auto", padding: "18px", background: "rgba(3,7,18,.96)", color: "#f8fafc" }}>
-      <section className="pixel-box" style={{ width: "min(100%, 460px)", maxHeight: "100%", overflowY: "auto", padding: "24px", display: "flex", flexDirection: "column", gap: "16px" }}>
+    <main style={{ position: "fixed", inset: 0, zIndex: 200, pointerEvents: "auto", display: "flex", alignItems: "flex-start", justifyContent: "center", overflowY: "auto", WebkitOverflowScrolling: "touch", overscrollBehaviorY: "contain", boxSizing: "border-box", padding: "18px 12px 28px", background: "rgba(3,7,18,.96)", color: "#f8fafc" }}>
+      <section className="pixel-box" style={{ width: "min(100%, 460px)", maxHeight: "none", overflow: "visible", boxSizing: "border-box", padding: "20px", display: "flex", flexDirection: "column", gap: "16px" }}>
         <h2 style={{ margin: 0, color: "#38bdf8", fontSize: "22px" }}>👤 PERFIL E AVATAR</h2>
         <label style={{ display: "flex", flexDirection: "column", gap: "8px", color: "#cbd5e1", fontSize: "13px" }}>
           Apelido
@@ -106,19 +106,21 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onBack, onSaved })
             <strong style={{ color: "#facc15", fontSize: "13px" }}>EDITOR DE AVATAR</strong>
             <span style={{ color: "#64748b", fontSize: "9px" }}>PRÉ-VISUALIZAÇÃO</span>
           </div>
-          <div style={{ display: "grid", placeItems: "center", minHeight: "170px", background: "radial-gradient(circle,#1e3a5f 0%,#08111f 68%)", border: "1px solid #263f60", borderRadius: "4px" }}>
-            <div aria-label="Prévia do avatar equipado" style={{ position: "relative", width: "128px", height: "128px", imageRendering: "pixelated" }}>
+          <div style={{ display: "grid", placeItems: "center", minHeight: "190px", background: "radial-gradient(circle,#1e3a5f 0%,#08111f 68%)", border: "1px solid #263f60", borderRadius: "4px", overflow: "hidden" }}>
+            <div aria-label="Prévia do avatar equipado" style={{ position: "relative", width: "160px", height: "160px", imageRendering: "pixelated" }}>
               {[
-                { id: flag, z: 1, left: "50%", top: "50%" },
-                { id: hairBack, z: 2, left: "50%", top: "50%" },
-                { id: gender === "female" ? "body_female" : "body_default", z: 3, left: "50%", top: "50%" },
-                { id: gender === "female" ? "face_female" : "face_default", z: 4, left: "61%", top: "41%" },
-                { id: gender === "female" ? "eyes_open_female" : "eyes_open", z: 5, left: "61%", top: "41%" },
-                { id: helmet, z: 6, left: "61%", top: "41%" },
-                { id: pet, z: 7, left: "64%", top: "62%" },
-              ].filter(layer => !!layer.id).map((layer, index) => (
-                <img key={`${layer.id}-${index}`} alt="" src={`${import.meta.env.BASE_URL}sprites/avatars/default/${layer.id?.replace(/_(blue|red|violet|gold|green)$/, "")}.png`} style={{ position: "absolute", width: "128px", height: "128px", objectFit: "contain", left: layer.left, top: layer.top, transform: "translate(-50%,-50%)", zIndex: layer.z, imageRendering: "pixelated", filter: layer.id?.endsWith("_blue") ? "hue-rotate(165deg) saturate(1.35)" : layer.id?.endsWith("_red") ? "hue-rotate(125deg) saturate(1.6)" : layer.id?.endsWith("_violet") ? "hue-rotate(245deg) saturate(1.5)" : layer.id?.endsWith("_gold") ? "hue-rotate(35deg) saturate(1.7)" : layer.id?.endsWith("_green") ? "hue-rotate(95deg) saturate(1.6)" : "none" }} />
-              ))}
+                { id: flag, z: 1, x: 0, y: 0, anchorY: 53.125 },
+                { id: hairBack, z: 2, x: 0, y: 0, anchorY: 53.125 },
+                { id: gender === "female" ? "body_female" : "body_default", z: 3, x: 0, y: 0, anchorY: 53.125 },
+                { id: gender === "female" ? "face_female" : "face_default", z: 4, x: 17.5, y: -15, anchorY: 43.75 },
+                { id: gender === "female" ? "eyes_open_female" : "eyes_open", z: 5, x: 17.5, y: -15, anchorY: 43.75 },
+                { id: helmet, z: 6, x: 17.5, y: -15, anchorY: 43.75 },
+                { id: pet, z: 7, x: 22.5, y: -22.5, anchorY: 53.125 },
+              ].filter(layer => !!layer.id).map((layer, index) => {
+                const baseId = layer.id!.replace(/_(blue|red|violet|gold|green)$/, "");
+                const tintFilter = layer.id!.endsWith("_blue") ? "hue-rotate(165deg) saturate(1.35)" : layer.id!.endsWith("_red") ? "hue-rotate(125deg) saturate(1.6)" : layer.id!.endsWith("_violet") ? "hue-rotate(245deg) saturate(1.5)" : layer.id!.endsWith("_gold") ? "hue-rotate(35deg) saturate(1.7)" : layer.id!.endsWith("_green") ? "hue-rotate(95deg) saturate(1.6)" : "none";
+                return <img key={`${layer.id}-${index}`} alt="" draggable={false} src={`${import.meta.env.BASE_URL}sprites/avatars/default/${baseId}.png`} onError={e => { e.currentTarget.style.display = "none"; }} style={{ position: "absolute", width: "160px", height: "160px", objectFit: "fill", left: `calc(50% + ${layer.x}px)`, top: `calc(50% + ${layer.y}px)`, transform: `translate(-50%,-${layer.anchorY}%)`, zIndex: layer.z, imageRendering: "pixelated", filter: tintFilter, pointerEvents: "none" }} />;
+              })}
             </div>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,150px),1fr))", gap: "9px" }}>
