@@ -28,8 +28,8 @@ export const CANONICAL_BULLET_MAP: Record<number, string[]> = {
   19: ["raon1", "raon2", "raonss"],
   21: ["frog12", "frog12", "frogss"],
   22: ["kalsiddon1_tiny", "kalsiddon2_tiny", "kalsiddonss_tiny"],
-  23: ["armor1", "armor2", "armorss"],
-  24: ["dragon1", "dragon2_ss", "dragon2_ss_ion"],
+  23: ["maya1", "maya2", "mayass"],
+  24: ["phoenix1", "phoenix2", "phoenixss"],
 };
 
 export const CANONICAL_EXPLODE_MAP: Record<number, string[]> = {
@@ -53,8 +53,8 @@ export const CANONICAL_EXPLODE_MAP: Record<number, string[]> = {
   19: ["raon1", "raon2", "raonss"],
   21: ["mage1", "grub2", "grubss"],
   22: ["bigfoot2", "bigfoot2", "bigfoot1ss"],
-  23: ["armor1", "armor2", "armorss"],
-  24: ["dragon1", "dragon2", "dragonss"],
+  23: ["maya1", "maya2", "mayass"],
+  24: ["phoenix1", "phoenix2", "phoenixss"],
 };
 
 export class ProjectileSpriteManager {
