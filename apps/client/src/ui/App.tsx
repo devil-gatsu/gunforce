@@ -8,6 +8,7 @@ import { MatchHUD } from "./screens/MatchHUD.js";
 import { HomeScreen } from "./screens/HomeScreen.js";
 import { GarageScreen } from "./screens/GarageScreen.js";
 import { ProfileScreen } from "./screens/ProfileScreen.js";
+import { OfflineLobbyScreen } from "./screens/OfflineLobbyScreen.js";
 import { CombatArena } from "../core/combat/CombatArena.js";
 import { Opcode, ChannelState, RoomState, ProjectileResultState } from "@gumbound/shared";
 
@@ -25,6 +26,12 @@ export const App: React.FC = () => {
   const [selectedMobileId, setSelectedMobileId] = useState<number>(() => {
     try { return Number(localStorage.getItem("gunforce.mobileId") ?? 0); } catch { return 0; }
   });
+  const [selectedGender] = useState<"male" | "female">(() => {
+    try { return localStorage.getItem("gunforce.gender") === "female" ? "female" : "male"; } catch { return "male"; }
+  });
+  const [localNickname] = useState(() => {
+    try { return localStorage.getItem("gunforce.nickname") || "Piloto"; } catch { return "Piloto"; }
+  });
 
   const handleSelectGarageMobile = (mobileId: number) => {
     setSelectedMobileId(mobileId);
@@ -33,17 +40,20 @@ export const App: React.FC = () => {
     if (arena) arena.setPlayerMobile(mobileId);
   };
 
-  const handleStartSolo = () => {
+  const handleStartSolo = async (requestedBotCount = 1) => {
     const globals = window as unknown as { __arena?: CombatArena; __engine?: import("../core/engine/GameEngine.js").GameEngine };
     let arena = globals.__arena;
     if (!arena && globals.__engine) {
       arena = new CombatArena(globals.__engine);
       globals.__arena = arena;
     } else if (arena) {
-      void arena.resetMap();
+      await arena.resetMap();
     }
     if (arena) {
+      // Apply selections after resetMap has finished reloading the terrain.
       arena.setPlayerMobile(selectedMobileId);
+      arena.setPlayerGender(selectedGender);
+      arena.setBotCount(requestedBotCount);
       setArenaInstance(arena);
       setScreen("arena");
     }
@@ -238,6 +248,7 @@ export const App: React.FC = () => {
           onOpenGarage={() => setScreen("garage")}
           onOpenProfile={() => setScreen("profile")}
           onOpenMultiplayer={() => setScreen("login")}
+          onOpenLobby={() => setScreen("offlineLobby")}
         />
       )}
       {screen === "garage" && (
@@ -248,7 +259,14 @@ export const App: React.FC = () => {
         />
       )}
       {screen === "profile" && <ProfileScreen onBack={() => setScreen("home")} />}
-      {screen === "arena" && <ArenaScreen arena={arenaInstance} initialMobileId={selectedMobileId} />}
+      {screen === "offlineLobby" && (
+        <OfflineLobbyScreen
+          nickname={localNickname}
+          onBack={() => setScreen("home")}
+          onStartMatch={handleStartSolo}
+        />
+      )}
+      {screen === "arena" && <ArenaScreen arena={arenaInstance} initialMobileId={selectedMobileId} initialGender={selectedGender} />}
       {screen === "login" && <LoginScreen />}
       {screen === "lobby" && <LobbyScreen />}
       {screen === "room" && <RoomScreen />}
