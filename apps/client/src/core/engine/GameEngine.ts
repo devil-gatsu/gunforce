@@ -45,6 +45,18 @@ export class GameEngine {
   private dragStartPos: { x: number; y: number } = { x: 0, y: 0 };
 
   public parallaxContainer: Container;
+  private resizeObserver?: ResizeObserver;
+
+  /** Fits the battlefield to the available viewport while preserving its proportions. */
+  public get viewportScale(): number {
+    const width = Math.max(1, this.screenW);
+    const height = Math.max(1, this.screenH);
+    return Math.min(1, width / 1280, height / 720);
+  }
+
+  public get effectiveCameraZoom(): number {
+    return this.cameraZoom * this.viewportScale;
+  }
 
   constructor() {
     this.app = new Application();
@@ -105,26 +117,6 @@ export class GameEngine {
     // Right-Click Drag to Pan Camera across battlefield (Authentic GunBound glove hand)
     window.addEventListener("contextmenu", (e) => e.preventDefault());
 
-    // Completely lock manual mouse wheel scrolling and zooming
-    window.addEventListener(
-      "wheel",
-      (e) => {
-        e.preventDefault();
-      },
-      { passive: false }
-    );
-
-    // Prevent manual keyboard browser/page zoom shortcuts (Ctrl +/- / 0)
-    window.addEventListener(
-      "keydown",
-      (e) => {
-        if (e.ctrlKey && (e.key === "+" || e.key === "-" || e.key === "=" || e.key === "0")) {
-          e.preventDefault();
-        }
-      },
-      { passive: false }
-    );
-
     window.addEventListener("pointerdown", (e) => {
       if (e.button === 2) {
         this.isDraggingCamera = true;
@@ -142,7 +134,7 @@ export class GameEngine {
         const dx = e.clientX - this.dragStartPos.x;
         const dy = e.clientY - this.dragStartPos.y;
         this.dragStartPos = { x: e.clientX, y: e.clientY };
-        this.panBy(-dx / this.cameraZoom, -dy / this.cameraZoom);
+        this.panBy(-dx / this.effectiveCameraZoom, -dy / this.effectiveCameraZoom);
       }
     });
 
@@ -155,18 +147,26 @@ export class GameEngine {
       }
     });
 
-    // Handle Window Resizing
-    window.addEventListener("resize", () => this.handleResize());
+    // Observe the actual game container, not only the browser window. This also
+    // handles split-screen, devtools and parent-layout changes.
+    if (typeof ResizeObserver !== "undefined") {
+      this.resizeObserver = new ResizeObserver(() => this.handleResize());
+      this.resizeObserver.observe(containerElement);
+    }
+    window.addEventListener("resize", this.handleResize);
     this.handleResize();
   }
 
-  public handleResize() {
+  public handleResize = () => {
     const parent = this.app.canvas.parentElement;
     if (!parent) return;
-    const w = parent.clientWidth || 800;
-    const h = parent.clientHeight || 600;
-    this.app.renderer.resize(w, h);
-  }
+    const bounds = parent.getBoundingClientRect();
+    const w = Math.max(1, Math.round(bounds.width || parent.clientWidth || 800));
+    const h = Math.max(1, Math.round(bounds.height || parent.clientHeight || 600));
+    if (this.app.screen.width !== w || this.app.screen.height !== h) {
+      this.app.renderer.resize(w, h);
+    }
+  };
 
   public panTo(worldX: number, worldY: number, instant: boolean = false) {
     this.targetCameraX = worldX;
@@ -308,8 +308,8 @@ export class GameEngine {
   public isPointOnScreen(worldX: number, worldY: number, margin: number = 40): boolean {
     const screenW = this.app.screen.width;
     const screenH = this.app.screen.height;
-    const sx = screenW / 2 + (worldX - this.cameraX) * this.cameraZoom;
-    const sy = screenH / 2 + (worldY - this.cameraY) * this.cameraZoom;
+    const sx = screenW / 2 + (worldX - this.cameraX) * this.effectiveCameraZoom;
+    const sy = screenH / 2 + (worldY - this.cameraY) * this.effectiveCameraZoom;
     return sx >= -margin && sx <= screenW + margin && sy >= -margin && sy <= screenH + margin;
   }
 
@@ -372,7 +372,7 @@ export class GameEngine {
     // View positioning centered around camera position with true screen-space trauma offset
     this.worldContainer.pivot.set(this.cameraX, this.cameraY);
     this.worldContainer.position.set(screenW / 2 + this.shakeOffsetX, screenH / 2 + this.shakeOffsetY);
-    this.worldContainer.scale.set(this.cameraZoom);
+    this.worldContainer.scale.set(this.effectiveCameraZoom);
     this.worldContainer.rotation = this.shakeRotation;
 
     // Dynamic Panoramic Parallax Engine (Widescreen 16:9 Adapted)
@@ -429,6 +429,8 @@ export class GameEngine {
   }
 
   public destroy() {
+    this.resizeObserver?.disconnect();
+    window.removeEventListener("resize", this.handleResize);
     this.app.destroy(true, { children: true, texture: false });
   }
 }
