@@ -253,8 +253,8 @@ export class AvatarRiderEntity extends Container {
   }
 
   public async setEquipment(equipment: Partial<AvatarEquipment>) {
-    const slots = Object.keys(equipment) as AvatarSlotKey[];
-    await Promise.all(slots.map((slot) => this.equip(slot, equipment[slot] ?? null)));
+    this.equipment = { ...this.equipment, ...equipment };
+    await this.load();
   }
 
   public getEquipment(): AvatarEquipment {
