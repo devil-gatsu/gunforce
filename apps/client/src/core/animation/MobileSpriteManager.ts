@@ -106,6 +106,22 @@ export class MobileSpriteManager {
     return result;
   }
 
+  /** Returns the first real frame from the original mobile sprite sheet for UI previews. */
+  public static getPreviewFrame(mobileType: number): { src: string; x: number; y: number; width: number; height: number } | null {
+    const rawKey = CANONICAL_MOBILE_KEYS[mobileType] || "armor";
+    const def = (((spriteDefs as Record<string, unknown>)[rawKey] || (spriteDefs as Record<string, unknown>)["armor"])) as Record<string, unknown> | undefined;
+    if (!def) return null;
+    const filename = (def.file as string) || "Armor2D";
+    const normal = (def["normal"] || Object.values(def).find(value => !!value && typeof value === "object" && "g" in (value as object))) as { g?: (number | number[])[]; x?: number; y?: number } | undefined;
+    if (!normal?.g) return null;
+    const frame = this.decompressFrames(normal as { g: (number | number[])[]; x?: number; y?: number })[0];
+    if (!frame || frame.w <= 0 || frame.h <= 0) return null;
+    return {
+      src: `${import.meta.env.BASE_URL}sprites/mobiles/${filename}.png`,
+      x: frame.x, y: frame.y, width: frame.w, height: frame.h,
+    };
+  }
+
   public static async loadMobileTextures(mobileType: number): Promise<MobileAnimationTextures> {
     if (this.cache.has(mobileType)) {
       return this.cache.get(mobileType)!;
