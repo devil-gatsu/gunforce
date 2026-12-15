@@ -44,7 +44,7 @@ export class InventoryManager {
     try {
       const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") as Partial<InventoryData>;
       return { owned: Array.isArray(parsed.owned) ? parsed.owned.filter((id): id is string => typeof id === "string") : [] };
-    } catch { return { owned: []; }
+    } catch { return { owned: [] };
   }
 
   private static write(data: InventoryData): void {
