@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef, useCallback } from "react";
 import { CombatArena } from "../../core/combat/CombatArena.js";
 import { MOBILES_DATA } from "../../core/constants/mobiles.js";
 import { AudioManager } from "../../core/audio/AudioManager.js";
+import { ProgressionManager } from "../../core/progression/ProgressionManager.js";
 import { WeatherWidget } from "../components/WeatherWidget.js";
 import { WeatherDefinition, WeatherSlotItem, WeatherRoundInfo, WEATHER_DEFINITIONS } from "../../core/weather/WeatherManager.js";
 
@@ -69,6 +70,7 @@ export const ArenaScreen: React.FC<ArenaScreenProps> = ({ arena, initialMobileId
 
   // Epic Battle Intro Phase ("ready" -> "¿ESTÁS LISTO?", "fight" -> "¡QUE EMPIECE EL COMBATE!")
   const [battleIntroPhase, setBattleIntroPhase] = useState<"ready" | "fight" | null>(null);
+  const [progressionNotice, setProgressionNotice] = useState<string | null>(null);
   const centerHudRef = useRef<HTMLDivElement>(null);
 
   // Turn System (Lista de Turnos)
@@ -462,6 +464,15 @@ export const ArenaScreen: React.FC<ArenaScreenProps> = ({ arena, initialMobileId
     arena.onCombatLog = (entry) => {
       const id = ++combatLogIdRef.current;
       setCombatLog((prev) => [...prev.slice(-5), { id, ...entry, time: Date.now() }]);
+      if (entry.source === "player") ProgressionManager.recordDamage(entry.amount);
+    };
+
+    arena.onMatchResult = (result) => {
+      if (result.outcome !== "victory") return;
+      const reward = ProgressionManager.recordVictory(result.defeatedBots);
+      const levelText = reward.levelUps > 0 ? ` • SUBIU ${reward.levelUps} NÍVEL!` : "";
+      setProgressionNotice(`VITÓRIA! +${reward.xp} XP • +${reward.gold} GOLD${levelText}`);
+      setChatMessages((prev) => [...prev, { sender: "SISTEMA", text: `Vitória registrada! +${reward.xp} XP e +${reward.gold} Gold.`, isSystem: true }]);
     };
 
     arena.onTurnReady = () => {
@@ -676,6 +687,13 @@ export const ArenaScreen: React.FC<ArenaScreenProps> = ({ arena, initialMobileId
       boxSizing: "border-box",
       imageRendering: "pixelated",
     }}>
+      {progressionNotice && (
+        <div style={{ position: "absolute", top: 12, left: "50%", transform: "translateX(-50%)", zIndex: 120, pointerEvents: "auto", width: "min(92vw, 420px)", padding: "12px 14px", background: "linear-gradient(135deg, #14532d, #052e16)", border: "2px solid #4ade80", borderRadius: 5, boxShadow: "0 8px 28px rgba(0,0,0,.45)", color: "#dcfce7", textAlign: "center", fontSize: "12px", lineHeight: 1.5 }}>
+          <strong style={{ display: "block", color: "#86efac", fontSize: "14px" }}>🏆 RECOMPENSA DE PARTIDA</strong>
+          {progressionNotice}
+          <button onClick={() => setProgressionNotice(null)} style={{ display: "block", margin: "8px auto 0", padding: "4px 12px", background: "#166534", border: "1px solid #86efac", color: "#fff", cursor: "pointer", borderRadius: 3 }}>Fechar</button>
+        </div>
+      )}
       {/* Combat Log Widget (damage / gold feed, absolute to avoid space-between shift) */}
       {combatLog.length > 0 && (
         <div
