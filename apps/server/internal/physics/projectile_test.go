@@ -86,7 +86,6 @@ func TestPhoenixShot2TurnsIntoVerticalDive(t *testing.T) {
 	// The 1200ms phase change is the 75th 16ms sample. From there the
 	// projectile must hold X and continue downward (screen-space Y increases).
 	diveIndex := 75
-	before := result.Trajectory[diveIndex-1]
 	firstDive := result.Trajectory[diveIndex]
 	last := result.Trajectory[len(result.Trajectory)-1]
 	if firstDive.X <= result.Trajectory[0].X {
