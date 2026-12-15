@@ -13,6 +13,8 @@ export interface RoomPlayerState {
   mobile: number;
   team: string; // "A" | "B"
   ready: boolean;
+  gender?: "male" | "female";
+  avatar_equipment?: Record<string, string | null>;
 }
 
 export interface RoomState {
