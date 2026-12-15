@@ -64,39 +64,42 @@ func TestProjectileWithWind(t *testing.T) {
 	}
 }
 
-func TestPhoenixShot2TurnsIntoVerticalDive(t *testing.T) {
+func TestPhoenixSSReversesAndPiercesTerrain(t *testing.T) {
 	terrain := NewFlatTerrain(2400, 1600, 1500)
 	result := SimulateProjectileAdv(ProjectileConfig{
-		Origin:      Vec2{X: 100, Y: 1000},
+		Origin:      Vec2{X: 900, Y: 1000},
 		AngleDeg:    55,
 		Power:       70,
 		By:          375,
 		Ax:          66,
 		Ay:          0.70,
-		BaseDamage:  220,
-		BlastRadius: 42,
+		WindFactor:  1.25,
+		BaseDamage:  500,
+		BlastRadius: 58,
 		Facing:      1,
-		PhoenixDive: true,
+		PhoenixSS:   true,
 	}, terrain, nil)
 
-	if len(result.Trajectory) < 80 {
-		t.Fatalf("expected a full rising and diving trajectory, got %d points", len(result.Trajectory))
+	if result.HitType != HitTerrain {
+		t.Fatalf("expected Phoenix SS to finish at the map bottom, got %v", result.HitType)
 	}
-
-	// The 1200ms phase change is the 75th 16ms sample. From there the
-	// projectile must hold X and continue downward (screen-space Y increases).
-	diveIndex := 75
-	firstDive := result.Trajectory[diveIndex]
-	last := result.Trajectory[len(result.Trajectory)-1]
-	if firstDive.X <= result.Trajectory[0].X {
-		t.Fatalf("Phoenix should travel horizontally during its climb: origin=%v dive=%v", result.Trajectory[0], firstDive)
+	if len(result.Trajectory) < 20 {
+		t.Fatalf("expected a long rising and diving path, got %d points", len(result.Trajectory))
 	}
-	for i := diveIndex + 1; i < len(result.Trajectory); i++ {
-		if result.Trajectory[i].X != firstDive.X {
-			t.Fatalf("Phoenix dive must remain vertical at sample %d: x=%f, expected %f", i, result.Trajectory[i].X, firstDive.X)
+	apexIndex := 0
+	for i := 1; i < len(result.Trajectory); i++ {
+		if result.Trajectory[i].Y < result.Trajectory[apexIndex].Y {
+			apexIndex = i
 		}
 	}
-	if last.Y <= firstDive.Y {
-		t.Fatalf("Phoenix dive should descend after the transition: first=%v last=%v", firstDive, last)
+	if apexIndex <= 0 || apexIndex >= len(result.Trajectory)-1 {
+		t.Fatalf("expected a distinct apex inside trajectory, index=%d", apexIndex)
+	}
+	if result.Trajectory[len(result.Trajectory)-1].X >= result.Trajectory[apexIndex].X {
+		t.Fatalf("Phoenix SS must reverse horizontally after apex: apex=%v final=%v",
+			result.Trajectory[apexIndex], result.Trajectory[len(result.Trajectory)-1])
+	}
+	if len(result.TunnelDeltas) == 0 {
+		t.Fatal("expected Phoenix SS to excavate a continuous tunnel through terrain")
 	}
 }
