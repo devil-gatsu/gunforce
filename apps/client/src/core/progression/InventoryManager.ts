@@ -17,8 +17,10 @@ const STORAGE_KEY = "gunforce.inventory.v1";
 export const COSMETIC_CATALOG: CosmeticShopItem[] = [
   { id: "helmet_blue", name: "Capacete Ártico", description: "Capacete com acabamento azul-gelo.", slot: "helmet", baseItemId: "helmet_default", tint: 0x55c9ff, priceGold: 80, rarity: "common" },
   { id: "helmet_red", name: "Capacete Carmesim", description: "Visual vermelho para pilotos agressivos.", slot: "helmet", baseItemId: "helmet_default", tint: 0xff6464, priceGold: 100, rarity: "rare" },
+  { id: "helmet_gold", name: "Capacete Dourado", description: "Acabamento dourado para pilotos veteranos.", slot: "helmet", baseItemId: "helmet_default", tint: 0xffd166, priceGold: 140, rarity: "rare" },
   { id: "hairback_blue", name: "Cabelo Azul Neon", description: "Uma tonalidade azul vibrante para o piloto.", slot: "hairBack", baseItemId: "hairback_default", tint: 0x60a5fa, priceGold: 65, rarity: "common" },
   { id: "hairback_violet", name: "Cabelo Violeta", description: "Uma tonalidade violeta para destacar seu avatar.", slot: "hairBack", baseItemId: "hairback_default", tint: 0xc084fc, priceGold: 90, rarity: "rare" },
+  { id: "hairback_green", name: "Cabelo Esmeralda", description: "Visual verde intenso para seu piloto.", slot: "hairBack", baseItemId: "hairback_default", tint: 0x4ade80, priceGold: 85, rarity: "common" },
 ];
 
 interface InventoryData {
