@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import type { AvatarEquipment } from "../../core/constants/avatarSlots.js";
+import { ProgressionManager } from "../../core/progression/ProgressionManager.js";
 
 interface ProfileScreenProps {
   onBack: () => void;
@@ -20,6 +21,13 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onBack, onSaved })
     try { return JSON.parse(localStorage.getItem("gunforce.avatarEquipment") || "{}").hairBack === "hairback_default"; } catch { return false; }
   });
   const [saved, setSaved] = useState(false);
+  const [progress, setProgress] = useState(() => ProgressionManager.getProfile());
+  const [missions, setMissions] = useState(() => ProgressionManager.getDailyMissions());
+
+  const refreshProgress = () => {
+    setProgress(ProgressionManager.getProfile());
+    setMissions(ProgressionManager.getDailyMissions());
+  };
 
   const save = () => {
     const clean = nickname.trim().slice(0, 16) || "Piloto";
@@ -59,6 +67,34 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onBack, onSaved })
             <button type="button" onClick={() => { setGender("female"); setSaved(false); }} style={optionStyle(gender === "female")}>👩 Feminino</button>
           </div>
         </div>
+        <section style={{ display: "grid", gap: "10px", padding: "13px", background: "linear-gradient(135deg,#172554,#0f172a)", border: "1px solid #2563eb", borderRadius: "4px" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px" }}>
+            <strong style={{ color: "#93c5fd", fontSize: "13px" }}>⭐ NÍVEL {progress.level}</strong>
+            <strong style={{ color: "#facc15", fontSize: "13px" }}>🪙 {progress.gold} GOLD</strong>
+          </div>
+          <div style={{ height: "9px", overflow: "hidden", background: "#020617", border: "1px solid #334155", borderRadius: "8px" }}>
+            <div style={{ width: `${Math.min(100, progress.xp / ProgressionManager.getNextLevelXp(progress.level) * 100)}%`, height: "100%", background: "linear-gradient(90deg,#2563eb,#38bdf8)" }} />
+          </div>
+          <div style={{ color: "#cbd5e1", fontSize: "10px" }}>{progress.xp} / {ProgressionManager.getNextLevelXp(progress.level)} XP para o próximo nível</div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: "6px" }}>
+            <div style={{ background: "#020617", padding: "8px 4px", textAlign: "center", borderRadius: "3px" }}><strong style={{ display: "block", color: "#4ade80" }}>{progress.wins}</strong><span style={{ color: "#94a3b8", fontSize: "9px" }}>VITÓRIAS</span></div>
+            <div style={{ background: "#020617", padding: "8px 4px", textAlign: "center", borderRadius: "3px" }}><strong style={{ display: "block", color: "#38bdf8" }}>{progress.matches}</strong><span style={{ color: "#94a3b8", fontSize: "9px" }}>PARTIDAS</span></div>
+            <div style={{ background: "#020617", padding: "8px 4px", textAlign: "center", borderRadius: "3px" }}><strong style={{ display: "block", color: "#facc15" }}>{progress.totalDamage}</strong><span style={{ color: "#94a3b8", fontSize: "9px" }}>DANO TOTAL</span></div>
+          </div>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <strong style={{ color: "#facc15", fontSize: "11px" }}>MISSÕES DIÁRIAS</strong>
+            <button type="button" onClick={refreshProgress} style={{ color: "#93c5fd", background: "transparent", border: "1px solid #334155", padding: "3px 6px", fontSize: "9px", cursor: "pointer" }}>ATUALIZAR</button>
+          </div>
+          {missions.map(mission => (
+            <div key={mission.id} style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: "5px", color: "#cbd5e1", fontSize: "10px" }}>
+              <span>{mission.completed ? "✓" : "○"} {mission.title}</span>
+              <strong style={{ color: mission.completed ? "#4ade80" : "#facc15" }}>{mission.progress}/{mission.goal}</strong>
+              <div style={{ gridColumn: "1 / -1", height: "4px", background: "#020617", borderRadius: "4px", overflow: "hidden" }}><div style={{ width: `${mission.progress / mission.goal * 100}%`, height: "100%", background: mission.completed ? "#22c55e" : "#0ea5e9" }} /></div>
+              <span style={{ gridColumn: "1 / -1", color: "#64748b", fontSize: "9px" }}>Recompensa: {mission.reward}</span>
+            </div>
+          ))}
+          <span style={{ color: "#64748b", fontSize: "9px" }}>Progressão salva localmente neste navegador.</span>
+        </section>
         <div style={{ display: "grid", gap: "10px" }}>
           <div style={{ color: "#facc15", fontSize: "13px", fontWeight: 800 }}>ACESSÓRIOS DISPONÍVEIS</div>
           <label style={{ display: "flex", alignItems: "center", gap: "10px", padding: "11px", background: "#0f172a", border: "1px solid #334155", borderRadius: "4px", color: "#e2e8f0", fontSize: "13px" }}>
