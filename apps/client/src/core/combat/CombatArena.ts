@@ -611,6 +611,14 @@ export class CombatArena {
     this.player.pilot.setGender(gender);
   }
 
+  public setPlayerNickname(nickname: string) {
+    this.player.setNickname(nickname.trim().slice(0, 16) || "Piloto", "A");
+  }
+
+  public setPlayerAvatarEquipment(equipment: Partial<import("../constants/avatarSlots.js").AvatarEquipment>) {
+    void this.player.pilot.setEquipment(equipment);
+  }
+
   public setBotMobile(mobileId: number, botIndex: number = 0) {
     const targetBot = this.bots[botIndex] || this.bots[0];
     if (targetBot) {
