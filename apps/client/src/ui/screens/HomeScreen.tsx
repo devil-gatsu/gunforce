@@ -6,6 +6,7 @@ interface HomeScreenProps {
   onOpenProfile: () => void;
   onOpenMultiplayer: () => void;
   onOpenLobby: () => void;
+  onOpenShop: () => void;
 }
 
 const actionStyle: React.CSSProperties = {
@@ -20,7 +21,7 @@ const actionStyle: React.CSSProperties = {
 };
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({
-  onStartSolo, onOpenGarage, onOpenProfile, onOpenMultiplayer, onOpenLobby,
+  onStartSolo, onOpenGarage, onOpenProfile, onOpenMultiplayer, onOpenLobby, onOpenShop,
 }) => (
   <main style={{
     position: "absolute", inset: 0, zIndex: 30, pointerEvents: "auto",
@@ -36,6 +37,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       <button className="pixel-btn pixel-btn-primary" style={{ ...actionStyle, background: "linear-gradient(180deg,#0284c7,#075985)" }} onClick={onStartSolo}>⚔️ JOGAR SOLO</button>
       <button className="pixel-btn pixel-btn-slate" style={actionStyle} onClick={onOpenGarage}>🚀 GARAGEM — ESCOLHER MÓVEL</button>
       <button className="pixel-btn pixel-btn-slate" style={actionStyle} onClick={onOpenProfile}>👤 PERFIL E AVATAR</button>
+      <button className="pixel-btn pixel-btn-slate" style={actionStyle} onClick={onOpenShop}>🛒 LOJA E INVENTÁRIO</button>
       <button className="pixel-btn pixel-btn-slate" style={actionStyle} onClick={onOpenLobby}>🏛️ LOBBY — SALAS LOCAIS</button>
       <button className="pixel-btn pixel-btn-slate" style={actionStyle} onClick={onOpenMultiplayer}>🌐 LOGIN / MULTIPLAYER</button>
       <div style={{ marginTop: "12px", color: "#64748b", fontSize: "11px", lineHeight: 1.6 }}>
