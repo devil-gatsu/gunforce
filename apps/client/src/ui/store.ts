@@ -10,7 +10,7 @@ export interface ChatEntry {
 }
 
 export interface UIState {
-  screen: "home" | "garage" | "profile" | "offlineLobby" | "arena" | "login" | "lobby" | "room" | "match";
+  screen: "home" | "garage" | "profile" | "shop" | "offlineLobby" | "arena" | "login" | "lobby" | "room" | "match";
   token?: string;
   user?: UserInfo;
   connection: Connection;
