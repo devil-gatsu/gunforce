@@ -7,6 +7,7 @@ import { WeatherDefinition, WeatherSlotItem, WeatherRoundInfo, WEATHER_DEFINITIO
 
 interface ArenaScreenProps {
   arena: CombatArena | null;
+  initialMobileId?: number;
   onExit?: () => void;
 }
 
@@ -29,8 +30,8 @@ const ITEM_LABEL: Record<"dual" | "dual_plus" | "teleport", string> = {
   teleport: "TP",
 };
 
-export const ArenaScreen: React.FC<ArenaScreenProps> = ({ arena }) => {
-  const [playerMobileId, setPlayerMobileId] = useState<number>(0);
+export const ArenaScreen: React.FC<ArenaScreenProps> = ({ arena, initialMobileId = 0 }) => {
+  const [playerMobileId, setPlayerMobileId] = useState<number>(initialMobileId);
   const [playerGender, setPlayerGender] = useState<"male" | "female">("male");
   const [, setBotMobileId] = useState<number>(1);
   const [shotType, setShotType] = useState<number>(0);
