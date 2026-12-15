@@ -2,6 +2,8 @@ import React from "react";
 import { useStore } from "../store.js";
 import { MobileSelector } from "../components/MobileSelector.js";
 import { MobileSpritePreview } from "../components/MobileSpritePreview.js";
+import { AvatarPreview } from "../components/AvatarPreview.js";
+import type { AvatarEquipment } from "../../core/constants/avatarSlots.js";
 import { ChatBox } from "../components/ChatBox.js";
 import { Opcode } from "@gumbound/shared";
 import { MOBILES_DATA } from "../../core/constants/mobiles.js";
@@ -15,6 +17,9 @@ export const RoomScreen:React.FC=()=>{
  const teamA=players.filter(p=>p.team==="A"),teamB=players.filter(p=>p.team==="B");
  const myPlayer=players.find(p=>p.id===user?.id)||players[0];
  const isHost=currentRoom.host_id===user?.id;
+ const localGender=localStorage.getItem("gunforce.gender")==="female"?"female":"male";
+ let localEquipment:AvatarEquipment={};
+ try { localEquipment=JSON.parse(localStorage.getItem("gunforce.avatarEquipment")||"{}") as AvatarEquipment; } catch {}
  const handleToggleReady=()=>connection.send(Opcode.TOGGLE_READY,{});
  const handleLeave=()=>{connection.send(Opcode.ROOM_LEAVE,{});setScreen("lobby");};
  const handleStartGame=()=>connection.send(Opcode.MATCH_START,{room_id:currentRoom.id});
@@ -25,7 +30,7 @@ export const RoomScreen:React.FC=()=>{
    <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",borderBottom:"2px solid rgba(255,255,255,.25)",padding:"3px 4px 8px",color:"#fff"}}><strong style={{fontSize:13,textShadow:"1px 2px #00425c"}}>{label}</strong><b style={{fontSize:11,color:"#d9fbff"}}>{team.length}/{max}</b></div>
    <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:6}}>
     {Array.from({length:max},(_,i)=>{const p=team[i];const mobileId=p?.mobile??0;return <div key={p?.id||i} style={{minHeight:112,display:"grid",placeItems:"center",alignContent:"center",gap:3,padding:5,background:p?"linear-gradient(145deg,#087eaa,#004767)":"rgba(0,52,77,.45)",border:p?.ready?"2px solid #76ed91":"2px solid #08749a",borderRadius:5,textAlign:"center"}}>
-      {p?<><MobileSpritePreview mobileId={mobileId} size={58}/><strong style={{fontSize:10,overflow:"hidden",textOverflow:"ellipsis",maxWidth:"100%"}}>{p.nickname}</strong><small style={{fontSize:8,color:"#c9f7ff"}}>{MOBILES_DATA[mobileId]?.name||"Mobile"} • {p.ready?"PRONTO":"AGUARDANDO"}</small></>:<><span style={{fontSize:24,color:"#58c9df"}}>＋</span><small style={{fontSize:9,color:"#b8eaf2"}}>VAGA LIVRE</small></>}
+      {p?<><div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:5}}><AvatarPreview gender={p.id===user?.id?localGender:"male"} equipment={p.id===user?.id?localEquipment:undefined} size={48} label={"Avatar de "+p.nickname}/><MobileSpritePreview mobileId={mobileId} size={48}/></div><strong style={{fontSize:10,overflow:"hidden",textOverflow:"ellipsis",maxWidth:"100%"}}>{p.nickname}</strong><small style={{fontSize:8,color:"#c9f7ff"}}>{MOBILES_DATA[mobileId]?.name||"Mobile"} • {p.ready?"PRONTO":"AGUARDANDO"}</small></>:<><span style={{fontSize:24,color:"#58c9df"}}>＋</span><small style={{fontSize:9,color:"#b8eaf2"}}>VAGA LIVRE</small></>}
     </div>})}
    </div>
   </section>;
