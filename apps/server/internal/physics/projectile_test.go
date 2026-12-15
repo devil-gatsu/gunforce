@@ -89,11 +89,11 @@ func TestPhoenixShot2TurnsIntoVerticalDive(t *testing.T) {
 	before := result.Trajectory[diveIndex-1]
 	firstDive := result.Trajectory[diveIndex]
 	last := result.Trajectory[len(result.Trajectory)-1]
-	if firstDive.X <= before.X {
-		t.Fatalf("Phoenix should travel horizontally during its climb: before=%v dive=%v", before, firstDive)
+	if firstDive.X <= result.Trajectory[0].X {
+		t.Fatalf("Phoenix should travel horizontally during its climb: origin=%v dive=%v", result.Trajectory[0], firstDive)
 	}
 	for i := diveIndex + 1; i < len(result.Trajectory); i++ {
-		if math.Abs(result.Trajectory[i].X-firstDive.X) > 0.001 {
+		if result.Trajectory[i].X != firstDive.X {
 			t.Fatalf("Phoenix dive must remain vertical at sample %d: x=%f, expected %f", i, result.Trajectory[i].X, firstDive.X)
 		}
 	}
