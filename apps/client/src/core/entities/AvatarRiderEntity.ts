@@ -166,7 +166,8 @@ export class AvatarRiderEntity extends Container {
 
       if (loadVersion !== this.loadVersion) return;
 
-      this.originalFrames = { flag: flagFrames, body: bodyFrames, helmet: helmetFrames, eyes: eyesFrames };\n      this.faceDefaultTexture = textures.face ?? null;
+      this.originalFrames = { flag: flagFrames, body: bodyFrames, helmet: helmetFrames, eyes: eyesFrames };
+      this.faceDefaultTexture = textures.face ?? null;
       this.faceTurnTexture = faceTurn;
       this.eyesOpenTexture = eyesOpen;
       this.eyesClosedTexture = eyesClosed;
