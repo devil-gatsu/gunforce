@@ -9,6 +9,10 @@ import {
 } from "../constants/avatarSlots.js";
 import { AvatarAssetManager } from "../animation/AvatarAssetManager.js";
 import { DRAGONBOUND_AVATARS } from "../constants/dragonboundAvatarCatalog.js";
+import animationData from "../constants/dragonboundAvatarAnimations.json";
+
+interface AvatarFrameMeta { x:number; y:number; width:number; height:number; offsetX:number; offsetY:number; }
+const AVATAR_FRAME_META = animationData as Record<string, AvatarFrameMeta[]>;
 
 export interface AvatarRiderConfig {
   gender?: "male" | "female";
