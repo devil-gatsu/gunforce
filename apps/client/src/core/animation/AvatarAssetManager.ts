@@ -1,6 +1,10 @@
 import { Assets, Rectangle, Texture } from "pixi.js";
 import { DRAGONBOUND_AVATARS, dragonboundAvatarSrc } from "../constants/dragonboundAvatarCatalog.js";
 import { AvatarSlotKey, AvatarEquipment } from "../constants/avatarSlots.js";
+import animationData from "../constants/dragonboundAvatarAnimations.json";
+
+interface AvatarFrame { x:number; y:number; width:number; height:number; offsetX:number; offsetY:number; }
+const ANIMATION_FRAMES = animationData as Record<string, AvatarFrame[]>;
 
 const ASSET_BASE = import.meta.env.BASE_URL;
 
