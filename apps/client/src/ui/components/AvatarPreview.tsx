@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import type { AvatarEquipment } from "../../core/constants/avatarSlots.js";
 import { DEFAULT_AVATAR_EQUIPMENT } from "../../core/constants/avatarSlots.js";
 import { DRAGONBOUND_AVATARS, dragonboundAvatarSrc } from "../../core/constants/dragonboundAvatarCatalog.js";
