@@ -48,6 +48,7 @@ export class AvatarRiderEntity extends Container {
 
   // Animation clocks & state
   private animTime: number = 0;
+  private originalFrames: Partial<Record<AvatarSlotKey, Texture[]>> = {};
   private damageFlashTimer: number = 0;
 
   // Blinking cycle
@@ -165,7 +166,7 @@ export class AvatarRiderEntity extends Container {
 
       if (loadVersion !== this.loadVersion) return;
 
-      this.faceDefaultTexture = textures.face ?? null;
+      this.originalFrames = { flag: flagFrames, body: bodyFrames, helmet: helmetFrames, eyes: eyesFrames };\n      this.faceDefaultTexture = textures.face ?? null;
       this.faceTurnTexture = faceTurn;
       this.eyesOpenTexture = eyesOpen;
       this.eyesClosedTexture = eyesClosed;
@@ -300,6 +301,32 @@ export class AvatarRiderEntity extends Container {
     // In PixiJS 8 ticker, dt ~ 1.0 at 60 FPS
     const dtSec = dt / 60;
     this.animTime += dtSec;
+
+    // Original DragonBound sprites use frame-by-frame animation, not static PNG crops.
+    const animateOriginal = (slot: AvatarSlotKey, sprite: Sprite, rate: number, head = false) => {
+      const frames = this.originalFrames[slot];
+      if (!frames || frames.length < 2 || !sprite.visible) return;
+      const count = frames.length;
+      const elapsed = Math.floor(this.animTime * rate);
+      let index: number;
+      if (head && count >= 4) {
+        const half = Math.floor(count / 2);
+        const span = Math.max(2, half - 2);
+        const faceTurn = Math.floor(this.animTime / 8) % 2;
+        const step = elapsed % (span * 2);
+        index = faceTurn * half + (step < span ? step : span * 2 - step - 1);
+      } else {
+        const span = count * 2 - 2;
+        const step = elapsed % span;
+        index = step < count ? step : span - step;
+      }
+      const next = frames[index];
+      if (next && sprite.texture !== next) sprite.texture = next;
+    };
+    animateOriginal("flag", this.flagSprite, 10);
+    animateOriginal("body", this.bodySprite, 10);
+    animateOriginal("eyes", this.eyesSprite, 10);
+    animateOriginal("helmet", this.helmetSprite, 10, true);
 
     // 1. Damage flash & recoil decay
     if (this.damageFlashTimer > 0) {
