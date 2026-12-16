@@ -13,6 +13,10 @@ import animationData from "../constants/dragonboundAvatarAnimations.json";
 
 interface AvatarFrameMeta { x:number; y:number; width:number; height:number; offsetX:number; offsetY:number; }
 const AVATAR_FRAME_META = animationData as Record<string, AvatarFrameMeta[]>;
+import animationData from "../constants/dragonboundAvatarAnimations.json";
+
+interface AvatarFrameMeta { x:number; y:number; width:number; height:number; offsetX:number; offsetY:number; }
+const AVATAR_FRAME_META = animationData as Record<string, AvatarFrameMeta[]>;
 
 export interface AvatarRiderConfig {
   gender?: "male" | "female";
@@ -326,6 +330,9 @@ export class AvatarRiderEntity extends Container {
         index = step < count ? step : span - step;
       }
       const next = frames[index];
+      const avatarId = this.equipment[slot]?.match(/^db-avatar-(\d+)$/)?.[1];
+      const meta = avatarId ? AVATAR_FRAME_META[avatarId]?.[index] : undefined;
+      if (meta) sprite.anchor.set(meta.offsetX / meta.width, meta.offsetY / meta.height);
       if (next && sprite.texture !== next) sprite.texture = next;
     };
     animateOriginal("flag", this.flagSprite, 10);
